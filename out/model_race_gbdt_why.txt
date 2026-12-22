@@ -1,0 +1,23 @@
+Where does the CatBoost gain come from? Feature-subset check
+Model: CatBoost, depth 4, 300 trees, lr .05, l2 3 (score column).
+Same 60,343 rows, features and 5 folds by question as model_race.py.
+
+CATBOOST WITH SUBSETS OF THE FEATURES (AUC on the test folds)
+  all features                             0.644
+  question facts only (Xb)                 0.623
+  other answers only (om, oc, omiss)       0.525
+  all without anchor_pos                   0.636
+  question-type dummies only               0.503
+  dummies + anchor_pos                     0.601
+  dummies + gap_slog                       0.625
+
+Notes:
+- anchor_pos = where the anchor a person saw sits among the question's
+  anchors (0 = lowest, 1 = highest, 0.5 = only one anchor).
+- gap_slog = log of the relative gap (anchor - true) / |true|; it also
+  tells the low and high anchor groups apart inside a question.
+- question-type dummies = the 10 one-hot study-detail columns
+  (experiment_type, incentive, direction, comparative_question,
+  stimulitype, sampletype, scaletype, anchortype, tasktype, published).
+- Baseline: one earlier answer AUC .519; simple logistic model .537;
+  small neural net .619.

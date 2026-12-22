@@ -1,0 +1,74 @@
+Day 2 follow-up, round 7 - small stacked blend, weights learned on
+the training folds only (nested split by question)
+Score column: score; 60,343 person-question rows, 8,522 people, 35 studies,
+351 questions; same 57 features and 5 folds by question as Part B.
+One earlier answer baseline: 0.5188
+Simple logistic model: 0.5368
+CatBoost, depth 4 (best model by the rule): 0.6438
+Tuned neural net (128 units, 600 steps, round 3): 0.6465
+Hist GBDT, 31 leaves (round 2): 0.6364
+
+2 candidates, fixed before the run:
+  S1  stack of CatBoost depth 4 + tuned net
+  S2  stack of CatBoost depth 4 + tuned net + hist GBDT 31 leaves
+Meta model: logistic regression on the base models' log-odds,
+ridge 1.0, with an intercept.
+
+NESTED SPLIT (why the weights are honest):
+  For each outer fold k, the base-model guesses on the 4 training
+  folds come from inner splits by question (fit on 3 folds, guess
+  the 4th). The meta weights are fitted on those guesses only, then
+  applied to the base-model guesses for fold k. Features are rebuilt
+  inside every split, so no row of fold k is used to fit a base
+  model, the features or the meta weights.
+
+Learned raw-log-odds weights (p = sigmoid(b0 + sum beta_i * logit(p_i))):
+  S1:
+    fold       cat       net  intercept
+       0    +0.560    +0.257     -0.085
+       1    +0.661    +0.075     -0.150
+       2    +0.651    +0.171     -0.081
+       3    +0.830    +0.149     +0.022
+       4    +0.679    +0.143     -0.088
+    mean    +0.676    +0.159     -0.077
+  S2:
+    fold       cat       net      hist  intercept
+       0    +0.501    +0.252    +0.061     -0.084
+       1    +0.387    +0.027    +0.304     -0.163
+       2    +0.515    +0.155    +0.135     -0.092
+       3    +0.630    +0.141    +0.183     +0.007
+       4    +0.239    +0.094    +0.432     -0.118
+    mean    +0.455    +0.134    +0.223     -0.090
+
+HONEST RULE (same as earlier rounds, fixed before the run):
+  vs the simple logistic model (.537): a candidate passes only if its
+    AUC is higher and the paired 95% range for AUC(candidate) -
+    AUC(one earlier answer, .519) lies fully above 0.
+  vs CatBoost, depth 4 (.644): a candidate replaces it only if its AUC
+    is higher and the paired 95% range for AUC(candidate) - AUC(depth 4)
+    lies fully above 0.
+  vs the tuned net (.647): the same test is reported. A candidate counts
+    as the new best only if it also has a higher AUC than the tuned net.
+
+candidate                                                            AUC  95% range        vs one  vs depth 4 [95% range]    vs net [95% range]        rule
+S1 stack of CatBoost depth 4 + tuned net (weights learned on       0.650  [0.610, 0.687]   +0.131   +0.006 [+0.000, +0.015]   +0.004 [-0.007, +0.014]  PASSES vs depth 4
+S2 stack of CatBoost depth 4 + tuned net + hist GBDT 31 leav       0.648  [0.609, 0.685]   +0.129   +0.004 [-0.003, +0.014]   +0.002 [-0.008, +0.012]  no
+
+Candidates that pass the rule vs CatBoost, depth 4: 1 of 2
+Candidates that pass the rule vs the tuned net: 0 of 2
+Highest AUC of the 2 candidates: S1  stack of CatBoost depth 4 + tuned net (weights learned on training folds) (0.650; minus one earlier answer +0.131 [+0.090, +0.171]; minus depth 4 +0.006 [+0.000, +0.015]; minus tuned net +0.004 [-0.007, +0.014])
+Decision: S1  stack of CatBoost depth 4 + tuned net (weights learned on training folds) (AUC 0.650) replaces CatBoost, depth 4 by the rule and has the highest AUC. It still needs the score and study-type checks.
+
+Notes:
+- All candidates use the same 5 folds by question. The blend weights
+  are fitted on inner splits of the training folds only, so the outer
+  test folds play no part in fitting the weights.
+- The base models and their settings were chosen in earlier rounds
+  using these same 5 folds. That earlier choice is not undone by this
+  nested split: this check removes the blend-weight fitting only.
+- The paired ranges use 1,000 bootstrap resamples over questions (the
+  same resample for the candidate, the one-item baseline, the simple
+  model, CatBoost depth 4 and the tuned net).
+- 2 candidates were tried. That is why the rule was fixed before the
+  run, and why any pass would still need checks on other scores and
+  study types.

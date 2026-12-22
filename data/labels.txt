@@ -1,0 +1,30 @@
+VARIABLE		DESCRIPTION
+id			unique id per case
+reference		APA reference of the dataset or corresponding research article
+reference_short		short APA reference with study number (if multiple studies were reported)
+link			link to download dataset
+participant_id		id from the respective study
+sex			1 = male, 2 = female, 3 = diverse
+age			participant age in years
+anchoring item		description of anchoring item from the study
+true_value		correct answer for anchoring item (if none exists, unanchored mean estimate is presented)
+anchor			anchor that was presented in the trial
+anchorhigh		1 = high anchor, 0 = low anchor
+estimate		estimate that was given by participant in trial
+tasktype		type of estimation task (e.g., price, quantity, age, distance, ...)
+direction		1 = direction of adjustment was known, 0 = direction was unknown
+incentive		0 = not incentivized, 1 = incentivized for participation, 2 = incentivized for accurate estimation (can be coupled with incentives for participation); receiving feedback does not count as incentive
+comparative_question	0 = no, 1 = yes
+experiment_type		1 = online, 2 = lab, 3 = class, 4 = field, 5 = mixed
+stimulitype		1 = short written, 2 = rich written, 3 = image/audio/video, 4 = 2&3, 9 = other
+sampletype		1 = lay, 2 = professional or expert, 3 = mixed
+scaletype		1 = open, 2 = closed, 3 = visual
+anchortype		1 = explicitly random, 2 = fixed and provided without explanation, 3 = having some relevance with the target, 4 = self-generated
+published		0 = no, 1 = yes; refers to whether the data or the corresponding article has been published in a peer-reviewed journal or conference (preprints = 0, data that is part of a published study = 1)
+adjustment		difference between estimate and anchor
+absadjustment		absolute difference between estimate and anchor
+score			difference between estimate and true value divided by difference between anchor and true value
+restr_score		the above score but with cut-offs at 0 and 1
+
+Note: We are currently working on a more thorough overview.
+

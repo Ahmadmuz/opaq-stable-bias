@@ -1,0 +1,50 @@
+Day 2 follow-up, round 2 - gradient boosted trees on the same rows,
+features and folds
+Score column: score; 60,343 person-question rows, 8,522 people, 35 studies, 351 questions
+Same 57 features and same 5 folds by question as Day 2, Part B and model_race.py.
+Implementations: scikit-learn 1.6.1 (HistGradientBoostingClassifier,
+GradientBoostingClassifier) and CatBoost 1.2.10. LightGBM and XGBoost
+need the libomp library, which is not installed on this Mac, so they
+are not run.
+Simple logistic model (current): AUC 0.537
+One earlier answer baseline: AUC 0.519
+Small neural net (14-model check): AUC 0.619
+
+HONEST RULE (same as model_race.py, fixed before the runs):
+  A new model can replace the simple logistic model only if
+    (a) its AUC is higher than the simple model's AUC, and
+    (b) the paired 95% range for AUC(new model) - AUC(one earlier
+        answer) lies fully above 0.
+  A new model can replace the small neural net only if
+    (a) its AUC is higher than the neural net's AUC, and
+    (b) the paired 95% range for AUC(new model) - AUC(neural net)
+        lies fully above 0.
+
+model                            AUC  95% range       minus one  95% range          vs net  95% range        rule
+one earlier answer             0.519  [0.509, 0.529]     +0.000  [+0.000, +0.000]   -0.101  [-0.142, -0.057]  baseline
+logistic ridge 1.0 (current)   0.537  [0.512, 0.556]     +0.018  [-0.006, +0.038]   -0.083  [-0.130, -0.042]  reference
+small neural net (8 hidden units) 0.619  [0.576, 0.660]     +0.101  [+0.057, +0.142]   +0.000  [+0.000, +0.000]  reference
+hist GBDT, 7 leaves            0.625  [0.584, 0.661]     +0.106  [+0.066, +0.144]   +0.005  [-0.016, +0.028]  PASSES
+hist GBDT, 15 leaves           0.633  [0.595, 0.669]     +0.115  [+0.076, +0.151]   +0.014  [-0.007, +0.035]  PASSES
+hist GBDT, 31 leaves           0.636  [0.601, 0.672]     +0.118  [+0.080, +0.154]   +0.017  [-0.006, +0.040]  PASSES
+hist GBDT, 15 leaves, slow     0.632  [0.595, 0.667]     +0.114  [+0.075, +0.150]   +0.013  [-0.008, +0.034]  PASSES
+CatBoost, depth 3              0.633  [0.589, 0.671]     +0.114  [+0.071, +0.153]   +0.014  [-0.006, +0.035]  PASSES
+CatBoost, depth 4              0.644  [0.602, 0.682]     +0.125  [+0.084, +0.163]   +0.024  [+0.005, +0.044]  PASSES
+CatBoost, depth 6              0.642  [0.599, 0.680]     +0.123  [+0.080, +0.162]   +0.022  [+0.003, +0.040]  PASSES
+CatBoost, depth 4, slow        0.640  [0.596, 0.678]     +0.121  [+0.079, +0.160]   +0.020  [+0.001, +0.038]  PASSES
+classic GBDT, depth 3          0.622  [0.579, 0.659]     +0.104  [+0.062, +0.143]   +0.003  [-0.022, +0.029]  PASSES
+
+Gradient boosted tree models that pass the rule (beat the simple model and one earlier answer): hist GBDT, 7 leaves, hist GBDT, 15 leaves, hist GBDT, 31 leaves, hist GBDT, 15 leaves, slow, CatBoost, depth 3, CatBoost, depth 4, CatBoost, depth 6, CatBoost, depth 4, slow, classic GBDT, depth 3
+Gradient boosted tree models that pass the rule against the neural net: CatBoost, depth 4, CatBoost, depth 6, CatBoost, depth 4, slow
+Highest AUC of the 9 tree models: CatBoost, depth 4 (0.644; minus one earlier answer +0.125 [+0.084, +0.163]; minus neural net +0.024 [+0.005, +0.044])
+Decision: use CatBoost, depth 4 (AUC 0.644). Score and study-type checks: see out/model_race_gbdt_by_subset_summary.txt.
+
+Notes:
+- All tree models use the same 57 features as model_race.py (question
+  facts + the person's other-answer pull features); raw values, no
+  standardisation needed.
+- The paired ranges use 1,000 bootstrap resamples over questions
+  (the same resample for the model, the one-item baseline and the
+  neural net).
+- 9 tree models were tried. The best of 9 can look a little better by
+  chance. That is why the rule was fixed before the runs.

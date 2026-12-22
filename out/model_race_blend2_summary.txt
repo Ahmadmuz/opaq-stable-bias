@@ -1,0 +1,48 @@
+Day 2 follow-up, round 6 - more blends of CatBoost and the tuned net
+Score column: score; 60,343 person-question rows, 8,522 people, 35 studies,
+351 questions; same 57 features and 5 folds by question as Part B.
+One earlier answer baseline: 0.5188
+Simple logistic model: 0.5368
+CatBoost, depth 4 (best model by the rule): 0.6438
+5-seed CatBoost, depth 5 (300 trees), round 5 B1: 0.6440
+tuned neural net (128 units, 600 steps) (best point AUC of round 3): 0.6465
+hist GBDT, 31 leaves (round 2): 0.6364
+
+6 candidates, fixed before the run:
+  C1  0.6 x CatBoost (5 seeds) + 0.4 x tuned net      (probabilities)
+  C2  0.4 x CatBoost (5 seeds) + 0.6 x tuned net      (probabilities)
+  C3  log-odds average 0.5 / 0.5 of the same two
+  C4  log-odds average 0.4 CatBoost + 0.6 tuned net
+  C5  equal average of CatBoost (5 seeds) + tuned net + simple logistic
+  C6  equal average of CatBoost (5 seeds) + tuned net + hist GBDT 31 leaves
+
+HONEST RULE (same as earlier rounds, fixed before the run):
+  vs CatBoost, depth 4 (.644): a candidate replaces it only if its AUC
+    is higher and the paired 95% range for AUC(candidate) - AUC(depth 4)
+    lies fully above 0.
+  vs the tuned net (.647): the same test is reported. A candidate counts
+    as the new best only if it also has a higher AUC than the tuned net.
+
+candidate                                                            AUC  95% range        vs one  vs depth 4 [95% range]    vs net [95% range]        rule
+C1 probability average 0.6 x CatBoost (5 seeds) + 0.4 x tune       0.654  [0.615, 0.689]   +0.135   +0.010 [-0.000, +0.021]   +0.007 [-0.002, +0.016]  no
+C2 probability average 0.4 x CatBoost (5 seeds) + 0.6 x tune       0.653  [0.615, 0.688]   +0.134   +0.009 [-0.002, +0.023]   +0.007 [+0.001, +0.012]  PASSES vs net
+C3 log-odds average 0.5 x CatBoost (5 seeds) + 0.5 x tuned n       0.654  [0.615, 0.689]   +0.135   +0.010 [-0.000, +0.022]   +0.007 [-0.000, +0.014]  no
+C4 log-odds average 0.4 x CatBoost (5 seeds) + 0.6 x tuned n       0.653  [0.615, 0.688]   +0.134   +0.009 [-0.002, +0.023]   +0.007 [+0.001, +0.012]  PASSES vs net
+C5 equal probability average, CatBoost (5 seeds) + tuned net       0.651  [0.613, 0.685]   +0.132   +0.007 [-0.003, +0.019]   +0.005 [-0.002, +0.012]  no
+C6 equal probability average, CatBoost (5 seeds) + tuned net       0.653  [0.615, 0.688]   +0.134   +0.009 [-0.001, +0.022]   +0.006 [-0.002, +0.015]  no
+
+Candidates that pass the rule vs CatBoost, depth 4: 0 of 6
+Candidates that pass the rule vs the tuned net: 2 of 6
+Highest AUC of the 6 candidates: C3  log-odds average 0.5 x CatBoost (5 seeds) + 0.5 x tuned net (0.654; minus one earlier answer +0.135 [+0.095, +0.172]; minus depth 4 +0.010 [-0.000, +0.022]; minus tuned net +0.007 [-0.000, +0.014])
+Decision: no candidate replaces CatBoost, depth 4 by the rule. CatBoost, depth 4 (AUC 0.644) stays the best model by the rule. The best point AUC is C3  log-odds average 0.5 x CatBoost (5 seeds) + 0.5 x tuned net (0.654), not clearly higher than depth 4 (+0.010 [-0.000, +0.022]).
+
+Notes:
+- All candidates use the same 5 folds by question; nothing is fitted on
+  the test folds. Weights and forms were fixed before the run.
+- Log-odds average: p = sigmoid(w1 * logit(p1) + w2 * logit(p2)), with
+  probabilities clipped to 1e-6..1-1e-6.
+- The paired ranges use 1,000 bootstrap resamples over questions (the
+  same resample for the candidate, the one-item baseline, the simple
+  model, CatBoost depth 4 and the tuned net).
+- 6 candidates were tried after round 5. That is why the rule was fixed
+  before the run.

@@ -1,0 +1,36 @@
+Reliability check - out/opaq_clean.csv - score column: absadjustment
+
+Rows read                              : 69,034
+Studies in the clean file              : 71
+Studies with 2+ questions              : 40
+Repeated person-question answers       : 590 answers (1,180 rows) -> averaged first
+Studies with at least one valid pair   : 35
+Studies with no shared people          : 5
+Question pairs (min 10 shared people)  : 2,457
+Smallest number of shared people       : 15
+
+RESULT (absadjustment column)
+Average of the study averages, r       : 0.078   <- headline number
+Median of the study averages, r        : 0.045
+Average over all 2,457 pairs, r        : 0.120
+Lowest study average, r                : -0.128
+Highest study average, r               : 0.830
+Studies at or above .126               : 8 of 35
+Studies at or above .30 (reliable)     : 1 of 35
+
+Compare: published overall average r = 0.126; line for reliable = 0.30.
+Rule: a question pair counts when at least 10 people answered both.
+
+Studies that cannot be checked (no person answered both questions):
+  - Bahník & Strack, 2016, Study 2: 2 questions, 385 people, 0 shared answers
+  - Harris et al., 2019, Experiment 1: 2 questions, 253 people, 0 shared answers
+  - Harris et al., 2019, Experiment 2: 2 questions, 253 people, 0 shared answers
+  - Lee & Morewedge, 2021, Study 3b: 2 questions, 400 people, 0 shared answers
+  - Lee & Morewedge, 2021, Study 6b: 2 questions, 400 people, 0 shared answers
+
+Highest study averages (r):
+  0.830  Lee & Morewedge, 2021, Study 1a (3 questions, 194 people, 3 pairs)
+  0.285  Röseler & Wagner, 2021 (32 questions, 85 people, 496 pairs)
+  0.269  Röseler, 2016b (4 questions, 77 people, 6 pairs)
+  0.215  Röseler, 2021, Study 2 pretest (30 questions, 32 people, 435 pairs)
+  0.158  Röseler et al., 2020 (12 questions, 168 people, 66 pairs)

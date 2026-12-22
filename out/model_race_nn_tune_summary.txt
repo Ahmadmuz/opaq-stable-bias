@@ -1,0 +1,50 @@
+Day 2 follow-up, round 3 - tuning the small neural net, every setting
+against CatBoost, depth 4
+Score column: score; 60,343 person-question rows, 8,522 people, 35 studies, 351 questions
+Same 57 features and same 5 folds by question as Day 2, Part B, model_race.py and model_race_gbdt.py.
+Net: 1 hidden layer, tanh, Adam, lr 0.01, weight decay 1e-3 (same as
+the 14-model check). Only hidden units and training steps change.
+15 settings, fixed before the runs: hidden units 8, 16, 32, 64, 128 x steps 120, 300, 600.
+The untuned net of the 14-model check (8 units, 120 steps) is one of the 15.
+Simple logistic model (current): AUC 0.537
+One earlier answer baseline: AUC 0.519
+CatBoost, depth 4 (best model of round 2): AUC 0.644
+
+HONEST RULE (same as model_race.py and model_race_gbdt.py, fixed before the runs):
+  vs the simple logistic model (.537): a setting passes only if its
+    AUC is higher and the paired 95% range for AUC(setting) -
+    AUC(one earlier answer, .519) lies fully above 0.
+  vs CatBoost, depth 4 (.644): a setting replaces CatBoost only if its
+    AUC is higher and the paired 95% range for AUC(setting) -
+    AUC(CatBoost) lies fully above 0.
+
+setting                            AUC  95% range       vs one [95% range]         vs CatBoost [95% range]    vs untuned net rule
+neural net, 8 units, 120 steps   0.619  [0.576, 0.660]   +0.101 [+0.057, +0.142]   -0.024 [-0.044, -0.005]   +0.000       passes vs simple
+neural net, 8 units, 300 steps   0.628  [0.586, 0.665]   +0.109 [+0.069, +0.145]   -0.016 [-0.041, +0.008]   +0.008       passes vs simple
+neural net, 8 units, 600 steps   0.635  [0.595, 0.671]   +0.116 [+0.078, +0.150]   -0.009 [-0.033, +0.015]   +0.015       passes vs simple
+neural net, 16 units, 120 steps  0.623  [0.579, 0.662]   +0.104 [+0.062, +0.143]   -0.021 [-0.043, -0.001]   +0.004       passes vs simple
+neural net, 16 units, 300 steps  0.634  [0.597, 0.670]   +0.116 [+0.078, +0.152]   -0.009 [-0.023, +0.005]   +0.015       passes vs simple
+neural net, 16 units, 600 steps  0.638  [0.602, 0.672]   +0.119 [+0.082, +0.155]   -0.006 [-0.024, +0.015]   +0.019       passes vs simple
+neural net, 32 units, 120 steps  0.630  [0.589, 0.667]   +0.111 [+0.069, +0.152]   -0.014 [-0.031, +0.003]   +0.010       passes vs simple
+neural net, 32 units, 300 steps  0.640  [0.604, 0.675]   +0.122 [+0.084, +0.158]   -0.003 [-0.017, +0.011]   +0.021       passes vs simple
+neural net, 32 units, 600 steps  0.645  [0.608, 0.679]   +0.127 [+0.089, +0.161]   +0.002 [-0.015, +0.018]   +0.026       passes vs simple
+neural net, 64 units, 120 steps  0.631  [0.589, 0.667]   +0.112 [+0.070, +0.150]   -0.013 [-0.028, +0.002]   +0.011       passes vs simple
+neural net, 64 units, 300 steps  0.635  [0.596, 0.670]   +0.116 [+0.077, +0.152]   -0.009 [-0.027, +0.007]   +0.015       passes vs simple
+neural net, 64 units, 600 steps  0.636  [0.598, 0.670]   +0.118 [+0.079, +0.153]   -0.007 [-0.026, +0.009]   +0.017       passes vs simple
+neural net, 128 units, 120 steps 0.631  [0.587, 0.669]   +0.112 [+0.068, +0.151]   -0.013 [-0.028, +0.001]   +0.011       passes vs simple
+neural net, 128 units, 300 steps 0.640  [0.602, 0.674]   +0.121 [+0.083, +0.156]   -0.004 [-0.019, +0.012]   +0.020       passes vs simple
+neural net, 128 units, 600 steps 0.647  [0.611, 0.681]   +0.128 [+0.090, +0.163]   +0.003 [-0.012, +0.020]   +0.027       passes vs simple
+
+Settings that pass the rule vs the simple model: 15 of 15
+Settings that pass the rule vs CatBoost, depth 4: 0 of 15
+Highest AUC of the 15 settings: neural net, 128 units, 600 steps (0.647; minus one earlier answer +0.128 [+0.090, +0.163]; minus CatBoost +0.003 [-0.012, +0.020])
+Decision: no neural-net setting beats CatBoost, depth 4 (AUC 0.644) by the rule. CatBoost stays the best model.
+
+Notes:
+- All 15 settings use the same 57 features, the same rows and the same
+  5 folds by question. Nothing was chosen on the test folds.
+- The paired ranges use 1,000 bootstrap resamples over questions (the
+  same resample for the setting, the one-item baseline, CatBoost and
+  the untuned net).
+- 15 settings were tried. The best of 15 can look a little better by
+  chance. That is why the rule was fixed before the runs.

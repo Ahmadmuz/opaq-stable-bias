@@ -1,0 +1,12 @@
+Day 2 follow-up, round 4 check - do extra features help CatBoost?
+CatBoost, depth 4 (300 trees, lr .05, l2 3); score column; same 60,343
+rows, 5 folds by question and score column as Part B.
+Reference (57 features): AUC 0.6438 (matches round 2: 0.6438)
+
+Extra feature group                         AUC     vs base
+A  anchor + gap values                       0.6403  -0.0035   (7s)
+B  question size facts                       0.6336  -0.0101   (7s)
+C  share of other questions in top third     0.6437  -0.0000   (7s)
+D  all of A + B + C                          0.6418  -0.0020   (7s)
+
+No extra group helps: the 57-feature set stays unchanged for round 4.

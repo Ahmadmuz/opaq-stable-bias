@@ -1,0 +1,58 @@
+Part B model - out/opaq_clean.csv
+Model: logistic regression (numpy), ridge = 1.0; 5 folds by QUESTION
+Rows: 60,343 person-question rows from 8,522 people, 35 studies, 351 questions
+Kept: people with 2+ scored questions; outlier = 1 rows dropped (181)
+Label: 1 if the person is in the top third of pull on that question
+       (pull = 1 - score; higher = pulled more to the anchor)
+       Top third = round(n/3) people inside the question, over the kept
+       people (2+ scored questions); ties at the cut split by a fixed seed
+Features: question facts + the person's pull rank on their OTHER
+       training-fold questions (mean, count, missing flag).
+       The target answer is never a feature.
+
+MAIN RESULT - score column, all studies
+  AUC, pooled test folds : 0.537   95% CI [0.512, 0.556]   <- headline
+  AUC by fold            : 0.534 0.509 0.520 0.542 0.578
+  Prediction             : about .55
+  One-item baseline AUC  : 0.519
+  Model minus one item   : +0.018 [-0.006, +0.038]   (paired question bootstrap)
+  Majority class (always "not top third"): 66.7% of rows, accuracy 0.667, AUC 0.500
+  Random guess AUC       : 0.500
+
+ALL STUDIES - 4 scores
+  score         rows 60,343  AUC 0.537 [0.512, 0.556]  one-item 0.519  minus one-item +0.018 [-0.006, +0.038]
+  restr_score   rows 60,343  AUC 0.537 [0.521, 0.552]  one-item 0.524  minus one-item +0.013 [-0.001, +0.026]
+  adjustment    rows 60,343  AUC 0.537 [0.512, 0.556]  one-item 0.519  minus one-item +0.018 [-0.006, +0.038]
+  absadjustment rows 60,343  AUC 0.571 [0.534, 0.608]  one-item 0.544  minus one-item +0.027 [-0.007, +0.058]
+
+STUDY TYPES - score column
+  online rows 45,526  questions 287  AUC 0.535 [0.510, 0.561]  one-item 0.516  minus one-item +0.018 [-0.006, +0.043]
+  lab    rows 14,221  questions  58  AUC 0.577 [0.527, 0.624]  one-item 0.533  minus one-item +0.044 [-0.016, +0.097]
+  class  rows    596  questions   6  AUC 0.671 [0.625, 0.729]  one-item 0.621  minus one-item +0.050 [-0.011, +0.111]
+  field  no rows in the clean file (OpAQ has no field rows at all)
+  mixed  no rows in the clean file (OpAQ has no mixed rows at all)
+
+FULL GRID - AUC [95% CI] by score and study type
+  score         all                    online                 lab                    class                 
+  score         0.537 [0.512, 0.556]   0.535 [0.510, 0.561]   0.577 [0.527, 0.624]   0.671 [0.625, 0.729]  
+  restr_score   0.537 [0.521, 0.552]   0.539 [0.517, 0.561]   0.556 [0.525, 0.587]   0.657 [0.604, 0.737]  
+  adjustment    0.537 [0.512, 0.556]   0.535 [0.510, 0.561]   0.577 [0.527, 0.624]   0.671 [0.625, 0.729]  
+  absadjustment 0.571 [0.534, 0.608]   0.580 [0.533, 0.624]   0.612 [0.548, 0.676]   0.646 [0.595, 0.804]  
+
+Notes:
+- score and adjustment give the same pull once the gap is divided out
+  (pull = 1 - score = 1 - adjustment/(true - anchor)); their rows match
+  to 3 decimals.
+- The person's other-answer pull uses a 0..1 rank inside each question,
+  so extreme scores from tiny-gap questions cannot blow up the feature.
+- Model minus one item: a paired bootstrap (the same question resamples
+  for both). An interval that includes 0 means the model is not clearly
+  better than one earlier answer.
+- class has 2 studies and 6 questions (596 rows): the bootstrap resamples
+  questions, so the interval covers question variation only, not study
+  variation. Treat class as tentative; one other answer alone already
+  gives AUC 0.621 there.
+- Outside the small class subset, the only cell with a point AUC
+  at or above .60 is lab x absadjustment (0.612); its interval starts at 0.548.
+- All 4 class cells are at or above .60 (class, score column: 0.671).
+- Questions with fewer than 10 people: 0.

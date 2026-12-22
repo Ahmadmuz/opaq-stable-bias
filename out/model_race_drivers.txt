@@ -1,0 +1,50 @@
+Why did the small neural net reach AUC .619? Extra checks (score column)
+Same 60,343 rows, features and 5 folds by question as model_race.py.
+
+1. NEURAL NET WITH SUBSETS OF THE FEATURES (AUC on the test folds)
+  all features                             0.619
+  question facts only (Xb)                 0.589
+  other answers only (om, oc, omiss)       0.532
+  all without anchor_pos                   0.593
+  question-type dummies only               0.503
+  dummies + anchor_pos                     0.576
+  dummies + gap_slog                       0.580
+
+2. LOGISTIC REGRESSION WITH ANCHOR POSITION x QUESTION-TYPE TERMS
+  simple logistic model (ridge 1.0)        0.537
+  logistic + anchor_pos x dummies (ridge 10) 0.583
+
+3. ANCHOR SPLIT (score column)
+  Questions that used both a low and a high anchor (>= 10 people each): 240
+  Share in the top third, low-anchor group : 0.375  (mean over the 240 questions)
+  Share in the top third, high-anchor group: 0.288
+  Within-question AUC of high vs low anchor: 0.370
+  (below 0.50: the low-anchor group is more often in the top third)
+  Questions where the low-anchor group has the higher share : 140 of 240
+  Questions where the high-anchor group has the higher share: 100 of 240
+  By task type (task types with 3 or more such questions):
+  length              52 questions   low-anchor 0.320   high-anchor 0.328   low > high in 25 of 52
+  percentage          36 questions   low-anchor 0.398   high-anchor 0.266   low > high in 23 of 36
+  height              26 questions   low-anchor 0.358   high-anchor 0.307   low > high in 14 of 26
+  quantity            21 questions   low-anchor 0.400   high-anchor 0.273   low > high in 16 of 21
+  preference          20 questions   low-anchor 0.663   high-anchor 0.011   low > high in 20 of 20
+  weight              13 questions   low-anchor 0.342   high-anchor 0.323   low > high in 7 of 13
+  distance            11 questions   low-anchor 0.292   high-anchor 0.360   low > high in 5 of 11
+  date                 9 questions   low-anchor 0.248   high-anchor 0.412   low > high in 1 of 9
+  self-judgments       8 questions   low-anchor 0.386   high-anchor 0.282   low > high in 4 of 8
+  population           7 questions   low-anchor 0.305   high-anchor 0.343   low > high in 4 of 7
+  age                  5 questions   low-anchor 0.394   high-anchor 0.270   low > high in 3 of 5
+  temperature          5 questions   low-anchor 0.526   high-anchor 0.140   low > high in 4 of 5
+  volume               5 questions   low-anchor 0.101   high-anchor 0.569   low > high in 0 of 5
+  birth rate           4 questions   low-anchor 0.309   high-anchor 0.350   low > high in 2 of 4
+  lightness            3 questions   low-anchor 0.016   high-anchor 0.737   low > high in 0 of 3
+  willingness to pay   3 questions   low-anchor 0.539   high-anchor 0.133   low > high in 3 of 3
+
+Notes:
+- anchor_pos = where the anchor a person saw sits among the question's
+  anchors (0 = lowest, 1 = highest, 0.5 = only one anchor).
+- gap_slog = log of the relative gap (anchor - true) / |true|; it also
+  tells the low and high anchor groups apart inside a question.
+- The net's gain over the simple model comes mostly from question facts
+  (which anchor a person saw and the question type), not from the
+  person's other answers.

@@ -1,0 +1,70 @@
+Day 2 follow-up, round 4 - tuning CatBoost on the same rows, features
+and folds, every setting against CatBoost, depth 4 (round 2 best)
+Score column: score; 60,343 person-question rows, 8,522 people, 35 studies, 351 questions
+Same 57 features and same 5 folds by question as Day 2, Part B, model_race.py, model_race_gbdt.py and model_race_nn_tune.py.
+Extra feature ideas (anchor value, absolute gap, question size, anchor count, share of other questions in the top third) were tried
+and did not help (base .644 vs .634 to .644), so the 57 features stay.
+Simple logistic model: AUC 0.5368
+One earlier answer baseline: AUC 0.5188
+CatBoost, depth 4 (round 2 best): AUC 0.6438
+Tuned neural net (round 3 best): AUC .646507 (for reference)
+32 CatBoost settings, fixed before the runs, 300 trees (base): depth 4, lr .05, l2 3.
+
+HONEST RULE (same as the earlier rounds, fixed before the runs):
+  vs the simple logistic model (.537): a setting passes only if its
+    AUC is higher and the paired 95% range for AUC(setting) -
+    AUC(one earlier answer, .519) lies fully above 0.
+  vs CatBoost, depth 4 (.644): a setting replaces it only if its AUC
+    is higher and the paired 95% range for AUC(setting) -
+    AUC(CatBoost, depth 4) lies fully above 0.
+
+setting                                        AUC  95% range       vs one [95% range]         vs depth 4 [95% range]     rule
+CatBoost, depth 4 (round 2 best)             0.644  [0.602, 0.682]   +0.125 [+0.084, +0.163]   +0.000 [+0.000, +0.000]  reference
+d3, 300 trees, lr .05                        0.633  [0.589, 0.671]   +0.114 [+0.071, +0.153]   -0.011 [-0.017, -0.004]  vs simple only
+d3, 600 trees, lr .05                        0.638  [0.596, 0.676]   +0.119 [+0.077, +0.158]   -0.006 [-0.011, -0.001]  vs simple only
+d4, 600 trees, lr .05                        0.642  [0.601, 0.679]   +0.123 [+0.082, +0.160]   -0.002 [-0.008, +0.004]  vs simple only
+d4, 900 trees, lr .03                        0.641  [0.600, 0.677]   +0.122 [+0.082, +0.160]   -0.003 [-0.011, +0.004]  vs simple only
+d4, 1500 trees, lr .02                       0.639  [0.597, 0.676]   +0.120 [+0.079, +0.158]   -0.005 [-0.015, +0.002]  vs simple only
+d5, 300 trees, lr .05                        0.644  [0.602, 0.682]   +0.125 [+0.084, +0.164]   -0.000 [-0.010, +0.008]  vs simple only
+d5, 600 trees, lr .05                        0.638  [0.596, 0.675]   +0.119 [+0.078, +0.159]   -0.006 [-0.021, +0.005]  vs simple only
+d5, 900 trees, lr .03                        0.643  [0.602, 0.680]   +0.124 [+0.084, +0.162]   -0.001 [-0.011, +0.009]  vs simple only
+d5, 1500 trees, lr .02                       0.640  [0.598, 0.678]   +0.121 [+0.081, +0.160]   -0.004 [-0.015, +0.005]  vs simple only
+d6, 300 trees, lr .05                        0.642  [0.599, 0.680]   +0.123 [+0.080, +0.162]   -0.002 [-0.017, +0.010]  vs simple only
+d6, 600 trees, lr .03                        0.641  [0.599, 0.679]   +0.122 [+0.079, +0.161]   -0.003 [-0.019, +0.009]  vs simple only
+d6, 900 trees, lr .03                        0.638  [0.597, 0.677]   +0.120 [+0.077, +0.159]   -0.005 [-0.021, +0.007]  vs simple only
+d6, 1500 trees, lr .02                       0.636  [0.594, 0.674]   +0.117 [+0.077, +0.157]   -0.008 [-0.026, +0.005]  vs simple only
+d7, 300 trees, lr .05                        0.637  [0.593, 0.675]   +0.118 [+0.076, +0.159]   -0.007 [-0.026, +0.007]  vs simple only
+d7, 600 trees, lr .03                        0.641  [0.600, 0.679]   +0.123 [+0.081, +0.161]   -0.002 [-0.017, +0.009]  vs simple only
+d8, 300 trees, lr .05                        0.643  [0.602, 0.680]   +0.124 [+0.084, +0.162]   -0.001 [-0.017, +0.012]  vs simple only
+d8, 600 trees, lr .03                        0.642  [0.601, 0.679]   +0.123 [+0.083, +0.161]   -0.002 [-0.019, +0.011]  vs simple only
+d6, 600 trees, lr .03, l2 6                  0.641  [0.599, 0.679]   +0.122 [+0.081, +0.161]   -0.003 [-0.015, +0.007]  vs simple only
+d6, 600 trees, lr .03, l2 10                 0.641  [0.600, 0.679]   +0.122 [+0.081, +0.162]   -0.003 [-0.018, +0.008]  vs simple only
+d6, 600 trees, lr .03, random_strength 2     0.642  [0.599, 0.680]   +0.124 [+0.082, +0.162]   -0.001 [-0.020, +0.013]  vs simple only
+d6, 600 trees, lr .03, random_strength 4     0.639  [0.593, 0.679]   +0.120 [+0.077, +0.161]   -0.005 [-0.025, +0.010]  vs simple only
+d6, 600 trees, lr .03, subsample .7          0.643  [0.601, 0.680]   +0.124 [+0.083, +0.162]   -0.001 [-0.013, +0.009]  vs simple only
+d6, 600 trees, lr .03, subsample .9          0.639  [0.597, 0.678]   +0.120 [+0.079, +0.160]   -0.005 [-0.023, +0.009]  vs simple only
+d6, 600 trees, lr .03, rsm .7                0.642  [0.600, 0.680]   +0.123 [+0.081, +0.162]   -0.002 [-0.015, +0.009]  vs simple only
+d6, 600 trees, lr .03, rsm .85               0.639  [0.598, 0.678]   +0.121 [+0.079, +0.160]   -0.004 [-0.018, +0.007]  vs simple only
+d4, 600 trees, lr .05, l2 10                 0.637  [0.596, 0.676]   +0.118 [+0.077, +0.158]   -0.007 [-0.017, +0.001]  vs simple only
+d4, 600 trees, lr .05, subsample .8          0.641  [0.599, 0.679]   +0.122 [+0.080, +0.160]   -0.003 [-0.014, +0.005]  vs simple only
+d6, 600 trees, lr .03, one_hot 255           0.641  [0.599, 0.679]   +0.122 [+0.079, +0.161]   -0.003 [-0.019, +0.009]  vs simple only
+d6, 600 trees, lr .03, Plain boosting        0.641  [0.599, 0.679]   +0.122 [+0.079, +0.161]   -0.003 [-0.019, +0.009]  vs simple only
+d6, 600 trees, lr .03, Lossguide 32 leaves   0.636  [0.594, 0.674]   +0.117 [+0.076, +0.156]   -0.008 [-0.023, +0.003]  vs simple only
+d6, 600 trees, lr .03, Bayesian .8           0.641  [0.598, 0.680]   +0.122 [+0.081, +0.162]   -0.003 [-0.018, +0.010]  vs simple only
+d5, 600 trees, lr .05, subsample .8, rsm .7  0.643  [0.604, 0.680]   +0.124 [+0.085, +0.162]   -0.001 [-0.013, +0.011]  vs simple only
+
+Settings that pass the rule vs the simple model: 32 of 32
+Settings that pass the rule vs CatBoost, depth 4: 0 of 32
+Highest AUC of the 32 settings: d5, 300 trees, lr .05 (0.644; minus one earlier answer +0.125 [+0.084, +0.164]; minus depth 4 -0.000 [-0.010, +0.008])
+Decision: no CatBoost setting beats CatBoost, depth 4 (AUC 0.644) by the rule. CatBoost, depth 4 stays the best model by the rule. Best point AUC: d5, 300 trees, lr .05 (0.644), not clearly higher.
+
+Notes:
+- All 32 settings use the same 57 features, the same rows and the same
+  5 folds by question. Nothing was chosen on the test folds.
+- The paired ranges use 1,000 bootstrap resamples over questions (the
+  same resample for the setting, the one-item baseline, the simple
+  model and CatBoost, depth 4).
+- 32 settings were tried. The best of 32 can look a little better by
+  chance, and the settings were compared on the same 5 folds. That is
+  why the rule was fixed before the runs, and why the chosen setting
+  still needs a check on other scores and study types.

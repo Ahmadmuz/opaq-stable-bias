@@ -1,0 +1,13 @@
+score,study_type,studies,mean_r,min_r,max_r
+score,online,28,0.067,-0.131,0.774
+score,lab,5,0.025,0.002,0.042
+score,class,2,0.134,0.007,0.260
+restr_score,online,28,0.102,-0.100,0.719
+restr_score,lab,5,0.055,0.023,0.078
+restr_score,class,2,0.145,0.057,0.233
+adjustment,online,28,0.159,-0.427,0.933
+adjustment,lab,5,0.015,-0.037,0.139
+adjustment,class,2,0.070,0.000,0.139
+absadjustment,online,28,0.082,-0.128,0.830
+absadjustment,lab,5,0.048,0.008,0.077
+absadjustment,class,2,0.090,0.025,0.155

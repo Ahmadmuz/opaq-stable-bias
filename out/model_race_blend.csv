@@ -1,0 +1,10 @@
+model,kind,auc,ci_low,ci_high,auc_minus_one,one_low,one_high,auc_minus_ref,ref_low,ref_high,auc_minus_net,net_low,net_high,beats_ref,passes_rule_simple,passes_rule_ref,beats_net,passes_rule_net,note
+one earlier answer,baseline,0.518770,,,,,,,,,,,,,,,,,simple baseline
+simple logistic model (ridge 1.0),reference,0.536756,,,,,,,,,,,,,,,,,Day 2 Part B model
+"CatBoost, depth 4 (round 2 best)",reference,0.643764,,,,,,,,,,,,,,,,,best model by the rule (round 2)
+"CatBoost, d5, 300 trees, lr .05",reference,0.643724,,,,,,,,,,,,,,,,,best point AUC of round 4 (32 settings)
+"tuned neural net (128 units, 600 steps)",reference,0.646507,,,,,,,,,,,,,,,,,best point AUC of round 3 (15 settings)
+"B1  5-seed average, CatBoost depth 5 (300 trees)",model,0.644010,0.601267,0.682817,+0.125241,+0.083643,+0.163692,+0.000246,-0.008285,+0.007196,-0.002496,-0.020236,+0.013234,yes,yes,no,no,no,"mean of 5 seeds, one per fold seed + 1000*s"
+"B2  probability average, CatBoost depth 5 + tuned net",model,0.653280,0.615104,0.688471,+0.134510,+0.095450,+0.171587,+0.009516,-0.001098,+0.022049,+0.006773,-0.000980,+0.013995,yes,yes,no,yes,no,0.5 x p(CatBoost d5 300) + 0.5 x p(net 128/600)
+"B3  rank average, CatBoost depth 5 + tuned net",model,0.652261,0.613036,0.687413,+0.133491,+0.094123,+0.171219,+0.008497,-0.000659,+0.019626,+0.005754,-0.003081,+0.014305,yes,yes,no,yes,no,0.5 x rank(CatBoost d5 300) + 0.5 x rank(net 128/600)
+"B4  probability average, 5-seed CatBoost depth 5 + tuned net",model,0.653601,0.615499,0.688680,+0.134831,+0.095468,+0.172274,+0.009837,-0.000571,+0.022345,+0.007094,-0.000419,+0.014385,yes,yes,no,yes,no,0.5 x p(5-seed CatBoost d5 300) + 0.5 x p(net 128/600)

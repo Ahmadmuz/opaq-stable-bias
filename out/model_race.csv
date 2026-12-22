@@ -1,0 +1,17 @@
+model,kind,auc,ci_low,ci_high,auc_minus_one_item,diff_low,diff_high,beats_current,diff_above_zero,passes_rule,notes
+biggest group (always 0),baseline,0.5000,0.5000,0.5000,-0.0188,-0.0288,-0.0091,no,no,,simple baseline
+one earlier answer,baseline,0.5188,0.5091,0.5288,+0.0000,+0.0000,+0.0000,no,no,,simple baseline
+logistic ridge 1.0 (current),model,0.5368,0.5121,0.5565,+0.0180,-0.0056,+0.0377,no,no,no,"same model as Day 2, Part B"
+logistic ridge 0.1,model,0.5368,0.5121,0.5565,+0.0180,-0.0056,+0.0377,yes,no,no,less penalty on the weights
+logistic ridge 10,model,0.5367,0.5121,0.5564,+0.0179,-0.0056,+0.0376,no,no,no,more penalty on the weights
+"logistic, question facts only",model,0.5226,0.4869,0.5525,+0.0038,-0.0336,+0.0349,no,no,no,no other-answer pull features
+"logistic, other answers only",model,0.5340,0.5208,0.5465,+0.0153,+0.0038,+0.0258,no,yes,no,no question facts
+logistic with squared terms,model,0.5488,0.5220,0.5719,+0.0300,+0.0045,+0.0529,yes,yes,yes,adds squares of 5 numeric/fraction features
+least-squares line,model,0.5365,0.5116,0.5563,+0.0177,-0.0060,+0.0373,no,no,no,linear regression on the 0/1 label
+linear discriminant (LDA),model,0.5365,0.5116,0.5563,+0.0177,-0.0061,+0.0373,no,no,no,"one shared covariance, linear score"
+Gaussian naive Bayes,model,0.5190,0.5032,0.5337,+0.0002,-0.0153,+0.0163,no,no,no,features treated as independent
+decision stump,model,0.5241,0.5160,0.5323,+0.0053,-0.0035,+0.0138,no,no,no,"one feature, one cut"
+bagged stumps (40),model,0.4939,0.4652,0.5209,-0.0249,-0.0536,+0.0034,no,no,no,"40 stumps, 12 random features each, bootstrap rows"
+boosted stumps (60 rounds),model,0.5165,0.5007,0.5322,-0.0023,-0.0200,+0.0154,no,no,no,"gradient boosting, one split per round, lr 0.1"
+1-D k-nearest neighbours (k=200),model,0.5223,0.5129,0.5304,+0.0035,-0.0061,+0.0123,no,no,no,neighbours by other-answer pull rank only
+small neural net (8 hidden units),model,0.6194,0.5756,0.6600,+0.1007,+0.0571,+0.1417,yes,yes,yes,"1 hidden layer, tanh, Adam, weight decay 1e-3"

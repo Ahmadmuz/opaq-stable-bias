@@ -1,0 +1,21 @@
+Where does the best tuned neural net's gain come from? Feature-subset check
+Model: neural net, 128 hidden units, 600 steps, lr .01, l2 1e-3 (score column).
+Same 60,343 rows, features and 5 folds by question as model_race.py.
+
+NEURAL NET (128 units, 600 steps) WITH SUBSETS OF THE FEATURES (AUC on the test folds)
+  all features                             0.647   (152s)
+  question facts only (Xb)                 0.621   (160s)
+  other answers only (om, oc, omiss)       0.533   (149s)
+  all without anchor_pos                   0.609   (157s)
+
+For comparison (from model_race_gbdt_why.txt and model_race_drivers.txt):
+  CatBoost, depth 4: all .644; question facts only .623; other answers only .525.
+  Neural net 8 units, 120 steps: question facts only .589; other answers only .532.
+  Baseline: one earlier answer .519; simple logistic model .537; CatBoost .644.
+
+Notes:
+- anchor_pos = where the anchor a person saw sits among the question's
+  anchors (0 = lowest, 1 = highest, 0.5 = only one anchor).
+- question-type dummies = the 10 one-hot study-detail columns
+  (experiment_type, incentive, direction, comparative_question,
+  stimulitype, sampletype, scaletype, anchortype, tasktype, published).

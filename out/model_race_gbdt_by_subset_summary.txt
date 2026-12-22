@@ -1,0 +1,40 @@
+Day 2 follow-up, round 2 - CatBoost (depth 4): score and study-type checks
+Same 60,343 rows, features and 5 folds by question as Day 2-3.
+Model: CatBoost, depth 4, 300 trees, lr .05, l2 3 (best tree model).
+Rule 1 (vs simple logistic model): the tree model holds in a group
+only if its AUC is higher than the simple logistic model's AUC there
+and the paired 95% range for AUC(tree) - AUC(one earlier answer)
+lies fully above 0.
+Rule 2 (vs small neural net): the tree model is better than the
+neural net in a group only if its AUC is higher and the paired 95%
+range for AUC(tree) - AUC(neural net) lies fully above 0.
+
+subset  score         tree AUC  95% range       one-item minus one [95% range]      logistic net AUC vs net [95% range]       rule
+all     score            0.644  [0.602, 0.682]     0.519  +0.125 [+0.084, +0.163]     0.537   0.619  +0.024 [+0.005, +0.044]  PASSES | beats net
+all     restr_score      0.611  [0.576, 0.639]     0.524  +0.086 [+0.054, +0.113]     0.537   0.592  +0.019 [+0.003, +0.035]  PASSES | beats net
+all     adjustment       0.642  [0.599, 0.680]     0.519  +0.123 [+0.080, +0.162]     0.537   0.619  +0.023 [+0.004, +0.041]  PASSES | beats net
+all     absadjustment    0.698  [0.667, 0.727]     0.544  +0.153 [+0.120, +0.187]     0.571   0.680  +0.017 [+0.002, +0.032]  PASSES | beats net
+online  score            0.657  [0.603, 0.705]     0.516  +0.140 [+0.087, +0.187]     0.535   0.624  +0.033 [+0.005, +0.060]  PASSES | beats net
+online  restr_score      0.620  [0.577, 0.655]     0.521  +0.099 [+0.065, +0.130]     0.539   0.595  +0.025 [+0.006, +0.048]  PASSES | beats net
+online  adjustment       0.658  [0.601, 0.707]     0.516  +0.141 [+0.087, +0.190]     0.535   0.624  +0.034 [+0.006, +0.061]  PASSES | beats net
+online  absadjustment    0.716  [0.682, 0.747]     0.535  +0.181 [+0.143, +0.219]     0.581   0.704  +0.012 [-0.006, +0.031]  PASSES
+lab     score            0.626  [0.594, 0.657]     0.533  +0.092 [+0.061, +0.127]     0.577   0.579  +0.046 [+0.007, +0.110]  PASSES | beats net
+lab     restr_score      0.604  [0.570, 0.636]     0.531  +0.072 [+0.042, +0.108]     0.556   0.595  +0.008 [-0.012, +0.027]  PASSES
+lab     adjustment       0.626  [0.594, 0.657]     0.533  +0.092 [+0.061, +0.127]     0.577   0.579  +0.046 [+0.007, +0.110]  PASSES | beats net
+lab     absadjustment    0.653  [0.614, 0.690]     0.578  +0.074 [+0.047, +0.103]     0.612   0.635  +0.017 [-0.008, +0.059]  PASSES
+class   score            0.634  [0.548, 0.683]     0.621  +0.013 [-0.072, +0.053]     0.671   0.643  -0.009 [-0.067, +0.044]  no
+class   restr_score      0.627  [0.576, 0.681]     0.619  +0.008 [-0.073, +0.048]     0.657   0.663  -0.036 [-0.099, +0.018]  no
+class   adjustment       0.634  [0.548, 0.683]     0.621  +0.013 [-0.072, +0.053]     0.671   0.643  -0.009 [-0.067, +0.044]  no
+class   absadjustment    0.624  [0.579, 0.746]     0.606  +0.018 [-0.021, +0.119]     0.646   0.651  -0.027 [-0.059, +0.000]  no
+
+Groups where the tree model passes rule 1 (vs simple model): 12 of 16
+  all x score (0.644); all x restr_score (0.611); all x adjustment (0.642); all x absadjustment (0.698); online x score (0.657); online x restr_score (0.620); online x adjustment (0.658); online x absadjustment (0.716); lab x score (0.626); lab x restr_score (0.604); lab x adjustment (0.626); lab x absadjustment (0.653)
+Groups where it does not pass rule 1: class x score; class x restr_score; class x adjustment; class x absadjustment
+
+Groups where the tree model beats the neural net by rule 2: 9 of 16
+  all x score (0.644 vs 0.619); all x restr_score (0.611 vs 0.592); all x adjustment (0.642 vs 0.619); all x absadjustment (0.698 vs 0.680); online x score (0.657 vs 0.624); online x restr_score (0.620 vs 0.595); online x adjustment (0.658 vs 0.624); lab x score (0.626 vs 0.579); lab x adjustment (0.626 vs 0.579)
+
+Note: 'beats logistic' compares with the simple logistic model
+(ridge 1.0) from Day 2, Part B, same rows and folds. The neural net
+column reproduces out/model_race_by_subset.csv exactly (checked).
+Field and mixed have no rows. Class is small (596 rows, 6 questions).

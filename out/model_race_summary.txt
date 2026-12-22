@@ -1,0 +1,41 @@
+Day 2 follow-up - can another model beat the logistic model?
+Score column: score; 60,343 person-question rows, 8,522 people, 35 studies, 351 questions
+Same features and same 5 folds by question as Day 2, Part B.
+Current model: logistic regression, ridge 1.0: AUC 0.537 [0.512, 0.556]
+One earlier answer baseline: AUC 0.519
+
+HONEST RULE (fixed before the runs):
+  A new model can replace the current model only if
+    (a) its AUC is higher than the current model's AUC, and
+    (b) the paired 95% range for AUC(new model) - AUC(one earlier
+        answer) lies fully above 0.
+
+model                                    AUC  95% range       minus one  95% range         rule
+biggest group (always 0)               0.500  [0.500, 0.500]     -0.019  [-0.029, -0.009]  baseline
+one earlier answer                     0.519  [0.509, 0.529]     +0.000  [+0.000, +0.000]  baseline
+logistic ridge 1.0 (current)           0.537  [0.512, 0.556]     +0.018  [-0.006, +0.038]  no
+logistic ridge 0.1                     0.537  [0.512, 0.557]     +0.018  [-0.006, +0.038]  no
+logistic ridge 10                      0.537  [0.512, 0.556]     +0.018  [-0.006, +0.038]  no
+logistic, question facts only          0.523  [0.487, 0.553]     +0.004  [-0.034, +0.035]  no
+logistic, other answers only           0.534  [0.521, 0.546]     +0.015  [+0.004, +0.026]  no
+logistic with squared terms            0.549  [0.522, 0.572]     +0.030  [+0.005, +0.053]  PASSES
+least-squares line                     0.536  [0.512, 0.556]     +0.018  [-0.006, +0.037]  no
+linear discriminant (LDA)              0.536  [0.512, 0.556]     +0.018  [-0.006, +0.037]  no
+Gaussian naive Bayes                   0.519  [0.503, 0.534]     +0.000  [-0.015, +0.016]  no
+decision stump                         0.524  [0.516, 0.532]     +0.005  [-0.004, +0.014]  no
+bagged stumps (40)                     0.494  [0.465, 0.521]     -0.025  [-0.054, +0.003]  no
+boosted stumps (60 rounds)             0.516  [0.501, 0.532]     -0.002  [-0.020, +0.015]  no
+1-D k-nearest neighbours (k=200)       0.522  [0.513, 0.530]     +0.004  [-0.006, +0.012]  no
+small neural net (8 hidden units)      0.619  [0.576, 0.660]     +0.101  [+0.057, +0.142]  PASSES
+
+Models that pass the rule: logistic with squared terms, small neural net (8 hidden units)
+Highest AUC of the 14 models: small neural net (8 hidden units) (0.619; minus one earlier answer +0.101 [+0.057, +0.142])
+Decision: use small neural net (8 hidden units) (AUC 0.619). Score and study-type checks: see out/model_race_by_subset_summary.txt.
+
+Notes:
+- 'beats current' compares each model with the current model's AUC.
+  The current model is one of the 14, so it does not beat itself.
+- The paired range uses 1,000 bootstrap resamples over questions
+  (the same resample for the model and the one-item baseline).
+- 14 models were tried. The best of 14 can look a little better by
+  chance. That is why the rule was fixed before the runs.

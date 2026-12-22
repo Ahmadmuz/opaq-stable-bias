@@ -1,0 +1,13 @@
+model,kind,auc,ci_low,ci_high,auc_minus_one,one_low,one_high,auc_minus_ref,ref_low,ref_high,auc_minus_net,net_low,net_high,beats_ref,passes_rule_simple,passes_rule_ref,beats_net,passes_rule_net,note
+one earlier answer,baseline,0.518770,,,,,,,,,,,,,,,,,simple baseline
+simple logistic model (ridge 1.0),reference,0.536756,,,,,,,,,,,,,,,,,Day 2 Part B model
+"CatBoost, depth 4 (round 2 best)",reference,0.643764,,,,,,,,,,,,,,,,,best model by the rule (round 2)
+"5-seed CatBoost, depth 5 (300 trees)",reference,0.644010,,,,,,,,,,,,,,,,,round 5 B1
+"tuned neural net (128 units, 600 steps)",reference,0.646507,,,,,,,,,,,,,,,,,best point AUC of round 3 (15 settings)
+"hist GBDT, 31 leaves (round 2)",reference,0.636390,,,,,,,,,,,,,,,,,round 2 tree model
+C1  probability average 0.6 x CatBoost (5 seeds) + 0.4 x tuned net,model,0.653628,0.614720,0.689115,+0.134859,+0.095824,+0.172646,+0.009865,-0.000032,+0.021113,+0.007122,-0.002022,+0.015674,yes,yes,no,yes,no,0.6 p(5-seed CatBoost d5 300) + 0.4 p(net 128/600)
+C2  probability average 0.4 x CatBoost (5 seeds) + 0.6 x tuned net,model,0.653016,0.614944,0.687880,+0.134246,+0.095619,+0.170835,+0.009252,-0.001941,+0.022821,+0.006509,+0.000714,+0.012001,yes,yes,no,yes,yes,0.4 p(5-seed CatBoost d5 300) + 0.6 p(net 128/600)
+C3  log-odds average 0.5 x CatBoost (5 seeds) + 0.5 x tuned net,model,0.653661,0.615419,0.688524,+0.134891,+0.095379,+0.172300,+0.009897,-0.000417,+0.022432,+0.007154,-0.000291,+0.014094,yes,yes,no,yes,no,sigmoid(0.5 logit(5-seed CatBoost d5 300) + 0.5 logit(net 128/600))
+C4  log-odds average 0.4 x CatBoost (5 seeds) + 0.6 x tuned net,model,0.653260,0.615037,0.688270,+0.134490,+0.095896,+0.171371,+0.009496,-0.001608,+0.022737,+0.006753,+0.000975,+0.012399,yes,yes,no,yes,yes,sigmoid(0.4 logit(5-seed CatBoost d5 300) + 0.6 logit(net 128/600))
+"C5  equal probability average, CatBoost (5 seeds) + tuned net + simple logistic",model,0.651157,0.612813,0.685484,+0.132387,+0.093929,+0.168712,+0.007393,-0.002902,+0.019000,+0.004650,-0.002278,+0.011754,yes,yes,no,yes,no,"mean of p(5-seed CatBoost d5 300), p(net 128/600), p(simple logistic)"
+"C6  equal probability average, CatBoost (5 seeds) + tuned net + hist GBDT 31 leaves",model,0.652654,0.614527,0.688494,+0.133885,+0.094431,+0.171123,+0.008890,-0.001250,+0.021666,+0.006148,-0.001747,+0.014691,yes,yes,no,yes,no,"mean of p(5-seed CatBoost d5 300), p(net 128/600), p(hist GBDT 31 leaves)"

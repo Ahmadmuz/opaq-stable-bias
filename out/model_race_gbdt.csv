@@ -1,0 +1,13 @@
+model,kind,auc,ci_low,ci_high,auc_minus_one_item,diff_low,diff_high,beats_current,diff_above_zero,passes_rule,nn_auc,auc_minus_nn,vs_nn_low,vs_nn_high,beats_nn,passes_rule_vs_nn,notes
+one earlier answer,baseline,0.518770,0.509106,0.528801,+0.000000,+0.000000,+0.000000,no,no,,0.619427,-0.100657,-0.141718,-0.057094,no,,simple baseline
+logistic ridge 1.0 (current),reference,0.536756,0.512118,0.556500,+0.017987,-0.005629,+0.037686,no,no,,0.619427,-0.082670,-0.129893,-0.041603,no,,"same model as Day 2, Part B"
+small neural net (8 hidden units),reference,0.619427,0.575566,0.660050,+0.100657,+0.057087,+0.141715,yes,yes,,0.619427,+0.000000,+0.000000,+0.000000,no,,best model of the 14-model check
+"hist GBDT, 7 leaves",model,0.624775,0.584292,0.661026,+0.106006,+0.066009,+0.143967,yes,yes,yes,0.619427,+0.005348,-0.015731,+0.027566,yes,no,"HistGradientBoostingClassifier: 300 trees, lr .05, leaf 7, min leaf 200, l2 1"
+"hist GBDT, 15 leaves",model,0.633440,0.594838,0.669186,+0.114671,+0.075900,+0.150785,yes,yes,yes,0.619427,+0.014014,-0.006615,+0.035477,yes,no,"HistGradientBoostingClassifier: 200 trees, lr .05, leaf 15, min leaf 100, l2 1"
+"hist GBDT, 31 leaves",model,0.636390,0.600867,0.672175,+0.117620,+0.080105,+0.154295,yes,yes,yes,0.619427,+0.016963,-0.005785,+0.040450,yes,no,"HistGradientBoostingClassifier: 200 trees, lr .05, leaf 31, min leaf 50, l2 1"
+"hist GBDT, 15 leaves, slow",model,0.632312,0.594705,0.667489,+0.113542,+0.074628,+0.150108,yes,yes,yes,0.619427,+0.012885,-0.007521,+0.034137,yes,no,"HistGradientBoostingClassifier: 600 trees, lr .02, leaf 15, min leaf 100, l2 5"
+"CatBoost, depth 3",model,0.633179,0.588780,0.671203,+0.114409,+0.070781,+0.153196,yes,yes,yes,0.619427,+0.013752,-0.005569,+0.034723,yes,no,"CatBoost: 300 trees, depth 3, lr .05, l2 3"
+"CatBoost, depth 4",model,0.643764,0.602072,0.681691,+0.124994,+0.083513,+0.163011,yes,yes,yes,0.619427,+0.024337,+0.005123,+0.044038,yes,yes,"CatBoost: 300 trees, depth 4, lr .05, l2 3"
+"CatBoost, depth 6",model,0.641631,0.598576,0.680322,+0.122861,+0.079926,+0.161519,yes,yes,yes,0.619427,+0.022204,+0.002516,+0.040449,yes,yes,"CatBoost: 300 trees, depth 6, lr .05, l2 3"
+"CatBoost, depth 4, slow",model,0.639774,0.595512,0.678141,+0.121005,+0.078775,+0.159631,yes,yes,yes,0.619427,+0.020348,+0.001037,+0.038185,yes,yes,"CatBoost: 800 trees, depth 4, lr .02, l2 3"
+"classic GBDT, depth 3",model,0.622272,0.579051,0.658663,+0.103502,+0.062205,+0.142889,yes,yes,yes,0.619427,+0.002845,-0.022410,+0.029253,yes,no,"GradientBoostingClassifier: 150 trees, depth 3, lr .05, subsample .8"

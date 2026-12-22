@@ -1,0 +1,129 @@
+Day 2 follow-up, round 8 - the stacked blend S1 and the C3 blend on
+the 4 scores and 3 study types (16 groups)
+Same 60,343 person-question rows (split by study type where needed),
+up to 57 features (question facts, study details and the person's
+other answers; a group with fewer levels has fewer dummy columns),
+5 folds by question re-shuffled inside each group, paired bootstrap
+over questions (1,000 resamples) - same steps as the earlier checks.
+
+Models in each group:
+  CatBoost, depth 4, 300 trees, lr .05, l2 3 (round 2 best)
+  tuned neural net, 128 units, 600 steps (round 3 best)
+  S1: stack of CatBoost depth 4 + tuned net; the meta weights
+      (logistic on log-odds, ridge 1.0, intercept) are fitted inside
+      each group with nested splits by question, on the training
+      folds only; features rebuilt inside every split
+  C3: sigmoid(0.5 logit(5-seed CatBoost depth 5) + 0.5 logit(tuned
+      net)); fixed 0.5/0.5 weights; each seed trained on the same
+      4 training folds as the other models
+
+HONEST RULE (same as earlier rounds, fixed before the run):
+  vs the simple logistic model: a model holds in a group only if its
+    AUC is higher than the simple model's AUC for that group and the
+    paired 95% range for AUC(model) - AUC(one earlier answer) lies
+    fully above 0.
+  vs another model: a model beats the other in a group only if its
+    AUC is higher and the paired 95% range for the gap lies fully
+    above 0; if the range lies fully below 0, the other is clearly
+    better; otherwise they are not clearly different.
+
+S1 IN EACH GROUP (against the simple model, CatBoost, the net, C3):
+subset  score         S1 AUC 95% range       vs one [95% range]         vs CatBoost d4 [95% range]       vs net [95% range]           vs C3 [95% range]            rule
+all     score          0.650 [0.610, 0.687]  +0.131 [+0.090, +0.171]    +0.006 [+0.000, +0.015]          +0.004 [-0.007, +0.014]      -0.004 [-0.009, +0.002]      vs simple; BEATS CATBOOST; n.s. vs net; n.s. vs C3
+all     restr_score    0.616 [0.582, 0.644]  +0.091 [+0.057, +0.118]    +0.005 [-0.003, +0.013]          +0.004 [-0.007, +0.015]      -0.004 [-0.009, +0.001]      vs simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+all     adjustment     0.647 [0.605, 0.684]  +0.128 [+0.086, +0.168]    +0.005 [-0.001, +0.012]          +0.001 [-0.011, +0.012]      -0.006 [-0.013, -0.001]      vs simple; n.s. vs CatBoost; n.s. vs net; C3 better
+all     absadjustment  0.699 [0.669, 0.728]  +0.155 [+0.122, +0.189]    +0.001 [-0.002, +0.005]          +0.008 [-0.002, +0.017]      -0.001 [-0.007, +0.004]      vs simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+online  score          0.654 [0.598, 0.702]  +0.138 [+0.086, +0.186]    -0.002 [-0.014, +0.011]          +0.011 [-0.009, +0.032]      -0.005 [-0.019, +0.008]      vs simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+online  restr_score    0.620 [0.575, 0.657]  +0.099 [+0.063, +0.132]    +0.000 [-0.004, +0.005]          +0.011 [-0.003, +0.024]      -0.001 [-0.008, +0.006]      vs simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+online  adjustment     0.657 [0.599, 0.707]  +0.140 [+0.089, +0.190]    -0.001 [-0.011, +0.010]          +0.013 [-0.005, +0.034]      -0.002 [-0.015, +0.008]      vs simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+online  absadjustment  0.724 [0.689, 0.754]  +0.189 [+0.149, +0.228]    +0.008 [+0.001, +0.016]          +0.010 [+0.000, +0.022]      -0.001 [-0.007, +0.004]      vs simple; BEATS CATBOOST; beats net; n.s. vs C3
+lab     score          0.620 [0.591, 0.650]  +0.086 [+0.055, +0.119]    -0.006 [-0.014, +0.000]          +0.029 [+0.003, +0.071]      +0.010 [-0.002, +0.033]      vs simple; n.s. vs CatBoost; beats net; n.s. vs C3
+lab     restr_score    0.604 [0.570, 0.636]  +0.072 [+0.040, +0.107]    +0.000 [-0.010, +0.011]          +0.007 [-0.004, +0.021]      -0.003 [-0.008, +0.001]      vs simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+lab     adjustment     0.620 [0.591, 0.650]  +0.086 [+0.055, +0.119]    -0.006 [-0.014, +0.000]          +0.029 [+0.003, +0.071]      +0.010 [-0.002, +0.033]      vs simple; n.s. vs CatBoost; beats net; n.s. vs C3
+lab     absadjustment  0.638 [0.604, 0.673]  +0.059 [+0.031, +0.090]    -0.015 [-0.025, -0.003]          +0.013 [-0.009, +0.034]      -0.011 [-0.020, -0.001]      vs simple; CatBoost better; n.s. vs net; C3 better
+class   score          0.590 [0.403, 0.682]  -0.031 [-0.182, +0.011]    -0.044 [-0.189, +0.017]          +0.016 [-0.206, +0.181]      -0.034 [-0.229, +0.061]      FAILS simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+class   restr_score    0.544 [0.491, 0.618]  -0.076 [-0.133, -0.026]    -0.083 [-0.162, +0.007]          -0.080 [-0.170, +0.026]      -0.092 [-0.172, +0.003]      FAILS simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+class   adjustment     0.590 [0.403, 0.682]  -0.031 [-0.182, +0.011]    -0.044 [-0.189, +0.017]          +0.016 [-0.206, +0.181]      -0.034 [-0.229, +0.061]      FAILS simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+class   absadjustment  0.606 [0.583, 0.702]  +0.000 [-0.021, +0.065]    -0.018 [-0.061, +0.027]          -0.029 [-0.062, +0.011]      -0.030 [-0.086, +0.025]      FAILS simple; n.s. vs CatBoost; n.s. vs net; n.s. vs C3
+
+C3 IN EACH GROUP (for comparison, same rule):
+subset  score         C3 AUC 95% range       vs one [95% range]         vs CatBoost d4 [95% range]       vs net [95% range]           rule
+all     score          0.654 [0.615, 0.689]  +0.135 [+0.095, +0.172]    +0.010 [-0.000, +0.022]          +0.007 [-0.000, +0.014]      vs simple; n.s. vs CatBoost; n.s. vs net
+all     restr_score    0.619 [0.588, 0.646]  +0.095 [+0.064, +0.121]    +0.008 [-0.002, +0.018]          +0.008 [+0.001, +0.015]      vs simple; n.s. vs CatBoost; beats net
+all     adjustment     0.653 [0.615, 0.688]  +0.135 [+0.095, +0.171]    +0.011 [+0.001, +0.022]          +0.007 [-0.000, +0.014]      vs simple; BEATS CATBOOST; n.s. vs net
+all     absadjustment  0.700 [0.669, 0.729]  +0.156 [+0.122, +0.190]    +0.003 [-0.005, +0.012]          +0.009 [+0.005, +0.014]      vs simple; n.s. vs CatBoost; beats net
+online  score          0.660 [0.601, 0.712]  +0.143 [+0.090, +0.193]    +0.003 [-0.008, +0.015]          +0.016 [+0.005, +0.030]      vs simple; n.s. vs CatBoost; beats net
+online  restr_score    0.621 [0.578, 0.660]  +0.100 [+0.063, +0.134]    +0.001 [-0.009, +0.011]          +0.012 [+0.005, +0.020]      vs simple; n.s. vs CatBoost; beats net
+online  adjustment     0.659 [0.600, 0.711]  +0.142 [+0.089, +0.192]    +0.001 [-0.010, +0.013]          +0.016 [+0.004, +0.029]      vs simple; n.s. vs CatBoost; beats net
+online  absadjustment  0.725 [0.688, 0.757]  +0.191 [+0.149, +0.231]    +0.009 [-0.002, +0.023]          +0.012 [+0.005, +0.019]      vs simple; n.s. vs CatBoost; beats net
+lab     score          0.610 [0.581, 0.638]  +0.076 [+0.047, +0.106]    -0.016 [-0.043, -0.000]          +0.019 [+0.004, +0.039]      vs simple; CatBoost better; beats net
+lab     restr_score    0.607 [0.573, 0.639]  +0.076 [+0.043, +0.108]    +0.003 [-0.009, +0.016]          +0.011 [+0.002, +0.022]      vs simple; n.s. vs CatBoost; beats net
+lab     adjustment     0.610 [0.581, 0.638]  +0.076 [+0.047, +0.106]    -0.016 [-0.043, -0.000]          +0.019 [+0.004, +0.039]      vs simple; CatBoost better; beats net
+lab     absadjustment  0.648 [0.611, 0.684]  +0.070 [+0.039, +0.102]    -0.004 [-0.018, +0.008]          +0.023 [+0.008, +0.039]      vs simple; n.s. vs CatBoost; beats net
+class   score          0.624 [0.559, 0.686]  +0.003 [-0.099, +0.073]    -0.010 [-0.069, +0.048]          +0.050 [-0.003, +0.128]      FAILS simple; n.s. vs CatBoost; n.s. vs net
+class   restr_score    0.636 [0.577, 0.696]  +0.016 [-0.056, +0.055]    +0.009 [-0.008, +0.032]          +0.012 [-0.008, +0.040]      FAILS simple; n.s. vs CatBoost; n.s. vs net
+class   adjustment     0.624 [0.559, 0.686]  +0.003 [-0.099, +0.073]    -0.010 [-0.069, +0.048]          +0.050 [-0.003, +0.128]      FAILS simple; n.s. vs CatBoost; n.s. vs net
+class   absadjustment  0.636 [0.571, 0.769]  +0.030 [-0.017, +0.136]    +0.011 [-0.012, +0.034]          +0.000 [-0.021, +0.033]      FAILS simple; n.s. vs CatBoost; n.s. vs net
+
+COUNTS (out of 16 groups)
+  S1 passes the rule vs the simple model: 12 of 16  (fails: class x score, class x restr_score, class x adjustment, class x absadjustment)
+  C3 passes the rule vs the simple model: 12 of 16  (fails: class x score, class x restr_score, class x adjustment, class x absadjustment)
+
+  S1 vs CatBoost, depth 4: S1 beats it by the rule in 2 of 16; CatBoost is clearly better in 1; not clearly different in 13
+    S1 beats CatBoost in: all x score, online x absadjustment
+    CatBoost clearly better in: lab x absadjustment
+  C3 vs CatBoost, depth 4: C3 beats it by the rule in 1 of 16; CatBoost is clearly better in 2; not clearly different in 13
+    C3 beats CatBoost in: all x adjustment
+    CatBoost clearly better in: lab x score, lab x adjustment
+
+  S1 vs tuned net: S1 beats it in 3 of 16; the net is clearly better in 0; not clearly different in 13
+    S1 beats the net in: online x absadjustment, lab x score, lab x adjustment
+    Net clearly better in: none
+  C3 vs tuned net: C3 beats it in 10 of 16; the net is clearly better in 0; not clearly different in 6
+    C3 beats the net in: all x restr_score, all x absadjustment, online x score, online x restr_score, online x adjustment, online x absadjustment, lab x score, lab x restr_score, lab x adjustment, lab x absadjustment
+    Net clearly better in: none
+
+  S1 vs C3: S1 beats C3 by the rule in 0 of 16; C3 beats S1 in 2; not clearly different in 14
+    S1 beats C3 in: none
+    C3 beats S1 in: all x adjustment, lab x absadjustment
+
+LEARNED S1 WEIGHTS (raw log-odds weights, mean over the 5 folds)
+  subset  score          CatBoost  tuned net  CatBoost weights by fold
+  all     score            +0.676     +0.159  +0.560 +0.661 +0.651 +0.830 +0.679
+  all     restr_score      +0.483     +0.259  +0.382 +0.389 +0.542 +0.695 +0.407
+  all     adjustment       +0.704     +0.143  +0.562 +0.637 +0.676 +0.891 +0.754
+  all     absadjustment    +0.800     +0.200  +0.641 +0.863 +0.815 +0.914 +0.765
+  online  score            +0.816     +0.024  +0.764 +0.448 +0.774 +0.845 +1.248
+  online  restr_score      +0.669     +0.127  +0.569 +0.670 +0.597 +0.724 +0.787
+  online  adjustment       +0.819     +0.025  +0.790 +0.445 +0.756 +0.892 +1.211
+  online  absadjustment    +0.789     +0.223  +0.790 +0.713 +0.896 +0.897 +0.650
+  lab     score            +0.493     +0.183  +0.685 +0.399 +0.367 +0.475 +0.538
+  lab     restr_score      +0.417     +0.202  +0.512 +0.359 +0.435 +0.515 +0.264
+  lab     adjustment       +0.493     +0.183  +0.685 +0.399 +0.367 +0.475 +0.538
+  lab     absadjustment    +0.455     +0.266  +0.385 +0.507 +0.425 +0.602 +0.354
+  class   score            +0.284     +0.043  +0.466 +0.242 +0.210 +0.526 -0.027
+  class   restr_score      +0.225     -0.071  +0.217 +0.319 +0.182 +0.138 +0.273
+  class   adjustment       +0.284     +0.043  +0.466 +0.242 +0.210 +0.526 -0.027
+  class   absadjustment    +0.098     +0.089  +0.219 -0.006 +0.162 +0.170 -0.055
+
+Reference checks:
+  CatBoost depth 4, tuned net, simple logistic model and the one-item
+  baseline match out/model_race_gbdt_by_subset.csv,
+  out/model_race_nn_tune_by_subset.csv and out/partb_results.csv in all
+  16 groups (largest difference 4.9e-05). All x score reproduces
+  S1 from out/model_race_stack.csv (0.650129) and C3 from
+  out/model_race_blend2.csv (0.653661).
+
+Notes:
+- Each group uses its own 5-fold split by question (same seed and
+  same steps as the earlier group checks). The paired range resamples
+  whole questions inside the group (1,000 times), with the same
+  resamples for every model.
+- Class is small (596 rows, 6 questions, 2 studies): its ranges
+  cover question variation only and are wide. Treat class as tentative.
+- C3 uses fixed 0.5/0.5 log-odds weights, so no weight fitting is
+  needed in a group. S1's weights are fitted on inner splits of each
+  group's training folds only. Both blends use base models and
+  settings chosen in earlier rounds on these same rows.
+- The all x score S1 pass vs CatBoost depth 4 (round 7) had a lower
+  range end of +.0001. The other 15 groups are new checks of S1.

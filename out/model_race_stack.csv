@@ -1,0 +1,8 @@
+model,kind,auc,ci_low,ci_high,auc_minus_one,one_low,one_high,auc_minus_ref,ref_low,ref_high,auc_minus_net,net_low,net_high,beats_ref,passes_rule_simple,passes_rule_ref,beats_net,passes_rule_net,note
+one earlier answer,baseline,0.518770,,,,,,,,,,,,,,,,,simple baseline
+simple logistic model (ridge 1.0),reference,0.536756,,,,,,,,,,,,,,,,,Day 2 Part B model
+"CatBoost, depth 4 (round 2 best)",reference,0.643764,,,,,,,,,,,,,,,,,best model by the rule (round 2)
+"tuned neural net (128 units, 600 steps) (round 3)",reference,0.646507,,,,,,,,,,,,,,,,,best point AUC of round 3
+"hist GBDT, 31 leaves (round 2)",reference,0.636390,,,,,,,,,,,,,,,,,round 2 tree model
+S1  stack of CatBoost depth 4 + tuned net (weights learned on training folds),model,0.650129,0.609940,0.687041,+0.131359,+0.089763,+0.170616,+0.006365,+0.000123,+0.015429,+0.003622,-0.007478,+0.014221,yes,yes,yes,yes,no,"meta: logistic on log-odds, ridge 1.0; base: cat, net; weights fitted on inner splits of the training folds only"
+S2  stack of CatBoost depth 4 + tuned net + hist GBDT 31 leaves (weights learned on training folds),model,0.648239,0.608536,0.684866,+0.129470,+0.088120,+0.167482,+0.004475,-0.003458,+0.014424,+0.001733,-0.008403,+0.012318,yes,yes,no,yes,no,"meta: logistic on log-odds, ridge 1.0; base: cat, net, hist; weights fitted on inner splits of the training folds only"

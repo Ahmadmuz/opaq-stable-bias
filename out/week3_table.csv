@@ -1,0 +1,9 @@
+group,kind,rows,questions,studies,model_auc,ci_low,ci_high,auc_one_item,reliability_r,r_studies,notes
+score,score,60343,351,35,0.5368,0.5121,0.5565,0.5188,0.064,35,all data
+restr_score,score,60343,351,35,0.5369,0.5210,0.5523,0.5243,0.098,35,all data
+adjustment,score,60343,351,35,0.5367,0.5121,0.5565,0.5188,0.133,35,all data
+absadjustment,score,60343,351,35,0.5711,0.5341,0.6077,0.5442,0.078,35,all data
+online,study_type,45526,287,28,0.5350,0.5102,0.5610,0.5165,0.067,28,
+lab,study_type,14221,58,5,0.5771,0.5273,0.6236,0.5332,0.025,5,
+class,study_type,596,6,2,0.6714,0.6249,0.7289,0.6213,0.134,2,"tentative: small group (2 studies, 6 questions); one earlier answer alone gives 0.621"
+"Field, Mixed",study_type,,,,,,,,,,no rows in the data

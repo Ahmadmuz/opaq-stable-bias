@@ -1,0 +1,36 @@
+Reliability check - out/opaq_clean.csv - score column: score
+
+Rows read                              : 69,034
+Studies in the clean file              : 71
+Studies with 2+ questions              : 40
+Repeated person-question answers       : 590 answers (1,180 rows) -> averaged first
+Studies with at least one valid pair   : 35
+Studies with no shared people          : 5
+Question pairs (min 10 shared people)  : 2,457
+Smallest number of shared people       : 15
+
+RESULT (score column)
+Average of the study averages, r       : 0.064   <- headline number
+Median of the study averages, r        : 0.022
+Average over all 2,457 pairs, r        : 0.059
+Lowest study average, r                : -0.131
+Highest study average, r               : 0.774
+Studies at or above .126               : 8 of 35
+Studies at or above .30 (reliable)     : 2 of 35
+
+Compare: published overall average r = 0.126; line for reliable = 0.30.
+Rule: a question pair counts when at least 10 people answered both.
+
+Studies that cannot be checked (no person answered both questions):
+  - Bahník & Strack, 2016, Study 2: 2 questions, 385 people, 0 shared answers
+  - Harris et al., 2019, Experiment 1: 2 questions, 253 people, 0 shared answers
+  - Harris et al., 2019, Experiment 2: 2 questions, 253 people, 0 shared answers
+  - Lee & Morewedge, 2021, Study 3b: 2 questions, 400 people, 0 shared answers
+  - Lee & Morewedge, 2021, Study 6b: 2 questions, 400 people, 0 shared answers
+
+Highest study averages (r):
+  0.774  Lee & Morewedge, 2021, Study 1a (3 questions, 194 people, 3 pairs)
+  0.494  Röseler, 2016b (4 questions, 77 people, 6 pairs)
+  0.260  Pavlovic, 2022 (3 questions, 24 people, 3 pairs)
+  0.224  Röseler, 2021, Study 2 pretest (30 questions, 32 people, 435 pairs)
+  0.175  Ambrus, Hartig, & McKay, 2021 (8 questions, 141 people, 28 pairs)

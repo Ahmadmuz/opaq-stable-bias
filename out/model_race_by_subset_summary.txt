@@ -1,0 +1,31 @@
+Day 2 follow-up - the small neural net: score and study-type checks
+Same 60,343 rows, features and 5 folds by question as Day 2-3.
+Rule: the net holds in a group only if its AUC is higher than the
+simple logistic model's AUC there and the paired 95% range for
+AUC(net) - AUC(one earlier answer) lies fully above 0.
+
+subset  score         net AUC  95% range       one-item minus one [95% range]      logistic rule
+all     score           0.619  [0.576, 0.660]     0.519  +0.101 [+0.057, +0.142]     0.537 PASSES
+all     restr_score     0.592  [0.558, 0.624]     0.524  +0.068 [+0.034, +0.098]     0.537 PASSES
+all     adjustment      0.619  [0.576, 0.660]     0.519  +0.101 [+0.057, +0.142]     0.537 PASSES
+all     absadjustment   0.680  [0.645, 0.713]     0.544  +0.136 [+0.098, +0.174]     0.571 PASSES
+online  score           0.624  [0.570, 0.676]     0.516  +0.108 [+0.060, +0.157]     0.535 PASSES
+online  restr_score     0.595  [0.547, 0.634]     0.521  +0.074 [+0.032, +0.109]     0.539 PASSES
+online  adjustment      0.624  [0.570, 0.676]     0.516  +0.108 [+0.059, +0.157]     0.535 PASSES
+online  absadjustment   0.704  [0.664, 0.739]     0.535  +0.169 [+0.126, +0.212]     0.581 PASSES
+lab     score           0.579  [0.522, 0.625]     0.533  +0.046 [-0.013, +0.091]     0.577 no
+lab     restr_score     0.595  [0.563, 0.625]     0.531  +0.064 [+0.030, +0.097]     0.556 PASSES
+lab     adjustment      0.579  [0.522, 0.625]     0.533  +0.046 [-0.013, +0.091]     0.577 no
+lab     absadjustment   0.635  [0.572, 0.685]     0.578  +0.057 [+0.014, +0.090]     0.612 PASSES
+class   score           0.643  [0.554, 0.708]     0.621  +0.022 [-0.082, +0.097]     0.671 no
+class   restr_score     0.663  [0.575, 0.743]     0.619  +0.044 [-0.071, +0.126]     0.657 no
+class   adjustment      0.643  [0.554, 0.708]     0.621  +0.022 [-0.082, +0.097]     0.671 no
+class   absadjustment   0.651  [0.592, 0.804]     0.606  +0.045 [-0.007, +0.173]     0.646 no
+
+Groups where the net passes the rule: 10 of 16
+  all x score (0.619); all x restr_score (0.592); all x adjustment (0.619); all x absadjustment (0.680); online x score (0.624); online x restr_score (0.595); online x adjustment (0.624); online x absadjustment (0.704); lab x restr_score (0.595); lab x absadjustment (0.635)
+Groups where it does not pass: lab x score; lab x adjustment; class x score; class x restr_score; class x adjustment; class x absadjustment
+
+Note: 'beats logistic' compares with the simple logistic model
+(ridge 1.0) from Day 2, Part B, same rows and folds.
+Field and mixed have no rows. Class is small (596 rows, 6 questions).
