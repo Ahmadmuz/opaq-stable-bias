@@ -176,6 +176,13 @@ is not installed on this Mac, so they are not used.
 OpAQ: The Open Anchoring Quest (Röseler et al., 2022), CC BY 4.0 licence.
 https://osf.io/ygnvb/
 
+## Licence
+
+The OpAQ files in `data/` come from the OSF project above and are CC BY 4.0:
+keep the credit if you share them. The project's own text, figures and code
+(the report, the scripts, the `out/` files) have no separate licence yet.
+Ask the author before you reuse them.
+
 ## Slides
 
 The Year 7 progress deck is `out/progress_deck_year7.pptx` in this folder
