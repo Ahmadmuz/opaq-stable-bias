@@ -1,5 +1,7 @@
 # Bias measurement project — OpAQ (folder guide)
 
+**Live atlas:** [ahmadmuz.github.io/opaq-stable-bias](https://ahmadmuz.github.io/opaq-stable-bias/)
+
 All files for the Year 11 bias-measurement project: **Can the published OpAQ
 designs detect a stable bias at all?**
 Copied from the project workspace on 20 December 2026.
