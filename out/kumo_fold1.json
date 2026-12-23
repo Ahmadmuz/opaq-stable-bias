@@ -1,0 +1,19 @@
+{
+  "fold": 1,
+  "seed": 20261220,
+  "size": "small",
+  "context": 2000,
+  "query": 10185,
+  "estimators": 2,
+  "batch": 500,
+  "features": 57,
+  "kumo_auc_full_fold": 0.6558991476563497,
+  "kumo_accuracy_full_fold": 0.678546882670594,
+  "simple_auc_full_fold": 0.5091756447881589,
+  "simple_context_auc_full_fold": 0.5323427132627474,
+  "one_item_auc_full_fold": 0.527406097263291,
+  "context_positive_share": 0.3305,
+  "query_positive_share": 0.33392243495336277,
+  "elapsed_seconds": 80.4,
+  "max_rss_mb": 2352.6
+}
