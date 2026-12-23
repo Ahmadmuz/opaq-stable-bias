@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual atlas of every function, scoring method and machine-learning model used in the OpAQ stable-bias research repository.">
+  <title>Algorithm atlas · OpAQ stable-bias research</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="tip" role="tooltip" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">σ</span>
+        <span class="brand-text">OpAQ <span class="brand-slash">/</span> Algorithm atlas</span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#functions">Functions</a>
+        <a href="#families">Families</a>
+        <a href="#scoring">Scoring</a>
+        <a href="#test2">Test 2</a>
+        <a href="#tuning">Tuning</a>
+        <a href="#ensembles">Ensembles</a>
+        <a href="#inventory">Inventory</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Research atlas · Ahmadmuz / opaq-stable-bias</p>
+        <h1>Every algorithm and model in your stable-bias research, <em>drawn.</em></h1>
+        <p class="lede">I read your Python scripts and saved results. This page shows the functions, scoring methods and machine-learning models you used, how each one works, and what it scored. Every chart uses numbers already saved in your repository. No model was rerun.</p>
+
+        <div class="meta-chips" aria-label="Research data at a glance">
+          <span><b>60,343</b> person-question rows</span>
+          <span><b>351</b> questions</span>
+          <span><b>57</b> features</span>
+          <span><b>5</b> folds by question</span>
+          <span><b>4</b> scores</span>
+          <span><b>3</b> study types</span>
+        </div>
+
+        <div class="answer-grid">
+          <article class="answer-card featured">
+            <div class="answer-copy">
+              <p class="answer-kicker">Short answer</p>
+              <h2><span class="yes">Yes.</span> Sigmoid is used.</h2>
+              <p>It is the link in logistic regression, the output of the neural net and boosted stumps, and the last step of the log-odds blends and stacks.</p>
+            </div>
+            <div class="spark-wrap">
+              <div id="spark-sigmoid" class="spark" aria-hidden="true"></div>
+              <span>σ(x) = 1 / (1 + e<sup>−x</sup>)</span>
+            </div>
+          </article>
+          <article class="answer-card">
+            <div class="big-num">12 <span class="plus">+</span> 2</div>
+            <h3>model families + ensembles</h3>
+            <p>Twelve single-model families, plus blending and stacking. Two baselines set the floor.</p>
+          </article>
+          <article class="answer-card">
+            <div class="big-num">82</div>
+            <h3>model rows across 8 rounds</h3>
+            <p>23 in Test 2, 15 net settings, 32 CatBoost settings, 10 blends and 2 stacks. Some settings repeat by design.</p>
+          </article>
+          <article class="answer-card">
+            <div class="big-num">.654</div>
+            <h3>best point AUC · C3</h3>
+            <p>CatBoost depth 4 is the best single model (.644). The S1 stack (.650) passes the rule against it on all data, by a very small margin. The 16-group check shows no clear overall winner.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 FUNCTIONS -->
+    <section class="section" id="functions">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">01</div>
+          <div>
+            <p class="eyebrow">Functions &amp; losses</p>
+            <h2>Six curves your code actually uses</h2>
+          </div>
+        </header>
+        <p class="section-intro">A function turns an input into an output. A loss turns an error into a number the model tries to make small. These six shapes appear in your scripts. Each graph uses the exact formula.</p>
+
+        <div class="function-grid">
+          <article class="card function-card span-2 horizontal">
+            <div class="fn-copy">
+              <div class="card-top">
+                <h3 class="serif">Sigmoid <span class="tag tag-used">used</span></h3>
+                <span class="fn-index">01 / 06</span>
+              </div>
+              <div class="formula">σ(x) = 1 / (1 + e<sup>−x</sup>)</div>
+              <p class="card-lede">Turns any score into a probability between 0 and 1. At x = 0 the output is exactly 0.5.</p>
+              <ul class="used-list">
+                <li><strong>Logistic regression:</strong> all six variants and the stack meta-model. The link is in <code>partb_model.py</code> (<code>fit_logistic</code>, <code>predict</code>).</li>
+                <li><strong>Neural net output:</strong> the final probability in <code>model_race.py</code> (<code>neural_net</code>).</li>
+                <li><strong>Boosted stumps:</strong> turns the running score into a probability (<code>boosted_stumps</code>).</li>
+                <li><strong>Log-odds blends C3 and C4:</strong> <code>sigmoid(w · logit(p₁) + (1 − w) · logit(p₂))</code>. C3 is used again in the 16-group check.</li>
+              </ul>
+              <p class="small-note">Code detail: sigmoid inputs are clipped to [−35, 35] to stop numerical overflow.</p>
+            </div>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Standard logistic curve, x from −8 to 8.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#func-sigmoid">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#func-sigmoid">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="func-sigmoid"></div>
+            </figure>
+          </article>
+
+          <article class="card function-card">
+            <div class="card-top">
+              <h3 class="serif">Tanh <span class="tag tag-used">used</span></h3>
+              <span class="fn-index">02 / 06</span>
+            </div>
+            <div class="formula">tanh(x) = (e<sup>x</sup> − e<sup>−x</sup>) / (e<sup>x</sup> + e<sup>−x</sup>)</div>
+            <p class="card-lede">Squashes any score to −1…+1. Your network uses it in its single hidden layer.</p>
+            <p class="used-in"><strong>Used in:</strong> <code>model_race.py</code> → <code>neural_net</code>: <code>H = np.tanh(A @ W1)</code>. The gradient uses <code>1 − H²</code>.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Hidden-layer activation, x from −4 to 4.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#func-tanh">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#func-tanh">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="func-tanh"></div>
+            </figure>
+          </article>
+
+          <article class="card function-card">
+            <div class="card-top">
+              <h3 class="serif">Logit <span class="tag tag-used">used</span></h3>
+              <span class="fn-index">03 / 06</span>
+            </div>
+            <div class="formula">logit(p) = ln(p / (1 − p))</div>
+            <p class="card-lede">The inverse of sigmoid. It turns a probability back into a log-odds score.</p>
+            <p class="used-in"><strong>Used in:</strong> C3 and C4, and the S1/S2 stack inputs. Probabilities are clipped to [1e-6, 1 − 1e-6] before the log.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Log-odds, p from near 0 to near 1.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#func-logit">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#func-logit">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="func-logit"></div>
+            </figure>
+          </article>
+
+          <article class="card function-card">
+            <div class="card-top">
+              <h3 class="serif">Logistic loss <span class="tag tag-used">used</span></h3>
+              <span class="fn-index">04 / 06</span>
+            </div>
+            <div class="formula">L(y, p) = −[y ln p + (1 − y) ln(1 − p)]</div>
+            <p class="card-lede">The error for a probability guess. A confident wrong guess costs a lot.</p>
+            <p class="used-in"><strong>Used in:</strong> logistic regression, the neural net, boosted stumps and CatBoost (<code>Logloss</code>). The scikit-learn boosters use their log-loss classifier objective.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Loss when the true label is 1 or 0.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#func-loss">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#func-loss">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="func-loss"></div>
+            </figure>
+          </article>
+
+          <article class="card function-card">
+            <div class="card-top">
+              <h3 class="serif">Ridge penalty <span class="tag tag-used">used</span></h3>
+              <span class="fn-index">05 / 06</span>
+            </div>
+            <div class="formula">penalty = λ w²</div>
+            <p class="card-lede">Pulls weights toward zero. A larger λ means more shrinkage. The intercept is not penalised.</p>
+            <p class="used-in"><strong>Used in:</strong> logistic variants λ = 0.1, 1.0 and 10; stack meta-model λ = 1.0; neural net L2 = 1e-3; CatBoost leaf L2 = 3–10.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Penalty against weight size for three λ values.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#func-ridge">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#func-ridge">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="func-ridge"></div>
+            </figure>
+          </article>
+
+          <article class="card function-card span-2 horizontal">
+            <div class="fn-copy">
+              <div class="card-top">
+                <h3 class="serif">Normal distribution <span class="tag tag-used">used</span></h3>
+                <span class="fn-index">06 / 06</span>
+              </div>
+              <div class="formula">f(x) = (1 / (σ√(2π))) · exp(−½ ((x − μ) / σ)²)</div>
+              <p class="card-lede">The bell curve. Your simulation draws noise from it. Gaussian naive Bayes uses it to model each feature inside each class.</p>
+              <ul class="used-list">
+                <li><strong>Simulation:</strong> planted bias <code>Normal(0, .40)</code>; personal offset <code>Normal(0, .05)</code>; fresh answer noise <code>Normal(0, .20)</code>.</li>
+                <li><strong>Gaussian naive Bayes:</strong> class means and variances give a Gaussian log-likelihood for each feature, with a small variance floor (1e-6).</li>
+              </ul>
+              <p class="small-note">The graph shows one standard normal curve: μ = 0, σ = 1.</p>
+            </div>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Standard normal density, with ±1 and ±2 SD marks.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#func-normal">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#func-normal">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="func-normal"></div>
+            </figure>
+          </article>
+        </div>
+
+        <div class="not-used">
+          <div class="not-used-title">Checked, not used</div>
+          <div class="not-used-body">
+            <p><strong>No curve needed:</strong> ReLU, softmax, GELU, random forest, SVM, K-means. LightGBM and XGBoost are named in your report as <em>not run</em>: the <code>libomp</code> library was missing.</p>
+            <p><strong>Also in the pipeline:</strong> IRLS (fits logistic regression), Adam (updates network weights), z-score standardization, grouped folds by question, rank transform, one-hot encoding and a seeded top-third tie-break. These are listed in section 03.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 MODEL FAMILIES -->
+    <section class="section" id="families">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">02</div>
+          <div>
+            <p class="eyebrow">Model families</p>
+            <h2>What each model does</h2>
+          </div>
+        </header>
+        <p class="section-intro">These are the 12 single-model families plus blending and stacking. The AUC values on each card come from the saved results. AUC .50 is a coin toss; your strong-result line is .60.</p>
+
+        <div class="model-grid">
+          <article class="card model-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Linear · 6 variants</p>
+                <h3 class="serif">Logistic regression</h3>
+              </div>
+              <span class="score-chip">best .549</span>
+            </div>
+            <p>A weighted sum of the 57 features goes through the sigmoid. Ridge shrinks the weights, and IRLS fits the model in numpy. The simple model uses ridge 1.0, 57 features and 5 folds by question.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>The six logistic variants. Ring = passes the rule.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#card-logistic">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#card-logistic">PNG ↓</button></span>
+              </div>
+              <div class="chart-scroll"><div class="svg-host" id="card-logistic"></div></div>
+            </figure>
+            <p class="card-foot"><strong>Simple model:</strong> AUC .537 [.512, .556]. The squared-term version passes (.549); the other five do not pass against one earlier answer.</p>
+          </article>
+
+          <article class="card model-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Linear · probabilistic · 3 methods</p>
+                <h3 class="serif">Least squares, LDA, Gaussian naive Bayes</h3>
+              </div>
+              <span class="score-chip muted">none passed</span>
+            </div>
+            <ul class="tight">
+              <li><strong>Least-squares line:</strong> fits a straight line to the 0/1 label by least squares. AUC .536.</li>
+              <li><strong>Linear discriminant analysis:</strong> one shared covariance matrix gives a linear score. AUC .536.</li>
+              <li><strong>Gaussian naive Bayes:</strong> treats features as independent and multiplies class-conditional Gaussian densities. AUC .519.</li>
+            </ul>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>AUC on the same rows and folds.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#card-linear">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#card-linear">PNG ↓</button></span>
+              </div>
+              <div class="chart-scroll"><div class="svg-host" id="card-linear"></div></div>
+            </figure>
+            <p class="card-foot">These three sit close to the simple logistic model. None clears the fixed rule against one earlier answer.</p>
+          </article>
+
+          <article class="card model-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Trees &amp; tree ensembles · 12 settings</p>
+                <h3 class="serif">Decision trees and tree ensembles</h3>
+              </div>
+              <span class="score-chip">best .644</span>
+            </div>
+            <ul class="tight">
+              <li><strong>Decision stump:</strong> one feature, one cut. AUC .524.</li>
+              <li><strong>Bagged stumps (40):</strong> 40 stumps on bootstrap rows, then a vote. AUC .494.</li>
+              <li><strong>Boosted stumps (60 rounds):</strong> one split per round on logistic loss, learning rate .1. AUC .517.</li>
+              <li><strong>Hist GBDT (4 settings):</strong> scikit-learn histogram boosting. Best .636 (31 leaves).</li>
+              <li><strong>Classic GBDT (1):</strong> scikit-learn GradientBoostingClassifier. AUC .622.</li>
+              <li><strong>CatBoost (4 base + 32 tuned):</strong> Logloss, symmetric trees, depth 3–8. Best single model: depth 4, AUC .644.</li>
+            </ul>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Selected settings from each tree family.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#card-trees">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#card-trees">PNG ↓</button></span>
+              </div>
+              <div class="chart-scroll"><div class="svg-host" id="card-trees"></div></div>
+            </figure>
+            <p class="card-foot">All 9 round-2 tree models pass vs the simple model. Three CatBoost settings also beat the small neural net by the rule.</p>
+          </article>
+
+          <article class="card model-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Neural network · 15 settings</p>
+                <h3 class="serif">One-hidden-layer neural net</h3>
+              </div>
+              <span class="score-chip">best .647</span>
+            </div>
+            <p>57 inputs feed one hidden layer with tanh. A sigmoid output gives the probability. Training uses Adam, learning rate .01 and L2 .001 for 120–600 steps. Hidden width: 8, 16, 32, 64 or 128 units.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Architecture of <code>neural_net</code>.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#card-nn">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#card-nn">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="card-nn"></div>
+            </figure>
+            <div class="mini-stats">
+              <div><b>.619</b><span>8 units · 120 steps</span></div>
+              <div><b>.647</b><span>128 units · 600 steps</span></div>
+              <div><b>.644</b><span>CatBoost d4 reference</span></div>
+            </div>
+            <p class="card-foot">The tuned net catches up with CatBoost but does not beat it by the rule: gap +.003 [−.012, +.020].</p>
+          </article>
+
+          <article class="card model-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Nearest neighbours · 1 setting</p>
+                <h3 class="serif">1-D k-nearest neighbours (k = 200)</h3>
+              </div>
+              <span class="score-chip muted">.522</span>
+            </div>
+            <p>This model uses one feature only: the person's mean pull rank on their other questions. For a new row, it finds the 200 nearest training rows and returns the share of them in the top third.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Schematic of the 1-D neighbourhood; not a plot of real rows.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#card-knn">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#card-knn">PNG ↓</button></span>
+              </div>
+              <div class="svg-host" id="card-knn"></div>
+            </figure>
+            <p class="card-foot">AUC .522 [.513, .530]. It did not pass the fixed rule.</p>
+          </article>
+
+          <article class="card model-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Ensembles · 12 candidates</p>
+                <h3 class="serif">Blends and stacks</h3>
+              </div>
+              <span class="score-chip">best .654</span>
+            </div>
+            <p>Blends combine saved out-of-fold probabilities, ranks or log-odds with fixed weights. Stacks fit a logistic meta-model to the base models' log-odds, on inner splits of the training folds only.</p>
+            <div class="flow" aria-label="How blends and stacks combine base models">
+              <div class="flow-label">Base models</div>
+              <div class="flow-row">
+                <div class="flow-node node-cat">CatBoost d4 / d5</div>
+                <div class="flow-node node-net">Tuned neural net</div>
+                <div class="flow-node node-hist">Hist GBDT</div>
+              </div>
+              <div class="flow-down">↓ combine ↓</div>
+              <div class="flow-row">
+                <div class="flow-node node-method"><b>Blend</b><span>probability · rank · log-odds</span></div>
+                <div class="flow-node node-method"><b>Stack</b><span>logistic on log-odds</span></div>
+              </div>
+              <div class="flow-down">↓ sigmoid ↓</div>
+              <div class="flow-row">
+                <div class="flow-score"><b>.654</b><span>C3 · best point</span></div>
+                <div class="flow-score"><b>.650</b><span>S1 · stack</span></div>
+              </div>
+            </div>
+            <p class="card-foot">S1 weights favour CatBoost: mean raw log-odds weight +.68 for CatBoost and +.16 for the net. S1 passes the rule vs CatBoost depth 4 on all data only, by a lower bound of +.0001.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SCORING -->
+    <section class="section" id="scoring">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">03</div>
+          <div>
+            <p class="eyebrow">Scoring &amp; checks</p>
+            <h2>How the numbers were made</h2>
+          </div>
+        </header>
+        <p class="section-intro">The models are only half of the algorithm story. Correlation, AUC, bootstrap ranges and a simulation with known truth do the measuring.</p>
+
+        <ol class="pipeline" aria-label="Data pipeline">
+          <li><span class="pipe-num">1</span><b>95,735</b><span>raw OpAQ answers</span></li>
+          <li><span class="pipe-num">2</span><b>69,034</b><span>clean answers kept</span></li>
+          <li><span class="pipe-num">3</span><b>60,343</b><span>person × question rows</span></li>
+          <li><span class="pipe-num">4</span><b>5 folds</b><span>by question, no leaks</span></li>
+          <li><span class="pipe-num">5</span><b>57 features</b><span>question facts + other answers</span></li>
+          <li><span class="pipe-num">6</span><b>AUC + CI</b><span>1,000 question resamples</span></li>
+        </ol>
+
+        <div class="eval-grid">
+          <article class="card eval-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Evaluation · reliability</p>
+                <h3 class="serif">Pearson correlation r</h3>
+              </div>
+              <span class="score-chip muted">mean .064</span>
+            </div>
+            <p><i>r</i> measures how strongly two numbers move together, from −1 to 1. You correlate a person's answer on one question with their answer on another question. A study's <i>r</i> is the mean of its question-pair values. The headline is the mean of the 35 study values.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>One dot per study (35 studies, jittered).</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-reliability-real">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-reliability-real">PNG ↓</button></span>
+              </div>
+              <div class="chart-scroll"><div class="svg-host" id="chart-reliability-real"></div></div>
+            </figure>
+            <div class="mini-stats">
+              <div><b>35</b><span>studies checked</span></div>
+              <div><b>2,457</b><span>question pairs</span></div>
+              <div><b>2 / 35</b><span>studies at or above .30</span></div>
+            </div>
+            <p class="card-foot">Solid line = mean .064. Blue dashed = published average .126. Green dashed = your reliable line .30.</p>
+          </article>
+
+          <article class="card eval-card">
+            <div class="model-head">
+              <div>
+                <p class="model-tag">Evaluation · simulation</p>
+                <h3 class="serif">Monte Carlo simulation with a planted bias</h3>
+              </div>
+              <span class="score-chip muted">r .77 → .88</span>
+            </div>
+            <p>The simulation builds pretend people. Each person gets a stable bias <i>b</i> ~ Normal(0, .40). Each answer adds a personal offset <i>u</i> ~ Normal(0, .05) and fresh noise <i>e</i> ~ Normal(0, .20). The scores then try to recover <i>b</i>.</p>
+            <figure class="viz">
+              <div class="viz-bar">
+                <figcaption>Recovery rises with questions per person. All four scores overlap.</figcaption>
+                <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-sim-recovery">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-sim-recovery">PNG ↓</button></span>
+              </div>
+              <div class="chart-scroll"><div class="svg-host" id="chart-sim-recovery"></div></div>
+            </figure>
+            <div class="mini-stats">
+              <div><b>.768</b><span>1 question</span></div>
+              <div><b>.882</b><span>24 questions</span></div>
+              <div><b>.119 → .034</b><span>zero-bias control spread</span></div>
+            </div>
+            <p class="card-foot">With a strong bias and small noise, the scores find it. This does not show that real people are consistent.</p>
+          </article>
+        </div>
+
+        <article class="card method-card">
+          <div class="method-copy">
+            <p class="model-tag">Evaluation · ranking</p>
+            <h3 class="serif">AUC and the paired bootstrap</h3>
+            <p>AUC is the chance that a random top-third row gets a higher score than a random row not in the top third. .50 is a coin toss. 1.00 is always right. Your strong-result line is .60.</p>
+            <p>A 95% range comes from 1,000 bootstrap resamples of whole questions, not rows. For a gap, both models use the same resamples, so the comparison is paired. If the range includes 0, the two models are not clearly different.</p>
+            <div class="rule-box">
+              <span class="rule-label">The fixed rule</span>
+              <p>A new model passes against the simple model only if its AUC is higher than .537 <strong>and</strong> the paired 95% range for AUC(new) − AUC(one earlier answer) is fully above 0. It replaces the best model only if the paired range for AUC(new) − AUC(best) is fully above 0.</p>
+            </div>
+          </div>
+          <figure class="viz">
+            <div class="viz-bar">
+              <figcaption>Reference AUCs used throughout this page. Hover a point for its 95% range.</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-auc-scale">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-auc-scale">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-auc-scale"></div></div>
+          </figure>
+        </article>
+
+        <div class="algo-strip" aria-label="Other algorithms used in the pipeline">
+          <span class="algo-strip-title">Other algorithms in the pipeline</span>
+          <div class="algo-pills">
+            <span class="algo-pill"><b>IRLS</b> fits the logistic ridge model</span>
+            <span class="algo-pill"><b>Adam</b> updates net weights (β₁ .9, β₂ .999, ε 1e-8)</span>
+            <span class="algo-pill"><b>z-score</b> (x − mean) / SD, using training rows only</span>
+            <span class="algo-pill"><b>Grouped 5-fold CV</b> splits the 351 questions, not rows</span>
+            <span class="algo-pill"><b>Rank transform</b> scales pulls to 0…1 inside a question</span>
+            <span class="algo-pill"><b>Seeded tie-break</b> splits top-third ties with seed 20261220</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 TEST 2 -->
+    <section class="section" id="test2">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">04</div>
+          <div>
+            <p class="eyebrow">Test 2 · 23 models + 2 baselines</p>
+            <h2>One race, the same rows and folds</h2>
+          </div>
+        </header>
+        <p class="section-intro">Rounds 1 and 2 use the same 60,343 rows, 57 features, score column and 5 folds by question. The simple logistic model is the current model. A rule fixed before the runs decides what passes.</p>
+
+        <div class="rule-box wide">
+          <span class="rule-label">The rule for this race</span>
+          <p>A new model passes against the simple model only if (1) its AUC is higher than .537 and (2) the paired 95% range for AUC(new) − AUC(one earlier answer, .519) is fully above 0. In round 2, a tree model also had to beat the small neural net (.619) by the same paired rule. Two baselines show the floor: always guess “not top third” (.500), and use one earlier answer (.519).</p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-legend" aria-label="Legend for Test 2 chart">
+            <span><i class="key-dot" style="background:#2f6f8f"></i>Linear / probabilistic</span>
+            <span><i class="key-dot" style="background:#5e774e"></i>Trees &amp; ensembles</span>
+            <span><i class="key-dot" style="background:#b07c2f"></i>Nearest neighbours</span>
+            <span><i class="key-dot" style="background:#8a4b8a"></i>Neural network</span>
+            <span><i class="key-x">×</i>Baseline</span>
+            <span><i class="key-ring"></i>Single ring: passes vs simple</span>
+            <span><i class="key-ring double"></i>Double ring: also beats small net</span>
+          </div>
+          <figure class="viz">
+            <div class="viz-bar">
+              <figcaption>All 23 models and 2 baselines, sorted by AUC. Whiskers are 95% ranges from 1,000 bootstrap resamples over questions. Hover any row for details.</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-test2">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-test2">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-test2"></div></div>
+          </figure>
+        </div>
+
+        <div class="stat-row four">
+          <div class="stat"><span class="stat-label">One earlier answer</span><b>.519</b><span class="stat-ci">[.509, .529]</span></div>
+          <div class="stat"><span class="stat-label">Simple logistic</span><b>.537</b><span class="stat-ci">[.512, .556]</span></div>
+          <div class="stat"><span class="stat-label">Untuned small net</span><b>.619</b><span class="stat-ci">[.576, .660]</span></div>
+          <div class="stat"><span class="stat-label">Best single · CatBoost d4</span><b>.644</b><span class="stat-ci">[.602, .682]</span></div>
+        </div>
+
+        <div class="subhead">
+          <p class="eyebrow">Diagnostic</p>
+          <h3 class="serif">Why did the models score higher?</h3>
+        </div>
+        <div class="split-grid">
+          <div class="split-copy">
+            <p>The report asks whether the gain is a stable bias in people or facts about the question. The feature checks point to question facts. With question facts only, the models keep AUC .589–.623. With other answers only, they fall to .525–.533. Removing anchor position lowers all three.</p>
+            <p>Extra feature groups did not help CatBoost depth 4: group A .640, B .634, C .644 and D .642, against .644 for the 57 features. The 57-feature set stayed unchanged.</p>
+            <p class="small-note">Question facts include where the anchor sits among the question's anchors, the gap to the true value, and study details such as task type. Other-answer features use only the person's training-fold questions.</p>
+          </div>
+          <figure class="viz card">
+            <div class="viz-bar">
+              <figcaption>AUC by feature subset for the three models checked. Hover for values.</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-drivers">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-drivers">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-drivers"></div></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 TUNING -->
+    <section class="section" id="tuning">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">05</div>
+          <div>
+            <p class="eyebrow">Rounds 3 &amp; 4 · 47 settings</p>
+            <h2>Tuning moved scores, but did not clear the ceiling</h2>
+          </div>
+        </header>
+        <p class="section-intro">Round 3 tried 15 neural nets: 8, 16, 32, 64 or 128 hidden units × 120, 300 or 600 training steps. Round 4 tried 32 CatBoost settings: depth 3–8, more trees, slower learning rates, L2 penalties, subsampling and tree-growth options. Every setting is shown.</p>
+
+        <article class="card tune-card">
+          <div class="tune-head">
+            <div>
+              <p class="model-tag">Round 3 · 15 settings</p>
+              <h3 class="serif">Neural-net tuning</h3>
+            </div>
+            <div class="tune-stat"><b>.647</b><span>best net · 128 units, 600 steps</span></div>
+          </div>
+          <p>Darker cells have higher AUC. More steps helped at every width. Width helped less: 64 units scored below 32 or 128 at 300 and 600 steps. The best net is .647 [.611, .681], which does not beat CatBoost depth 4 (.644) by the rule: gap +.003 [−.012, +.020].</p>
+          <figure class="viz">
+            <div class="viz-bar">
+              <figcaption>AUC for all 15 settings. Hover for 95% ranges. All 15 pass the rule against the simple model.</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-nn">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-nn">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-nn"></div></div>
+          </figure>
+        </article>
+
+        <article class="card tune-card">
+          <div class="tune-head">
+            <div>
+              <p class="model-tag">Round 4 · 32 settings</p>
+              <h3 class="serif">CatBoost tuning</h3>
+            </div>
+            <div class="tune-stat"><b>.644</b><span>best depth 4 · unchanged</span></div>
+          </div>
+          <p>All 32 settings pass against the simple model and stay below or level with depth 4. The highest tuning point is depth 5, 300 trees, learning rate .05 at .644, an exact gap of −.00004. The ceiling is flat near .644.</p>
+          <div class="chart-legend compact" aria-label="CatBoost depth colours">
+            <span><i class="key-dot" style="background:#2f6f8f"></i>depth 3</span>
+            <span><i class="key-dot" style="background:#6b8e5b"></i>depth 4</span>
+            <span><i class="key-dot" style="background:#b07c2f"></i>depth 5</span>
+            <span><i class="key-dot" style="background:#8a4b8a"></i>depth 6</span>
+            <span><i class="key-dot" style="background:#b6543c"></i>depth 7</span>
+            <span><i class="key-dot" style="background:#4a8a8a"></i>depth 8</span>
+            <span><i class="key-ref"></i>Depth 4 reference</span>
+          </div>
+          <figure class="viz">
+            <div class="viz-bar">
+              <figcaption>All 32 CatBoost settings, sorted by AUC. Hover any row for the 95% range. Reference = CatBoost depth 4 (.644).</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-cat">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-cat">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-cat"></div></div>
+          </figure>
+        </article>
+
+        <div class="callout small">
+          <strong>Extra features check.</strong> Four leak-free feature groups tested on CatBoost depth 4 did not help: A .640, B .634, C .644, D .642 against .644 with the 57 features.
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ENSEMBLES -->
+    <section class="section" id="ensembles">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">06</div>
+          <div>
+            <p class="eyebrow">Rounds 5–8 · 10 blends, 2 stacks</p>
+            <h2>Blends and stacks: small gains, not a clear winner</h2>
+          </div>
+        </header>
+        <p class="section-intro">Ten blends combine CatBoost, the tuned net, hist GBDT or the simple logistic model. Two stacks learn weights for CatBoost + net (+ hist GBDT). C2 and C4 beat the tuned net by the rule; none of the 10 blends beats CatBoost depth 4. S1 does, by the smallest possible margin.</p>
+
+        <div class="chart-card">
+          <div class="chart-legend" aria-label="Legend for ensembles chart">
+            <span><i class="key-dot" style="background:#5e774e"></i>Blend (fixed weights)</span>
+            <span><i class="key-dot" style="background:#2f6f8f"></i>Stack (learned weights)</span>
+            <span><i class="key-dot" style="background:#9a9aa1"></i>Reference</span>
+            <span><i class="key-ring"></i>Ring: passes vs CatBoost depth 4</span>
+          </div>
+          <figure class="viz">
+            <div class="viz-bar">
+              <figcaption>All 12 candidates plus three reference models, sorted by AUC. Whiskers are 95% ranges. Hover for gaps and rule results.</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-ensembles">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-ensembles">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-ensembles"></div></div>
+          </figure>
+        </div>
+
+        <div class="stat-row four">
+          <div class="stat"><span class="stat-label">C3 · best point AUC</span><b>.654</b><span class="stat-ci">not vs d4 by rule</span></div>
+          <div class="stat"><span class="stat-label">S1 · stack</span><b>.650</b><span class="stat-ci">+ .006 [+.000, +.015] vs d4</span></div>
+          <div class="stat"><span class="stat-label">Blends passing vs d4</span><b>0 / 10</b><span class="stat-ci">C2 and C4 beat the net only</span></div>
+          <div class="stat"><span class="stat-label">S1 passes vs d4</span><b>2 / 16</b><span class="stat-ci">groups; C3: 1 / 16</span></div>
+        </div>
+
+        <div class="subhead">
+          <p class="eyebrow">Round 8 · The robustness check</p>
+          <h3 class="serif">S1 and C3 across the 16 score × study groups</h3>
+        </div>
+        <p class="split-lead">The all-data S1 pass does not hold everywhere. Each group has its own 5-fold split by question. S1 beats CatBoost depth 4 by the rule in 2 of 16 groups; C3 in 1 of 16. CatBoost depth 4 is clearly better in 1 group against S1 and 2 against C3. In the other 13 groups they are not clearly different. C3 has the higher point AUC in 14 of 16 groups.</p>
+
+        <div class="chart-card">
+          <div class="chart-legend" aria-label="Legend for 16-group chart">
+            <span><i class="key-line" style="background:#9a9aa1"></i>Simple logistic</span>
+            <span><i class="key-line" style="background:#5e774e"></i>CatBoost depth 4</span>
+            <span><i class="key-line" style="background:#8a4b8a"></i>Tuned net (128 / 600)</span>
+            <span><i class="key-line" style="background:#2f6f8f"></i>S1 stack</span>
+            <span><i class="key-line" style="background:#b07c2f"></i>C3 blend</span>
+            <span><i class="key-ref"></i>Strong-result line .60</span>
+          </div>
+          <figure class="viz">
+            <div class="viz-bar">
+              <figcaption>Point AUC for five models in each group. Dots do not show the 95% ranges; those are saved in <code>model_race_stack_by_subset.csv</code>. Hover any dot for values.</figcaption>
+              <span class="dl-group"><button type="button" class="dl-btn" data-dl="#chart-groups">SVG ↓</button><button type="button" class="dl-btn dl-png" data-png="#chart-groups">PNG ↓</button></span>
+            </div>
+            <div class="chart-scroll"><div class="svg-host" id="chart-groups"></div></div>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <strong>Bottom line.</strong> CatBoost depth 4 stays the best single model. C3 has the best point AUC, and S1 has one narrow all-data pass. The gain comes mostly from question facts, not from a stable bias in people. Class is tiny (596 rows, 6 questions, 2 studies), so treat class results as tentative.
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 INVENTORY -->
+    <section class="section" id="inventory">
+      <div class="wrap">
+        <header class="section-head">
+          <div class="section-num">07</div>
+          <div>
+            <p class="eyebrow">Full inventory · 104 rows</p>
+            <h2>Every model row, searchable</h2>
+          </div>
+        </header>
+        <p class="section-intro">This table includes all 23 Test 2 models, 2 baselines, 15 neural-net settings, 32 CatBoost settings, 10 blends, 2 stacks and 20 diagnostic checks. Some settings repeat on purpose because they appear in more than one round. Ranges are the saved 95% bootstrap ranges.</p>
+
+        <div class="inv-controls">
+          <label class="search-wrap">
+            <span class="sr-only">Search models and settings</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="inv-search" type="search" placeholder="Search model, family, round or note…" autocomplete="off">
+          </label>
+          <div class="filters" id="inv-filters" role="group" aria-label="Filter inventory">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+            <button type="button" class="filter-btn" data-filter="test2" aria-pressed="false">Test 2 <span class="count"></span></button>
+            <button type="button" class="filter-btn" data-filter="nn" aria-pressed="false">Net tune <span class="count"></span></button>
+            <button type="button" class="filter-btn" data-filter="cat" aria-pressed="false">CatBoost tune <span class="count"></span></button>
+            <button type="button" class="filter-btn" data-filter="ens" aria-pressed="false">Ensembles <span class="count"></span></button>
+            <button type="button" class="filter-btn" data-filter="diag" aria-pressed="false">Diagnostics <span class="count"></span></button>
+          </div>
+        </div>
+        <p class="inv-status" id="inv-status" role="status"></p>
+        <div class="table-wrap">
+          <table id="inv-table">
+            <thead>
+              <tr>
+                <th scope="col">Round</th>
+                <th scope="col">Model / setting</th>
+                <th scope="col">Family</th>
+                <th scope="col">AUC [95% range]</th>
+                <th scope="col">Result</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="inv-body"></tbody>
+          </table>
+        </div>
+        <p class="small-note inv-footnote">Test 2 models and round 2 trees are sorted the same way as the chart. Tuning rows follow the order saved in the CSV files. Diagnostics have no 95% range saved in the source text files.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="eyebrow">Scope &amp; source</p>
+        <p>This atlas covers the Python analysis in <code>scripts/</code> and the saved results in <code>out/</code>. The authors' original <code>data/analysis_script.R</code> was the source of the four OpAQ score definitions; its models are not part of your runs.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Repository</p>
+        <p><a href="https://github.com/Ahmadmuz/opaq-stable-bias" target="_blank" rel="noopener">Ahmadmuz/opaq-stable-bias</a><br>Commit <code>04620f8</code> · read 23 December 2026.</p>
+        <p>Data: OpAQ (Röseler et al., 2022), CC BY 4.0.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Care</p>
+        <p>No models were rerun for this page. Numbers come from the saved CSV files and check summaries. For the full method and limits, read <code>out/final_report.md</code> in your repo.</p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>Built as a visual reading aid for the Year 11 OpAQ stable-bias project.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap"><p class="callout">Turn on JavaScript to draw the graphs and load the inventory table.</p></div>
+  </noscript>
+</body>
+</html>
