@@ -1,0 +1,48 @@
+Fold check - 60,343 person-question rows, 5 folds by question
+all cells: 60,343 rows, 8,522 people, 35 studies, 351 questions
+
+For each group, the questions are sorted, shuffled with seed 20261220
+and dealt to folds i % 5 (same as partb_model.run_subset and Round 8).
+A question never appears in two folds.
+
+Check: if all test-fold pull ranks are replaced by 12345, the
+other-answer features do not change (max absolute shift must be 0).
+
+group   score           rows   qs studies fold rows                        fold qs            max shift
+all     score          60343  351      35 [12183, 10185, 12773, 13929, 11273] [71, 70, 70, 70, 70]        0.0
+all     restr_score    60343  351      35 [12183, 10185, 12773, 13929, 11273] [71, 70, 70, 70, 70]        0.0
+all     adjustment     60343  351      35 [12183, 10185, 12773, 13929, 11273] [71, 70, 70, 70, 70]        0.0
+all     absadjustment  60343  351      35 [12183, 10185, 12773, 13929, 11273] [71, 70, 70, 70, 70]        0.0
+online  score          45526  287      28 [8592, 8824, 9809, 8988, 9313]   [58, 58, 57, 57, 57]        0.0
+online  restr_score    45526  287      28 [8592, 8824, 9809, 8988, 9313]   [58, 58, 57, 57, 57]        0.0
+online  adjustment     45526  287      28 [8592, 8824, 9809, 8988, 9313]   [58, 58, 57, 57, 57]        0.0
+online  absadjustment  45526  287      28 [8592, 8824, 9809, 8988, 9313]   [58, 58, 57, 57, 57]        0.0
+lab     score          14221   58       5 [3746, 3149, 1094, 1841, 4391]   [12, 12, 12, 11, 11]        0.0
+lab     restr_score    14221   58       5 [3746, 3149, 1094, 1841, 4391]   [12, 12, 12, 11, 11]        0.0
+lab     adjustment     14221   58       5 [3746, 3149, 1094, 1841, 4391]   [12, 12, 12, 11, 11]        0.0
+lab     absadjustment  14221   58       5 [3746, 3149, 1094, 1841, 4391]   [12, 12, 12, 11, 11]        0.0
+class   score            596    6       2 [48, 175, 174, 24, 175]          [2, 1, 1, 1, 1]          0.0
+class   restr_score      596    6       2 [48, 175, 174, 24, 175]          [2, 1, 1, 1, 1]          0.0
+class   adjustment       596    6       2 [48, 175, 174, 24, 175]          [2, 1, 1, 1, 1]          0.0
+class   absadjustment    596    6       2 [48, 175, 174, 24, 175]          [2, 1, 1, 1, 1]          0.0
+
+Round 8 saved file: 16 groups.
+Largest difference from earlier reference files (CatBoost, tuned net,
+simple logistic, one-item, S1 all x score, C3 all x score): 4.9e-05
+
+Counts in Round 8 saved file:
+  all     rows  60343  questions 351  (same counts for all 4 scores)
+  online  rows  45526  questions 287  (same counts for all 4 scores)
+  lab     rows  14221  questions  58  (same counts for all 4 scores)
+  class   rows    596  questions   6  (same counts for all 4 scores)
+
+Clean rows vs model rows (people with 2+ scored questions):
+  lab: 15,523 rows, 64 questions -> 14,221 rows, 58 questions
+  lab questions left out: 6
+    - Cheek, Coe-Odess, & Schwartz, 2015, Study 1 | number of unscrambled anagrams
+    - Cheek, Coe-Odess, & Schwartz, 2015, Study 3a | number of climbed stairs
+    - Cheek, Coe-Odess, & Schwartz, 2015, Study 3b | number of climbed stairs
+    - Cheek, Coe-Odess, & Schwartz, 2015, Study 4 | number of completed paper and pencil mazes (Solver)
+    - Imhoff & Barker, 2022, Study 2 | Height of the Cologne cathedral (m)
+    - Knappe et al., 2017 | Self-esteem percentile
+  class: 596 rows, 6 questions -> 596 rows, 6 questions
