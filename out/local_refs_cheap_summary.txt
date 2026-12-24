@@ -1,0 +1,5 @@
+Quick reference out-of-fold predictions (local)
+simple logistic (ridge 1.0): 0.536756  folds 0.5341 0.5092 0.5202 0.5418 0.5785
+one earlier answer:           0.518770
+CatBoost, depth 4:            0.643764  folds 0.6371 0.6871 0.6487 0.6267 0.6371
+checks: simple vs saved .536756, one_item vs saved .518770, cat4 vs saved .643764

@@ -1,0 +1,37 @@
+Kumo run notes (saved copies of the log facts quoted in out/local_report.md)
+Date: 23-24 December 2026. Machine: Apple M1 MacBook Air, 8 GB RAM, no NVIDIA GPU.
+
+1. Device failures
+   - CUDA: torch.cuda.is_available() = False; nvidia-smi not found.
+   - MPS (Apple GPU): sdm.TableTensor.from_pandas(..., device="mps") and
+     table.to("mps") both fail with (sdm/tensor/categorical.py, line 602;
+     torch 2.16.0, structured-data-models 0.4.0):
+       TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS
+       framework doesn't support float64. Please use float32 instead.
+     The smoke run with --device mps wrote no JSON result (log:
+     /tmp/kumo_smoke_mps.log; retry log: /tmp/kumo_mps_test.log).
+   - All Kumo runs therefore used device="cpu".
+
+2. Out-of-memory failures
+   - None. No Kumo run (smoke, tuning or final fold) ran out of memory.
+   - Largest memory use: 4,522.6 MB RSS in the 5-fold final run (same process
+     for folds 0-4; fold 0: 3,121.6 MB; out/local_kumo_full_fold*.json).
+     Inner tuning 8k run: 2,665 MB; 2k/2-estimator: 1,016 MB; 2k/4-estimator:
+     1,811 MB.
+
+3. Stopped run (no result)
+   - inner_small_c2000_e8 (size small, context 2,000 rows, 8 estimators, inner
+     validation on fold 4): stopped on purpose during prediction to free the
+     CPU, 322 s into the run, after the fit finished (157.1 s) and 2,500 of
+     11,273 validation rows were predicted. It has NO line in
+     out/local_kumo_tuning.jsonl (3 lines = the 3 finished runs).
+     Log tail (/tmp/kumo_inner_small_c2000_e8.log):
+       device=cpu torch=2.16.0 sdm=0.4.0 cuda=False mps=True threads=2 mode=inner
+       [1s] inner split: train 36887 rows (folds 1-3), val 11273 rows (fold 4); ctx 2000; simple 0.5492, one-item 0.5262
+       [160s] fit done in 157.1s
+       prob columns: ['0', '1']
+       [322s] predicted 2500/11273
+
+4. Settings not run
+   - context 16,000 and 32,000 rows; sizes medium and large: not run (CPU time
+     and 8 GB memory limits; see out/local_report.md, Task 3).

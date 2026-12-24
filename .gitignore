@@ -2,3 +2,7 @@ catboost_info/
 __pycache__/
 *.pyc
 .DS_Store
+
+# local-only: copies of committed out/ files kept as a backup during the
+# 23-24 December extra checks (the originals are tracked; do not commit copies)
+out/local_backup/

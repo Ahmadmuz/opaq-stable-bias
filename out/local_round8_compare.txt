@@ -1,0 +1,85 @@
+Round 8 re-run compared with the saved results
+old: out/local_backup/model_race_stack_by_subset.csv
+new: out/local_model_race_stack_by_subset.csv
+
+groups: 16 (both files), keys match: yes
+Largest absolute numeric difference per column (old vs new):
+  rows             0.000e+00
+  questions        0.000e+00
+  s1_auc           0.000e+00
+  s1_ci_low        0.000e+00
+  s1_ci_high       0.000e+00
+  cat_auc          0.000e+00
+  net_auc          0.000e+00
+  c3_auc           0.000e+00
+  c3_ci_low        0.000e+00
+  c3_ci_high       0.000e+00
+  logistic_auc     0.000e+00
+  one_auc          0.000e+00
+  s1_minus_one     0.000e+00
+  s1_one_low       0.000e+00
+  s1_one_high      0.000e+00
+  s1_minus_cat     0.000e+00
+  s1_cat_low       0.000e+00
+  s1_cat_high      0.000e+00
+  s1_minus_net     0.000e+00
+  s1_net_low       0.000e+00
+  s1_net_high      0.000e+00
+  s1_minus_c3      0.000e+00
+  s1_c3_low        0.000e+00
+  s1_c3_high       0.000e+00
+  c3_minus_one     0.000e+00
+  c3_one_low       0.000e+00
+  c3_one_high      0.000e+00
+  c3_minus_cat     0.000e+00
+  c3_cat_low       0.000e+00
+  c3_cat_high      0.000e+00
+  c3_minus_net     0.000e+00
+  c3_net_low       0.000e+00
+  c3_net_high      0.000e+00
+  s1_w_cat_mean    0.000e+00
+  s1_w_net_mean    0.000e+00
+
+Columns with max diff > 1e-6: 0
+
+Text columns (weights per fold, fold AUC lists):
+  s1_w_cat_folds: 0 of 16 groups differ
+  s1_w_net_folds: 0 of 16 groups differ
+  fold_aucs_s1: 0 of 16 groups differ
+  fold_aucs_c3: 0 of 16 groups differ
+
+Rule-flag differences: 0
+
+Rule counts in the NEW file (and OLD file in brackets):
+  S1 passes vs simple          new 12/16   old 12/16
+  S1 beats CatBoost depth 4    new  2/16   old  2/16
+  CatBoost depth 4 beats S1    new  1/16   old  1/16
+  S1 beats tuned net           new  3/16   old  3/16
+  tuned net beats S1           new  0/16   old  0/16
+  S1 beats C3                  new  0/16   old  0/16
+  C3 beats S1                  new  2/16   old  2/16
+  C3 passes vs simple          new 12/16   old 12/16
+  C3 beats CatBoost depth 4    new  1/16   old  1/16
+  CatBoost depth 4 beats C3    new  2/16   old  2/16
+  C3 beats tuned net           new 10/16   old 10/16
+  tuned net beats C3           new  0/16   old  0/16
+  S1 passes vs simple by subset (new): all 4/4, online 4/4, lab 4/4, class 0/4
+  C3 passes vs simple by subset (new): all 4/4, online 4/4, lab 4/4, class 0/4
+
+Per-group key numbers, old -> new:
+  all     absadjustment S1 0.698995->0.698995  C3 0.700471->0.700471  Cat 0.697547->0.697547  Net 0.691195->0.691195  S1 vs one [+0.121667, +0.188914]  S1-Cat [-0.001741, +0.005071]
+  all     adjustment    S1 0.646885->0.646885  C3 0.653315->0.653315  Cat 0.641877->0.641877  Net 0.646307->0.646307  S1 vs one [+0.085602, +0.167561]  S1-Cat [-0.000579, +0.012462]
+  all     restr_score   S1 0.615557->0.615557  C3 0.619081->0.619081  Cat 0.610673->0.610673  Net 0.611224->0.611224  S1 vs one [+0.057331, +0.117907]  S1-Cat [-0.003174, +0.013160]
+  all     score         S1 0.650129->0.650129  C3 0.653661->0.653661  Cat 0.643764->0.643764  Net 0.646507->0.646507  S1 vs one [+0.089763, +0.170616]  S1-Cat [+0.000123, +0.015429]
+  class   absadjustment S1 0.606207->0.606207  C3 0.635767->0.635767  Cat 0.624404->0.624404  Net 0.635615->0.635615  S1 vs one [-0.021392, +0.065391]  S1-Cat [-0.061037, +0.027479]
+  class   adjustment    S1 0.590014->0.590014  C3 0.624340->0.624340  Cat 0.634409->0.634409  Net 0.574114->0.574114  S1 vs one [-0.181835, +0.011131]  S1-Cat [-0.189393, +0.017326]
+  class   restr_score   S1 0.543881->0.543881  C3 0.635799->0.635799  Cat 0.627284->0.627284  Net 0.623718->0.623718  S1 vs one [-0.132518, -0.026365]  S1-Cat [-0.162189, +0.007074]
+  class   score         S1 0.590014->0.590014  C3 0.624340->0.624340  Cat 0.634409->0.634409  Net 0.574114->0.574114  S1 vs one [-0.181835, +0.011131]  S1-Cat [-0.189393, +0.017326]
+  lab     absadjustment S1 0.637569->0.637569  C3 0.648180->0.648180  Cat 0.652548->0.652548  Net 0.624772->0.624772  S1 vs one [+0.030965, +0.090355]  S1-Cat [-0.024693, -0.003221]
+  lab     adjustment    S1 0.619716->0.619716  C3 0.609586->0.609586  Cat 0.625516->0.625516  Net 0.590614->0.590614  S1 vs one [+0.054919, +0.119499]  S1-Cat [-0.014447, +0.000113]
+  lab     restr_score   S1 0.603698->0.603698  C3 0.607128->0.607128  Cat 0.603665->0.603665  Net 0.596281->0.596281  S1 vs one [+0.040071, +0.106558]  S1-Cat [-0.010233, +0.011218]
+  lab     score         S1 0.619716->0.619716  C3 0.609586->0.609586  Cat 0.625516->0.625516  Net 0.590614->0.590614  S1 vs one [+0.054919, +0.119499]  S1-Cat [-0.014447, +0.000113]
+  online  absadjustment S1 0.723901->0.723901  C3 0.725309->0.725309  Cat 0.715937->0.715937  Net 0.713631->0.713631  S1 vs one [+0.148647, +0.228070]  S1-Cat [+0.000587, +0.016343]
+  online  adjustment    S1 0.656681->0.656681  C3 0.658956->0.658956  Cat 0.657914->0.657914  Net 0.643225->0.643225  S1 vs one [+0.088912, +0.189887]  S1-Cat [-0.010943, +0.009652]
+  online  restr_score   S1 0.620308->0.620308  C3 0.621415->0.621415  Cat 0.620242->0.620242  Net 0.609283->0.609283  S1 vs one [+0.063424, +0.131546]  S1-Cat [-0.004448, +0.004925]
+  online  score         S1 0.654340->0.654340  C3 0.659589->0.659589  Cat 0.656729->0.656729  Net 0.643156->0.643156  S1 vs one [+0.085741, +0.185650]  S1-Cat [-0.014493, +0.011067]

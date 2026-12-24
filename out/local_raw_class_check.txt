@@ -1,0 +1,25 @@
+Raw file: data/opaq_70a.csv - 95,735 rows, 40 columns
+Rows by experiment_type (raw): 1=67,972, 2=27,104, 3=659
+
+Experiment type 3 (class) in the RAW file:
+  rows 659, studies 3, questions 7, people 259
+  Genschow, 2019                                rows   528  questions   3  people   176  true_value missing    0  score missing    0  estimate missing    0
+      true_value values: ['3766', '4708', '4809']
+  Pavlovic, 2022                                rows    72  questions   3  people    24  true_value missing    0  score missing    0  estimate missing    0
+      true_value values: ['49', '54', '828']
+  Dohle, 2021                                   rows    59  questions   1  people    59  true_value missing   59  score missing   59  estimate missing    4
+      true_value values: []
+
+Dohle 2021 in the RAW file:
+  Dohle, 2021                                   rows    59  questions   1  experiment_type {'3': 59}  true_value missing 59/59
+      true_value non-missing values: []
+      anchor values: ['1', '90']
+      first anchoring item: Probability of a heart attack for a vignette
+      sample score / restr_score: NA / NA
+
+Clean file: out/opaq_clean.csv - 69,034 rows, 39 columns
+  experiment_type 3 rows: 600 (outlier = 1: 4), studies 2, questions 6
+    Genschow, 2019                                rows   528  questions   3  outlier 4
+    Pavlovic, 2022                                rows    72  questions   3  outlier 0
+  model rows (people with 2+ scored questions), class: 596 rows, 6 questions, 200 people, 2 studies
+  all model rows: 60,343

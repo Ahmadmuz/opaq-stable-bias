@@ -1,0 +1,13 @@
+Part A simulation - out/opaq_clean.csv - planted bias SD = 0.0
+People per draw: 1,000; draws averaged: 10
+Zero-bias control: b = 0 for everyone.
+The true value is the same for every person, so r has no meaning.
+SD measured pull = spread of the measured pull across people.
+Only noise is left, so it should fall as n grows.
+
+n              score       restr_score        adjustment     absadjustment
+ 1             0.119             0.119             0.119             0.119
+ 3             0.073             0.073             0.073             0.073
+ 6             0.054             0.054             0.054             0.054
+12             0.042             0.042             0.042             0.042
+24             0.034             0.034             0.034             0.034

@@ -1,0 +1,71 @@
+Low vs high anchors inside the same question
+Same 60,343 rows as the model rounds. A question is included when at
+least 10 people saw a low anchor (anchor_pos < .25) and at least 10 saw
+a high anchor (anchor_pos > .75). Shares are the share of people in the
+top third of pull for that score. 95% range: bootstrap over questions
+(10,000 resamples). p: exact two-sided sign test on question wins.
+
+SCORE: score   questions: 240   people: low 22,258, high 22,145
+  Mean top-third share: low 0.375, high 0.288
+  Mean difference (low - high): +0.087 [+0.038, +0.135], median +0.085
+  Pooled share (all people in a group): low 0.321, high 0.339
+  Difference weighted by group size: -0.018 [-0.098, +0.068]
+  Low group higher: 140 of 240; high group higher: 100; ties: 0; sign-test p = 0.012
+  Within-question AUC of high vs low anchor: 0.370 (weighted by low x high pairs)
+
+SCORE: restr_score   questions: 240   people: low 22,258, high 22,145
+  Mean top-third share: low 0.368, high 0.294
+  Mean difference (low - high): +0.073 [+0.031, +0.116], median +0.085
+  Pooled share (all people in a group): low 0.332, high 0.328
+  Difference weighted by group size: +0.004 [-0.057, +0.071]
+  Low group higher: 141 of 240; high group higher: 99; ties: 0; sign-test p = 0.008
+  Within-question AUC of high vs low anchor: 0.313 (weighted by low x high pairs)
+
+SCORE: adjustment   questions: 240   people: low 22,258, high 22,145
+  Mean top-third share: low 0.375, high 0.288
+  Mean difference (low - high): +0.087 [+0.038, +0.135], median +0.085
+  Pooled share (all people in a group): low 0.321, high 0.339
+  Difference weighted by group size: -0.018 [-0.098, +0.068]
+  Low group higher: 140 of 240; high group higher: 100; ties: 0; sign-test p = 0.012
+  Within-question AUC of high vs low anchor: 0.370 (weighted by low x high pairs)
+
+SCORE: absadjustment   questions: 240   people: low 22,258, high 22,145
+  Mean top-third share: low 0.371, high 0.301
+  Mean difference (low - high): +0.069 [+0.020, +0.118], median +0.086
+  Pooled share (all people in a group): low 0.398, high 0.275
+  Difference weighted by group size: +0.123 [+0.031, +0.208]
+  Low group higher: 134 of 240; high group higher: 106; ties: 0; sign-test p = 0.081
+  Within-question AUC of high vs low anchor: 0.214 (weighted by low x high pairs)
+
+SCORE COLUMN: low vs high by study type and task type (n questions, low share, high share, mean diff)
+  By study type:
+    1                    217 questions   low 0.385   high 0.284   diff +0.101   low>high in 130 of 217
+    2                     17 questions   low 0.219   high 0.370   diff -0.151   low>high in 5 of 17
+    3                      6 questions   low 0.439   high 0.210   diff +0.229   low>high in 5 of 6
+  By task type:
+    length                52 questions   low 0.320   high 0.328   diff -0.009   low>high in 25 of 52
+    percentage            36 questions   low 0.398   high 0.266   diff +0.132   low>high in 23 of 36
+    height                26 questions   low 0.358   high 0.307   diff +0.051   low>high in 14 of 26
+    quantity              21 questions   low 0.400   high 0.273   diff +0.128   low>high in 16 of 21
+    preference            20 questions   low 0.663   high 0.011   diff +0.652   low>high in 20 of 20
+    weight                13 questions   low 0.342   high 0.323   diff +0.019   low>high in 7 of 13
+    distance              11 questions   low 0.292   high 0.360   diff -0.068   low>high in 5 of 11
+    date                   9 questions   low 0.248   high 0.412   diff -0.164   low>high in 1 of 9
+    self-judgments         8 questions   low 0.386   high 0.282   diff +0.104   low>high in 4 of 8
+    population             7 questions   low 0.305   high 0.343   diff -0.038   low>high in 4 of 7
+    age                    5 questions   low 0.394   high 0.270   diff +0.124   low>high in 3 of 5
+    temperature            5 questions   low 0.526   high 0.140   diff +0.386   low>high in 4 of 5
+    volume                 5 questions   low 0.101   high 0.569   diff -0.468   low>high in 0 of 5
+    birth rate             4 questions   low 0.309   high 0.350   diff -0.042   low>high in 2 of 4
+    lightness              3 questions   low 0.016   high 0.737   diff -0.722   low>high in 0 of 3
+    willingness to pay     3 questions   low 0.539   high 0.133   diff +0.406   low>high in 3 of 3
+
+SCORE COLUMN: 8 most uneven questions (absolute difference)
+  +0.846  low 0.846 (n=39) vs high 0.000 (n=59)  Lewis et al., 2019, Study S1 | Preference of watching movies over TV shows
+  +0.791  low 0.791 (n=43) vs high 0.000 (n=58)  Lewis et al., 2019, Study S1 | Memory of US presidents versus foreign capital cities
+  -0.758  low 0.000 (n=43) vs high 0.758 (n=33)  Röseler, 2016b | Grey tone of squares in matrix A
+  -0.758  low 0.000 (n=43) vs high 0.758 (n=33)  Röseler, 2016b | Grey tone of squares in matrix C
+  +0.733  low 0.733 (n=45) vs high 0.000 (n=54)  Lewis et al., 2019, Study S1 | Preference of saxophone over violin
+  +0.732  low 0.732 (n=41) vs high 0.000 (n=50)  Lewis et al., 2019, Study S1 | Preference of pet pig over chicken coop
+  +0.730  low 0.730 (n=37) vs high 0.000 (n=45)  Lewis et al., 2019, Study S1 | Preference of being able to read minds over fly
+  +0.727  low 0.727 (n=11) vs high 0.000 (n=11)  Röseler & Wagner, 2021 | Estimated number of points for stimulus 21

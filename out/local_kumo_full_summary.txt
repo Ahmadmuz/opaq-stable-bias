@@ -1,0 +1,64 @@
+Local Kumo Tabular test on the OpAQ top-third task - pooled results
+model: NVIDIA Kumo Tabular (structured-data-models 0.4.0, torch 2.16.0), task=classification, single table
+device: cpu  (CUDA available: False; MPS available: True)
+machine: Darwin 25.6.0 arm64, 8 logical CPUs, Python 3.12.13
+setting (fixed before the 5 outer folds were scored): size=small, estimators=2, context=8000 rows (sampled from the 4 training folds, seed 20261220), batch=500
+rows: 60,343 person-question rows, 351 questions, 5 folds by question (seed 20261220) - same as Round 8
+features: same 57 columns as S1, built inside each fold from the 4
+training folds only; the held-out fold's ranks are never used
+(checked: max feature shift when held-out ranks are replaced = 0).
+
+Per-fold AUC (all rows of each held-out fold scored):
+  fold   rows   questions   Kumo AUC   one_item     simple       cat4        net       hist       cat5         s1         c3
+     0  12183         71     0.6462     0.5085     0.5341     0.6371     0.6320     0.6321     0.6541     0.6625     0.6560
+     1  10185         70     0.6699     0.5274     0.5092     0.6871     0.6858     0.6936     0.6948     0.6906     0.6957
+     2  12773         70     0.6018     0.5134     0.5202     0.6487     0.6369     0.6472     0.6482     0.6513     0.6495
+     3  13929         70     0.6127     0.5205     0.5418     0.6267     0.6394     0.6311     0.6182     0.6311     0.6329
+     4  11273         70     0.6383     0.5262     0.5785     0.6371     0.6453     0.5977     0.6351     0.6450     0.6501
+
+Pooled AUC over all 60,343 rows: Kumo 0.628295  95% range [0.590, 0.663] (1000 bootstrap resamples over questions)
+Pooled AUC over the 4 folds 0-3 (not seen in tuning; fold 4 was the inner validation fold): 0.626307
+
+Reference models (same rows, features and folds; from out/local_refs_oof.csv):
+  one_item pooled 0.518770   folds 0.5085 0.5274 0.5134 0.5205 0.5262
+  simple   pooled 0.536756   folds 0.5341 0.5092 0.5202 0.5418 0.5785
+  cat4     pooled 0.643764   folds 0.6371 0.6871 0.6487 0.6267 0.6371
+  net      pooled 0.646506   folds 0.6320 0.6858 0.6369 0.6394 0.6453
+  hist     pooled 0.636390   folds 0.6321 0.6936 0.6472 0.6311 0.5977
+  cat5     pooled 0.644010   folds 0.6541 0.6948 0.6482 0.6182 0.6351
+  s1       pooled 0.650129   folds 0.6625 0.6906 0.6513 0.6311 0.6450
+  c3       pooled 0.653661   folds 0.6560 0.6957 0.6495 0.6329 0.6501
+
+Paired question bootstrap (1,000 resamples over questions; same draws for all):
+  comparison                      gap      95% range        verdict
+  Kumo - one_item                +0.1095  [+0.071, +0.144]   Kumo clearly higher
+  Kumo - simple                  +0.0915  [+0.058, +0.126]   Kumo clearly higher
+  Kumo - cat4                    -0.0155  [-0.035, +0.001]   not clearly different
+  Kumo - net                     -0.0182  [-0.041, +0.000]   not clearly different
+  Kumo - hist                    -0.0081  [-0.031, +0.015]   not clearly different
+  Kumo - cat5                    -0.0157  [-0.031, -0.001]   reference clearly higher
+  Kumo - s1                      -0.0218  [-0.040, -0.006]   reference clearly higher
+  Kumo - c3                      -0.0254  [-0.043, -0.010]   reference clearly higher
+
+Honest rule (same as earlier rounds):
+  vs the simple logistic model: Kumo passes only if its AUC is higher
+  than the simple model's and the paired 95% range for
+  AUC(Kumo) - AUC(one earlier answer) lies fully above 0.
+  vs another model: Kumo is clearly better only if its AUC is higher and
+  the paired 95% range for the gap lies fully above 0; if the range lies
+  fully below 0, the other model is clearly better; else not clearly different.
+  Results:
+    vs the simple logistic model: PASSES (AUC 0.628295 vs 0.536756; paired range vs one earlier answer [+0.071, +0.144])
+    vs CatBoost, depth 4 (.644): not clearly different (gap -0.0155 [-0.035, +0.001])
+    vs S1 (.650): s1 is clearly higher (gap -0.0218 [-0.040, -0.006])
+    vs C3 (.654): c3 is clearly higher (gap -0.0254 [-0.043, -0.010])
+
+Reference OOF checks vs saved Round 6-8 values:
+  one_item recomputed 0.518770  saved 0.518800  diff 3.0e-05
+  simple   recomputed 0.536756  saved 0.536800  diff 4.4e-05
+  cat4     recomputed 0.643764  saved 0.643764  diff 1.3e-07
+  net      recomputed 0.646506  saved 0.646507  diff 5.1e-07
+  s1       recomputed 0.650129  saved 0.650129  diff 1.6e-08
+  c3       recomputed 0.653661  saved 0.653661  diff 1.3e-07
+
+Tuning history: see out/local_kumo_tuning.jsonl (inner validation on fold 4 only).

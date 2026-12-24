@@ -1,0 +1,241 @@
+study,question,n_low,n_high,fair_low_share,fair_high_share,fair_diff_low_minus_high,main_low_share,main_high_share,main_diff_low_minus_high
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment1,70,71,0.328571,0.338028,-0.009457,0.214286,0.450704,-0.236419
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment2,70,71,0.328571,0.338028,-0.009457,0.157143,0.507042,-0.349899
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment3,70,71,0.328571,0.338028,-0.009457,0.585714,0.084507,0.501207
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment4,70,71,0.328571,0.338028,-0.009457,0.571429,0.098592,0.472837
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment5,70,71,0.328571,0.338028,-0.009457,0.228571,0.436620,-0.208048
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment6,70,71,0.328571,0.338028,-0.009457,0.328571,0.338028,-0.009457
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment7,70,71,0.328571,0.338028,-0.009457,0.457143,0.211268,0.245875
+"Ambrus, Hartig, & McKay, 2021",SelfJudgment8,70,71,0.328571,0.338028,-0.009457,0.542857,0.126761,0.416097
+"Bahník, 2021a",Height of the Eiffel tower (m),131,138,0.335878,0.333333,0.002545,0.450382,0.253623,0.196758
+"Bahník, 2021a",Length of the Petrin funicular (metres),115,130,0.330435,0.330769,-0.000334,0.060870,0.392308,-0.331438
+"Bahník, 2021a",distance of the subway tracks between stations Muzeum and Hlavni nadrazi (metres),147,134,0.333333,0.335821,-0.002488,0.068027,0.417910,-0.349883
+"Bahník, 2021a",height of the highest (Cheops) Pyramid in Giza (metres),89,138,0.337079,0.333333,0.003745,0.438202,0.195652,0.242550
+"Bahník, 2021a",height of the highest tree in the world (metres),118,126,0.330508,0.333333,-0.002825,0.533898,0.190476,0.343422
+"Bahník, 2021a",height of the tallest bridge viaduct Millau (metres),118,132,0.330508,0.333333,-0.002825,0.245763,0.212121,0.033641
+"Bahník, 2021a",height of the tallest skyscraper Burj Khalifa (metres),128,115,0.335938,0.330435,0.005503,0.226562,0.434783,-0.208220
+"Bahník, 2021a",height of the tallest waterfall Salto Angel (metres),129,144,0.333333,0.333333,0.000000,0.000000,0.618056,-0.618056
+"Bahník, 2021a",length of a typical football field (metres),144,144,0.333333,0.333333,0.000000,0.381944,0.166667,0.215278
+"Bahník, 2021a",length of the Great Strahov Stadion (metres),123,119,0.333333,0.336134,-0.002801,0.065041,0.310924,-0.245884
+"Bahník, 2021a",length of the Nusle bridge (metres),135,126,0.333333,0.333333,0.000000,0.125926,0.365079,-0.239153
+"Bahník, 2021a",length of the Wenceslas Square (metres),129,143,0.333333,0.335664,-0.002331,0.178295,0.538462,-0.360167
+"Bahník, 2021a",length of the longest ship (metres),131,136,0.335878,0.330882,0.004996,0.053435,0.419118,-0.365683
+"Barrera & Navajas, 2018, Study 1","Number of bridges in Paris, France",32,44,0.343750,0.340909,0.002841,0.406250,0.272727,0.133523
+"Barrera & Navajas, 2018, Study 1",Number of floors of the Franklin Center,44,34,0.340909,0.323529,0.017380,0.477273,0.147059,0.330214
+"Barrera & Navajas, 2018, Study 1",Number of heart transplantations made in 2016 in the USA,34,44,0.323529,0.340909,-0.017380,0.558824,0.159091,0.399733
+"Barrera & Navajas, 2018, Study 1",distance (miles) between Athens (Greece) and Rome (Italy),34,43,0.323529,0.325581,-0.002052,0.470588,0.232558,0.238030
+"Barrera & Navajas, 2018, Study 1","distance (miles) between Davenport (Iowa, USA) and Indianapolis (Indiana, USA)",34,43,0.323529,0.325581,-0.002052,0.441176,0.255814,0.185363
+"Barrera & Navajas, 2018, Study 1","distance (miles) between Memphis (Tennessee, USA) and Oklahoma City (Oklahoma, USA)",43,35,0.325581,0.342857,-0.017276,0.325581,0.342857,-0.017276
+"Barrera & Navajas, 2018, Study 1","distance (miles) between Milwaukee (Wisconsin, USA) and Faith (South Dakota, USA)",34,43,0.323529,0.325581,-0.002052,0.500000,0.209302,0.290698
+"Barrera & Navajas, 2018, Study 1",distance (miles) between Paris (France) and Florence (Italy)?,44,32,0.340909,0.343750,-0.002841,0.363636,0.281250,0.082386
+"Barrera & Navajas, 2018, Study 1","height (to the tip, in yards) of Mount Vesuvius",43,35,0.325581,0.342857,-0.017276,0.465116,0.171429,0.293688
+"Barrera & Navajas, 2018, Study 1","height (to the tip, in yards) of the Eiffel Tower",33,42,0.333333,0.333333,0.000000,0.484848,0.214286,0.270563
+"Barrera & Navajas, 2018, Study 1",number of emperors that the Roman Empire had (Unified Empire only),44,33,0.340909,0.333333,0.007576,0.409091,0.242424,0.166667
+"Barrera & Navajas, 2018, Study 1",number of times the word Allah appears in the Qur`an (case insensitive),34,42,0.323529,0.333333,-0.009804,0.558824,0.142857,0.415966
+"Barrera & Navajas, 2018, Study 1","number of times the word Jesus appears in the New Testament (New International Version, case insensitive)",42,32,0.333333,0.343750,-0.010417,0.452381,0.187500,0.264881
+"Barrera & Navajas, 2018, Study 1",number of times the word Wisdom appears in the Qur`an (case insensitive),36,34,0.333333,0.323529,0.009804,0.388889,0.264706,0.124183
+"Barrera & Navajas, 2018, Study 2",Percentage of deaths of males between 15 and 24 years old that are by suicide in Argentina,63,64,0.333333,0.328125,0.005208,0.555556,0.109375,0.446181
+"Barrera & Navajas, 2018, Study 2",Percentage of members from the argentine chamber of deputies that are women,65,64,0.338462,0.328125,0.010337,0.615385,0.046875,0.568510
+"Barrera & Navajas, 2018, Study 2","Percentage of people between 20 and 29 years old that both work and study, according to the 2010 argentine census",70,73,0.328571,0.328767,-0.000196,0.228571,0.438356,-0.209785
+"Barrera & Navajas, 2018, Study 2","Percentage of people between 3 and 18 years old that attends an educational institution, according to the 2010 argentine census",67,63,0.328358,0.333333,-0.004975,0.462687,0.190476,0.272210
+"Barrera & Navajas, 2018, Study 2","Percentage of people over 20 years old that completed high school, according to the 2010 argentine census",70,73,0.328571,0.328767,-0.000196,0.071429,0.589041,-0.517613
+"Barrera & Navajas, 2018, Study 2","Percentage of people over 80 years old that was born abroad, according to the 2010 argentine census",72,67,0.333333,0.328358,0.004975,0.333333,0.328358,0.004975
+"Barrera & Navajas, 2018, Study 2","Percentage of people that are either employed or looking for employment, counting only people over 20 years of age, according to the 2010 argentine census",64,63,0.328125,0.333333,-0.005208,0.343750,0.317460,0.026290
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population not affiliated with any religion,66,62,0.333333,0.338710,-0.005376,0.333333,0.338710,-0.005376
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population over 12 years of age that has a Facebook account,67,64,0.328358,0.328125,0.000233,0.119403,0.562500,-0.443097
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that believes abortion is not morally acceptable, according with a 2013 representative survey",62,67,0.338710,0.328358,0.010351,0.435484,0.238806,0.196678
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that believes homosexuality is not morally acceptable, according with a 2013 representative survey",67,61,0.328358,0.327869,0.000489,0.388060,0.278689,0.109371
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population that believes some vaccines can cause autism in healthy children,71,70,0.338028,0.328571,0.009457,0.521127,0.142857,0.378270
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that believes that it is not morally acceptable that two unmarried individuals engage in sexual intercourse, according to a 2013 representative survey",70,71,0.328571,0.338028,-0.009457,0.571429,0.098592,0.472837
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that believes that most people can be trusted, according to a 2013 representative survey",71,70,0.338028,0.328571,0.009457,0.295775,0.371429,-0.075654
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that believes they have good or very good health, according with a 2013 representative survey",63,67,0.333333,0.328358,0.004975,0.444444,0.223881,0.220564
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that has internet access at their homes, either through a computer or mobile device",73,69,0.328767,0.333333,-0.004566,0.315068,0.347826,-0.032758
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population that inhabits a household they own,65,73,0.338462,0.328767,0.009694,0.692308,0.013699,0.678609
+"Barrera & Navajas, 2018, Study 2","Percentage of the argentine population that is not at all interested in politics, according to the 2010 argentine census",69,74,0.333333,0.337838,-0.004505,0.434783,0.243243,0.191539
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population that is under 15 years of age,65,60,0.338462,0.333333,0.005128,0.492308,0.166667,0.325641
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population that owns a smartphone,69,72,0.333333,0.333333,0.000000,0.101449,0.555556,-0.454106
+"Barrera & Navajas, 2018, Study 2",Percentage of the argentine population under 20 years old that is either overweight or obese,63,65,0.333333,0.338462,-0.005128,0.634921,0.046154,0.588767
+"Barrera & Navajas, 2018, Study 2","Percentage of the population inhabiting private households that have health care, according to the 2010 argentine census",62,65,0.338710,0.338462,0.000248,0.532258,0.138462,0.393797
+"Barrera & Navajas, 2018, Study 2","Percentage of the population that does not inhabit an apartment, according to the 2010 argentine census",73,71,0.328767,0.338028,-0.009261,0.616438,0.042254,0.574185
+"Barrera & Navajas, 2018, Study 2","Percentage of the population that inhabits a household without a toilet or a water discharge, according to the 2010 argentine census",66,64,0.333333,0.328125,0.005208,0.303030,0.359375,-0.056345
+"Barrera & Navajas, 2018, Study 2","Percentage of the population whose marital status is single and is not in a relationship, according to the 2010 argentine census",71,70,0.338028,0.328571,0.009457,0.295775,0.371429,-0.075654
+"Barrera & Navajas, 2018, Study 2",Percentage of the total real estate wealth that belongs to the wealthiest 1% of the argentine population,70,67,0.328571,0.328358,0.000213,0.357143,0.313433,0.043710
+"Barrera & Navajas, 2018, Study 2",Percentage of women between 18 and 60 years of age that are employed in Argentina.,70,74,0.328571,0.337838,-0.009266,0.228571,0.432432,-0.203861
+"Barrera & Navajas, 2018, Study 2","Percentage of women that didn't have a child, counting only women over 14 years old, according to the 2010 argentine census",61,63,0.327869,0.333333,-0.005464,0.393443,0.269841,0.123601
+"Barrera & Navajas, 2018, Study 2","percentage of the argentine population that believes they can distinguish between real news and 'fake news' (stories or facts completely made up), according with a 2017 representative survey",62,65,0.338710,0.338462,0.000248,0.258065,0.400000,-0.141935
+"Barrera & Navajas, 2018, Study 2","percentage of the population that lives in the Santa Fe province (Argentina) that is under 65 years old, according to the 2010 argentine census",67,70,0.328358,0.328571,-0.000213,0.626866,0.057143,0.569723
+"Cheek & Norem, 2017",Amount of gas used per month by an American (gallons),296,290,0.334459,0.334483,-0.000023,0.000000,0.672414,-0.672414
+"Cheek & Norem, 2017",Average number of babies born each day in the United States,267,249,0.333333,0.333333,0.000000,0.363296,0.301205,0.062091
+"Cheek & Norem, 2017",Average winter temperature of Antarctica (F),291,294,0.333333,0.333333,0.000000,0.563574,0.105442,0.458132
+"Cheek & Norem, 2017",Distance from San Francisco to New York City (miles),267,266,0.333333,0.334586,-0.001253,0.164794,0.503759,-0.338965
+"Cheek & Norem, 2017",Height of Mount Everest (feet),256,230,0.332031,0.334783,-0.002751,0.179688,0.504348,-0.324660
+"Cheek & Norem, 2017",Length of the Mississippi river (miles),290,267,0.334483,0.333333,0.001149,0.310345,0.359551,-0.049206
+"Cheek & Norem, 2017",Number of countries in Africa,296,284,0.334459,0.334507,-0.000048,0.405405,0.257042,0.148363
+"Cheek & Norem, 2017",Population of Chicago (millions),297,291,0.333333,0.333333,0.000000,0.000000,0.673540,-0.673540
+"Cheek & Norem, 2017",Year the telephone was invented,294,293,0.333333,0.334471,-0.001138,0.190476,0.477816,-0.287340
+"Cheek & Norem, 2020",Amount of gas used per month by American (gallons),478,448,0.332636,0.332589,0.000047,0.000000,0.689732,-0.689732
+"Cheek & Norem, 2020",Average winter temperature of Antarctica (F),468,471,0.333333,0.333333,0.000000,0.668803,0.000000,0.668803
+"Cheek & Norem, 2020",Maximum speed of a housecat (mph),474,467,0.333333,0.334047,-0.000714,0.000000,0.672377,-0.672377
+"Cheek & Norem, 2020",Meat eaten per year by American (pounds),471,448,0.333333,0.332589,0.000744,0.371550,0.292411,0.079139
+"Cheek & Norem, 2020",Population of Chicago (millions),460,464,0.332609,0.334052,-0.001443,0.000000,0.663793,-0.663793
+"Cheek & Norem, 2020",Year the telephone was invented,458,477,0.334061,0.333333,0.000728,0.161572,0.498952,-0.337380
+"Cheek & Norem, 2022",Amount of gas used per month by an American (gallons),203,201,0.334975,0.333333,0.001642,0.000000,0.671642,-0.671642
+"Cheek & Norem, 2022",Average number of babies born each day in the United States,187,155,0.331551,0.335484,-0.003933,0.235294,0.451613,-0.216319
+"Cheek & Norem, 2022",Average winter temperature of Antarctica (F),196,203,0.331633,0.334975,-0.003343,0.602041,0.073892,0.528149
+"Cheek & Norem, 2022",Year the telephone was invented,204,205,0.333333,0.331707,0.001626,0.191176,0.473171,-0.281994
+"Frech et al., 2021",Altitude of Mt. Kilimanjaro (m),31,31,0.322581,0.322581,0.000000,0.548387,0.193548,0.354839
+"Frech et al., 2021",Average number of babies born each day in Germany,29,31,0.344828,0.322581,0.022247,0.344828,0.258065,0.086763
+"Frech et al., 2021",Distance between Lisbon and Moscow (km),31,30,0.322581,0.333333,-0.010753,0.580645,0.033333,0.547312
+"Frech et al., 2021",Population of Rome,31,30,0.322581,0.333333,-0.010753,0.387097,0.233333,0.153763
+"Genschow, 2019",Average monthly income in the USA (EUR)?,97,78,0.329897,0.333333,-0.003436,0.505155,0.115385,0.389770
+"Genschow, 2019",Height of Mont Blanc (m),97,77,0.329897,0.337662,-0.007765,0.463918,0.168831,0.295086
+"Genschow, 2019",Length of Mississippi (km)?,96,79,0.333333,0.329114,0.004219,0.416667,0.227848,0.188819
+"Klamar et al., 2018, Study 1",Height of Mount Everest (m),24,26,0.333333,0.346154,-0.012821,0.375000,0.307692,0.067308
+"Klamar et al., 2018, Study 1",Height of the Eiffel tower (m) [cto],14,19,0.357143,0.315789,0.041353,0.642857,0.105263,0.537594
+"Klamar et al., 2018, Study 1",Height of the tallest sequioa tree (m),24,26,0.333333,0.346154,-0.012821,0.166667,0.500000,-0.333333
+"Klamar et al., 2018, Study 1",Length of the Elbe river (km) [cto],14,18,0.357143,0.333333,0.023810,0.642857,0.111111,0.531746
+"Klamar et al., 2018, Study 1",Maximum length of a wale (m) [cto],14,18,0.357143,0.333333,0.023810,0.357143,0.333333,0.023810
+"Klamar et al., 2018, Study 1",Population of Chicago (millions),24,25,0.333333,0.320000,0.013333,0.125000,0.520000,-0.395000
+"Klamar et al., 2018, Study 2",Age of Mahatma Gandhi when he died,73,76,0.328767,0.328947,-0.000180,0.246575,0.421053,-0.174477
+"Klamar et al., 2018, Study 2",Altitude of Ulm (m),75,73,0.333333,0.328767,0.004566,0.186667,0.479452,-0.292785
+"Klamar et al., 2018, Study 2",Altitude of Ulm (m) [cto],39,35,0.333333,0.342857,-0.009524,0.256410,0.428571,-0.172161
+"Klamar et al., 2018, Study 2",Average temperature of Antarctica (C),111,111,0.333333,0.333333,0.000000,0.630631,0.036036,0.594595
+"Klamar et al., 2018, Study 2",Maximum length of a wale (m),78,69,0.333333,0.333333,0.000000,0.346154,0.318841,0.027313
+"Klamar et al., 2018, Study 2",Maximum length of a wale (m) [cto],33,40,0.333333,0.325000,0.008333,0.242424,0.400000,-0.157576
+"Klamar et al., 2018, Study 2",Year Albert Einstein first visited the United States of America,109,111,0.330275,0.333333,-0.003058,0.247706,0.414414,-0.166708
+"Klamar et al., 2018, Study 2",Year of birth of Leonardo da Vinci,110,112,0.336364,0.330357,0.006006,0.290909,0.375000,-0.084091
+"Lee & Morewedge, 2021, Study 1a",Willingness to pay for 2 star hotel (USD per night),94,97,0.329787,0.329897,-0.000110,0.648936,0.030928,0.618008
+"Lee & Morewedge, 2021, Study 1a",Willingness to pay for 3 star hotel (USD per night),95,98,0.336842,0.336735,0.000107,0.589474,0.081633,0.507841
+"Lee & Morewedge, 2021, Study 1a",Willingness to pay for 4 star hotel (USD per night),95,98,0.336842,0.336735,0.000107,0.378947,0.285714,0.093233
+"Lewis et al., 2019, Study S1",Memory of US presidents versus foreign capital cities,43,58,0.325581,0.327586,-0.002005,0.790698,0.000000,0.790698
+"Lewis et al., 2019, Study S1",Memory of US states versus foreign countries,44,44,0.340909,0.340909,0.000000,0.659091,0.000000,0.659091
+"Lewis et al., 2019, Study S1",Memory of foreign capital cities versus US presidents,53,35,0.339623,0.342857,-0.003235,0.547170,0.000000,0.547170
+"Lewis et al., 2019, Study S1",Memory of foreign countries versus US states,51,50,0.333333,0.340000,-0.006667,0.529412,0.140000,0.389412
+"Lewis et al., 2019, Study S1",Preference of Barcelona,46,52,0.326087,0.326923,-0.000836,0.717391,0.000000,0.717391
+"Lewis et al., 2019, Study S1",Preference of being able to fly over read minds,57,50,0.333333,0.340000,-0.006667,0.631579,0.000000,0.631579
+"Lewis et al., 2019, Study S1",Preference of being able to read minds over fly,37,45,0.324324,0.333333,-0.009009,0.729730,0.000000,0.729730
+"Lewis et al., 2019, Study S1",Preference of cheese over pepperoni pizza,51,49,0.333333,0.326531,0.006803,0.647059,0.000000,0.647059
+"Lewis et al., 2019, Study S1",Preference of chicken coop over pet pig,55,43,0.327273,0.325581,0.001691,0.600000,0.000000,0.600000
+"Lewis et al., 2019, Study S1",Preference of pepperoni over cheese pizza,42,47,0.333333,0.340426,-0.007092,0.714286,0.000000,0.714286
+"Lewis et al., 2019, Study S1",Preference of pet pig over chicken coop,41,50,0.341463,0.340000,0.001463,0.731707,0.000000,0.731707
+"Lewis et al., 2019, Study S1",Preference of saxophone over violin,45,54,0.333333,0.333333,0.000000,0.733333,0.000000,0.733333
+"Lewis et al., 2019, Study S1",Preference of the color green over yellow,55,45,0.327273,0.333333,-0.006061,0.600000,0.000000,0.600000
+"Lewis et al., 2019, Study S1",Preference of the color yellow over green,40,49,0.325000,0.326531,-0.001531,0.675000,0.061224,0.613776
+"Lewis et al., 2019, Study S1",Preference of violin over saxophone,49,41,0.326531,0.341463,-0.014933,0.612245,0.000000,0.612245
+"Lewis et al., 2019, Study S1",Preference of visiting Dubai over Barcelona,49,42,0.326531,0.333333,-0.006803,0.612245,0.000000,0.612245
+"Lewis et al., 2019, Study S1",Preference of watching TV shows over movies,56,35,0.339286,0.342857,-0.003571,0.535714,0.000000,0.535714
+"Lewis et al., 2019, Study S1",Preference of watching movies over TV shows,39,59,0.333333,0.338983,-0.005650,0.846154,0.000000,0.846154
+"Lewis et al., 2019, Study S1",Scariness of flying in a plane over going underwater in a submarine,42,52,0.333333,0.326923,0.006410,0.714286,0.019231,0.695055
+"Lewis et al., 2019, Study S1",Scariness of going underwater in a submarine over flying in a plane,51,44,0.333333,0.340909,-0.007576,0.627451,0.000000,0.627451
+"Pavlovic, 2021",Age of women shown in photograph (years),44,41,0.340909,0.341463,-0.000554,0.613636,0.024390,0.589246
+"Pavlovic, 2021",Height of the tallest sequioa tree (m),39,43,0.333333,0.325581,0.007752,0.256410,0.395349,-0.138939
+"Pavlovic, 2021",Percentage of African nations in the UN,44,41,0.340909,0.341463,-0.000554,0.363636,0.292683,0.070953
+"Pavlovic, 2022",Age of women shown in photograph,12,12,0.333333,0.333333,0.000000,0.583333,0.083333,0.500000
+"Pavlovic, 2022",Height of the tallest building in the world (m),12,12,0.333333,0.333333,0.000000,0.166667,0.500000,-0.333333
+"Pavlovic, 2022",Percentage of children vaccinated against Rotavirus in 2021,12,12,0.333333,0.333333,0.000000,0.500000,0.166667,0.333333
+"Röseler & Röseler, 2017",Height of Arnold Schwarzenegger (cm),73,79,0.328767,0.329114,-0.000347,0.328767,0.341772,-0.013005
+"Röseler & Röseler, 2017",Height of Ashton Kutsher (cm),79,73,0.329114,0.328767,0.000347,0.405063,0.260274,0.144789
+"Röseler & Röseler, 2017",Height of Clint Eastwood (cm),73,79,0.328767,0.329114,-0.000347,0.643836,0.050633,0.593203
+"Röseler & Röseler, 2017",Height of Hugh Jackman (cm),79,73,0.329114,0.328767,0.000347,0.468354,0.191781,0.276574
+"Röseler & Röseler, 2017",Height of Michael Ballack (cm),79,73,0.329114,0.328767,0.000347,0.481013,0.178082,0.302930
+"Röseler & Röseler, 2017",Height of Will Smith (cm),73,79,0.328767,0.329114,-0.000347,0.315068,0.354430,-0.039362
+"Röseler & Wagner, 2021",Estimated number of points for stimulus 21,11,11,0.363636,0.363636,0.000000,0.727273,0.000000,0.727273
+"Röseler & Wagner, 2021",Estimated number of points for stimulus 25,11,12,0.363636,0.333333,0.030303,0.636364,0.083333,0.553030
+"Röseler et al., 2020",Weight of a badger (kg),81,81,0.333333,0.333333,0.000000,0.382716,0.283951,0.098765
+"Röseler et al., 2020",Weight of a beaver (kg),80,83,0.337500,0.337349,0.000151,0.562500,0.108434,0.454066
+"Röseler et al., 2020",Weight of a cat (kg),82,80,0.329268,0.337500,-0.008232,0.195122,0.475000,-0.279878
+"Röseler et al., 2020",Weight of a deer (kg),84,82,0.333333,0.329268,0.004065,0.202381,0.463415,-0.261034
+"Röseler et al., 2020",Weight of a fox (kg),79,84,0.329114,0.333333,-0.004219,0.101266,0.547619,-0.446353
+"Röseler et al., 2020",Weight of a goat (kg),84,81,0.333333,0.333333,0.000000,0.607143,0.049383,0.557760
+"Röseler et al., 2020",Weight of a hyena (kg),80,84,0.337500,0.333333,0.004167,0.625000,0.059524,0.565476
+"Röseler et al., 2020",Weight of a pelican (kg),83,80,0.337349,0.337500,-0.000151,0.469880,0.187500,0.282380
+"Röseler et al., 2020",Weight of a rabbit (kg),77,84,0.337662,0.333333,0.004329,0.194805,0.464286,-0.269481
+"Röseler et al., 2020",Weight of a racoon (kg),83,79,0.337349,0.329114,0.008235,0.000000,0.683544,-0.683544
+"Röseler et al., 2020",Weight of a warthog (kg),83,81,0.337349,0.333333,0.004016,0.469880,0.197531,0.272349
+"Röseler et al., 2020",Weight of a wolf (kg),79,84,0.329114,0.333333,-0.004219,0.430380,0.238095,0.192285
+"Röseler et al., 2022",Average number of babies born each day in Germany,74,93,0.337838,0.333333,0.004505,0.418919,0.268817,0.150102
+"Röseler et al., 2022",Beer consumption in Germany per person in 2020,74,93,0.337838,0.333333,0.004505,0.229730,0.419355,-0.189625
+"Röseler et al., 2022",Length of the Rhein (km),96,71,0.333333,0.338028,-0.004695,0.260417,0.436620,-0.176203
+"Röseler et al., 2022",Population of Wiesbaden,95,73,0.336842,0.328767,0.008075,0.589474,0.000000,0.589474
+"Röseler et al., 2022",Year the telephone was invented,75,96,0.333333,0.333333,0.000000,0.133333,0.489583,-0.356250
+"Röseler, 2016",Number of filled squares in matrix A,77,70,0.337662,0.328571,0.009091,0.467532,0.185714,0.281818
+"Röseler, 2016",Number of filled squares in matrix B,77,70,0.337662,0.328571,0.009091,0.025974,0.671429,-0.645455
+"Röseler, 2016",Number of filled squares in matrix C,77,69,0.337662,0.333333,0.004329,0.636364,0.000000,0.636364
+"Röseler, 2016",Number of filled squares in matrix D,76,69,0.328947,0.333333,-0.004386,0.171053,0.507246,-0.336194
+"Röseler, 2016",Percentage of filled squares in matrix E,77,70,0.337662,0.328571,0.009091,0.545455,0.100000,0.445455
+"Röseler, 2016",Percentage of filled squares in matrix F,76,70,0.328947,0.328571,0.000376,0.000000,0.700000,-0.700000
+"Röseler, 2016",Percentage of filled squares in matrix G,77,70,0.337662,0.328571,0.009091,0.636364,0.000000,0.636364
+"Röseler, 2016",Percentage of filled squares in matrix H,77,69,0.337662,0.333333,0.004329,0.000000,0.710145,-0.710145
+"Röseler, 2016b",Grey tone of squares in matrix A,43,33,0.325581,0.333333,-0.007752,0.000000,0.757576,-0.757576
+"Röseler, 2016b",Grey tone of squares in matrix B,43,33,0.325581,0.333333,-0.007752,0.046512,0.696970,-0.650458
+"Röseler, 2016b",Grey tone of squares in matrix C,43,33,0.325581,0.333333,-0.007752,0.000000,0.757576,-0.757576
+"Röseler, 2016b",Length of a line (cm),37,37,0.324324,0.324324,0.000000,0.108108,0.567568,-0.459459
+"Röseler, 2021, Study 2",Length of the Murrumbidgee (km),89,87,0.337079,0.333333,0.003745,0.483146,0.183908,0.299238
+"Röseler, 2021, Study 2",Length of the Rio Grande (km),89,87,0.337079,0.333333,0.003745,0.337079,0.333333,0.003745
+"Röseler, 2021, Study 2",Length of the Rio Purus (km),87,89,0.333333,0.337079,-0.003745,0.505747,0.168539,0.337208
+"Röseler, 2021, Study 2",Length of the Sambesi (km),89,87,0.337079,0.333333,0.003745,0.494382,0.172414,0.321968
+"Röseler, 2021, Study 2",Length of the Tejo (km),85,89,0.329412,0.337079,-0.007667,0.305882,0.359551,-0.053668
+"Röseler, 2021, Study 2",Length of the Volga (km),87,89,0.333333,0.337079,-0.003745,0.310345,0.359551,-0.049206
+"Röseler, 2021, Study 2 pretest",Length of the Adige (km),12,20,0.333333,0.350000,-0.016667,0.250000,0.400000,-0.150000
+"Röseler, 2021, Study 2 pretest",Length of the Arkansas River (km),12,20,0.333333,0.350000,-0.016667,0.083333,0.500000,-0.416667
+"Röseler, 2021, Study 2 pretest",Length of the Brisbane River (km),20,12,0.350000,0.333333,0.016667,0.350000,0.333333,0.016667
+"Röseler, 2021, Study 2 pretest",Length of the Canadian River (km),11,20,0.363636,0.350000,0.013636,0.272727,0.350000,-0.077273
+"Röseler, 2021, Study 2 pretest",Length of the Colorado River (km),11,20,0.363636,0.350000,0.013636,0.181818,0.400000,-0.218182
+"Röseler, 2021, Study 2 pretest",Length of the Ems (km),20,12,0.350000,0.333333,0.016667,0.350000,0.333333,0.016667
+"Röseler, 2021, Study 2 pretest",Length of the Indus (km),20,12,0.350000,0.333333,0.016667,0.400000,0.250000,0.150000
+"Röseler, 2021, Study 2 pretest",Length of the Irtysh (km),12,19,0.333333,0.315789,0.017544,0.333333,0.315789,0.017544
+"Röseler, 2021, Study 2 pretest",Length of the Lena (km),20,12,0.350000,0.333333,0.016667,0.450000,0.166667,0.283333
+"Röseler, 2021, Study 2 pretest",Length of the Meuse (km),12,20,0.333333,0.350000,-0.016667,0.333333,0.350000,-0.016667
+"Röseler, 2021, Study 2 pretest",Length of the Murrumbidgeekm),20,12,0.350000,0.333333,0.016667,0.250000,0.500000,-0.250000
+"Röseler, 2021, Study 2 pretest",Length of the Niger (km),20,12,0.350000,0.333333,0.016667,0.300000,0.416667,-0.116667
+"Röseler, 2021, Study 2 pretest",Length of the Ottawa Riverkm),12,20,0.333333,0.350000,-0.016667,0.333333,0.350000,-0.016667
+"Röseler, 2021, Study 2 pretest",Length of the Po (km),20,12,0.350000,0.333333,0.016667,0.250000,0.500000,-0.250000
+"Röseler, 2021, Study 2 pretest",Length of the Rhein (km),20,12,0.350000,0.333333,0.016667,0.300000,0.416667,-0.116667
+"Röseler, 2021, Study 2 pretest",Length of the Rhone (km),19,12,0.315789,0.333333,-0.017544,0.263158,0.416667,-0.153509
+"Röseler, 2021, Study 2 pretest",Length of the Rio Grande (km),12,20,0.333333,0.350000,-0.016667,0.250000,0.400000,-0.150000
+"Röseler, 2021, Study 2 pretest",Length of the Rio Japura (km),20,12,0.350000,0.333333,0.016667,0.500000,0.083333,0.416667
+"Röseler, 2021, Study 2 pretest",Length of the Rio Jurua (km),20,12,0.350000,0.333333,0.016667,0.400000,0.250000,0.150000
+"Röseler, 2021, Study 2 pretest",Length of the Rio Purus (km),12,20,0.333333,0.350000,-0.016667,0.583333,0.200000,0.383333
+"Röseler, 2021, Study 2 pretest",Length of the Rio Sao Fancisco (km),20,12,0.350000,0.333333,0.016667,0.400000,0.250000,0.150000
+"Röseler, 2021, Study 2 pretest",Length of the Sambesi (km),20,12,0.350000,0.333333,0.016667,0.450000,0.166667,0.283333
+"Röseler, 2021, Study 2 pretest",Length of the Snake River ,11,20,0.363636,0.350000,0.013636,0.363636,0.300000,0.063636
+"Röseler, 2021, Study 2 pretest",Length of the Tejo (km),11,19,0.363636,0.315789,0.047847,0.363636,0.315789,0.047847
+"Röseler, 2021, Study 2 pretest",Length of the Tigris (km),12,20,0.333333,0.350000,-0.016667,0.500000,0.250000,0.250000
+"Röseler, 2021, Study 2 pretest",Length of the Ural (km),11,20,0.363636,0.350000,0.013636,0.181818,0.400000,-0.218182
+"Röseler, 2021, Study 2 pretest",Length of the Vistula (km),20,12,0.350000,0.333333,0.016667,0.400000,0.250000,0.150000
+"Röseler, 2021, Study 2 pretest",Length of the Vitava (km),11,20,0.363636,0.350000,0.013636,0.090909,0.450000,-0.359091
+"Röseler, 2021, Study 2 pretest",Length of the Volga (km),12,20,0.333333,0.350000,-0.016667,0.333333,0.350000,-0.016667
+"Röseler, 2021, Study 2 pretest",Length of the Wiljui (km),20,12,0.350000,0.333333,0.016667,0.400000,0.250000,0.150000
+"Röseler, Schütz, Baumeister, & Starker, 2020",Distance between Warsow and Liverpool (km),313,318,0.332268,0.333333,-0.001065,0.150160,0.512579,-0.362419
+"Röseler, Schütz, Baumeister, & Starker, 2020",Life expectancy of a porcupine (years),320,311,0.334375,0.334405,-0.000030,0.500000,0.160772,0.339228
+"Schindler et al., 2021",Age of Mahatma Gandhi when he died,500,492,0.334000,0.333333,0.000667,0.078000,0.593496,-0.515496
+"Schindler et al., 2021",Annual rain in the Sahara  (mm3),494,478,0.334008,0.332636,0.001372,0.275304,0.393305,-0.118002
+"Schindler et al., 2021",Year Albert Einstein emigrated to the United States of America,486,493,0.333333,0.332657,0.000676,0.302469,0.363083,-0.060614
+"Schindler et al., 2021",Year of birth of Leonardo da Vinci,492,500,0.333333,0.334000,-0.000667,0.235772,0.430000,-0.194228
+"Schreiter et al., 2021",How large is the proportion of vegetarians in Germany? (%),25,21,0.320000,0.333333,-0.013333,0.600000,0.000000,0.600000
+"Schreiter et al., 2021",What is the percentage of smartphone owners in the world population? (%),25,21,0.320000,0.333333,-0.013333,0.080000,0.619048,-0.539048
+"Schreiter et al., 2021",What percentage of Germans smoke? (%),25,21,0.320000,0.333333,-0.013333,0.280000,0.380952,-0.100952
+"Schreiter et al., 2021",What percentage of Germany's land area is forested? (%),25,21,0.320000,0.333333,-0.013333,0.520000,0.095238,0.424762
+"Shanks et al., 2020, Study 2",Length of the Amazon River (miles),120,110,0.333333,0.336364,-0.003030,0.316667,0.354545,-0.037879
+"Shanks et al., 2020, Study 2",Population of Chicago,110,120,0.336364,0.333333,0.003030,0.363636,0.308333,0.055303
+"Shanks et al., 2020, Study 3",Average number of babies born each day in the United States,365,392,0.334247,0.334184,0.000063,0.235616,0.423469,-0.187853
+"Shanks et al., 2020, Study 3",Distance from San Francisco to New York City  (miles),417,437,0.333333,0.334096,-0.000763,0.148681,0.510297,-0.361616
+"Shanks et al., 2020, Study 3",Population of Chicago,435,437,0.333333,0.334096,-0.000763,0.668966,0.000000,0.668966
+"Shanks et al., 2020, Study 3",Year the World Wide Web was invented,439,418,0.332574,0.332536,0.000038,0.478360,0.181818,0.296542
+"Weber et al., 2021",Age of the oldest human on earth (years),29,35,0.344828,0.342857,0.001970,0.448276,0.228571,0.219704
+"Weber et al., 2021",Average height of a woman in Germany (cm),27,28,0.333333,0.321429,0.011905,0.259259,0.392857,-0.133598
+"Weber et al., 2021",Average price of a new car in Germany (Euros),39,39,0.333333,0.333333,0.000000,0.564103,0.102564,0.461538
+"Weber et al., 2021",Average temperature in June in Germany (C),36,37,0.333333,0.324324,0.009009,0.166667,0.486486,-0.319820
+"Weber et al., 2021",Average weight of a male icebear (kg),34,36,0.323529,0.333333,-0.009804,0.205882,0.444444,-0.238562
+"Weber et al., 2021",Duration of one moon orbit around the earth (d),32,30,0.343750,0.333333,0.010417,0.343750,0.333333,0.010417
+"Weber et al., 2021",Earth circumference (km),28,34,0.321429,0.323529,-0.002101,0.285714,0.382353,-0.096639
+"Weber et al., 2021",Elon Musk's income per hour (m. dollars),36,38,0.333333,0.342105,-0.008772,0.638889,0.052632,0.586257
+"Weber et al., 2021",Height of the Zugspitze,32,35,0.343750,0.342857,0.000893,0.312500,0.342857,-0.030357
+"Weber et al., 2021",Length of the Danube (km),38,38,0.342105,0.342105,0.000000,0.394737,0.263158,0.131579
+"Weber et al., 2021",Number of manned moon landings,32,35,0.343750,0.342857,0.000893,0.343750,0.314286,0.029464
+"Weber et al., 2021",Number of sugar cubes in Coca Cola,35,36,0.342857,0.333333,0.009524,0.171429,0.500000,-0.328571
+"Weber et al., 2021",Probability of four correct ones in the lottery,35,36,0.342857,0.333333,0.009524,0.000000,0.666667,-0.666667
+"Weber et al., 2021",Proportion of smokers in Germany,38,38,0.342105,0.342105,0.000000,0.500000,0.157895,0.342105
+"Weber et al., 2021",Shortest distance between Russia and USA (km),36,38,0.333333,0.342105,-0.008772,0.000000,0.657895,-0.657895
+"Weber et al., 2021",Size of a standard football field (sq m),38,35,0.342105,0.342857,-0.000752,0.605263,0.028571,0.576692
+"Weber et al., 2021",Top speed of an ICE 4 (kmh),34,34,0.323529,0.323529,0.000000,0.558824,0.117647,0.441176

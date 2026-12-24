@@ -1,0 +1,20 @@
+Out-of-fold predictions for the reference models (local recompute)
+Same 60,343 rows, 57 features (rebuilt inside each fold), score column
+and 5 folds by question (seed 20261220) as Round 8.
+
+model      pooled AUC     saved      diff   fold AUCs (folds 0-4)
+one_item     0.518770  0.518770  -4.8e-07   0.5085 0.5274 0.5134 0.5205 0.5262
+simple       0.536756  0.536756  +4.2e-07   0.5341 0.5092 0.5202 0.5418 0.5785
+cat4         0.643764  0.643764  -1.3e-07   0.6371 0.6871 0.6487 0.6267 0.6371
+net          0.646507  0.646507  -4.7e-07   0.6320 0.6858 0.6369 0.6394 0.6453
+hist         0.636390  0.636390  -1.6e-07   0.6321 0.6936 0.6472 0.6311 0.5977
+cat5         0.644010       n/a       n/a   0.6541 0.6948 0.6482 0.6182 0.6351
+s1           0.650129  0.650129  -2.7e-07   0.6625 0.6906 0.6513 0.6311 0.6450
+    S1 fold AUCs vs Round 8 saved list: max diff 4.8e-07
+c3           0.653661  0.653661  -3.0e-07   0.6560 0.6957 0.6495 0.6329 0.6501
+    C3 fold AUCs vs Round 8 saved list: max diff 4.4e-07
+
+Tuned net, Round 7 outer fits vs make_folds fits: max abs diff 0.00e+00
+Reference checks (pooled, tolerance 5e-05): all match
+
+wrote out/local_refs_oof.csv (8 model columns) and out/local_refs_oof_summary.txt

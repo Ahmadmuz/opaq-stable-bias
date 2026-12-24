@@ -1,0 +1,36 @@
+Fairer-label extra check: top third within each anchor group
+Rows: the 240 questions from check_anchor_within_question.py (at least 10
+people with anchor_pos < .25 and 10 with anchor_pos > .75); only the low
+and high anchor rows are kept: 44,403 rows (low 22,258, high 22,145).
+Label (fair): top third of pull (score column) INSIDE each (question,
+anchor group) instead of across the question. Same 57-column feature
+recipe, same 5 folds by question (re-shuffled inside this set, seed
+20261220) and same models as Round 7/8 (4 workers, nested S1 weights).
+This is an extra check, not a replacement for the main result.
+
+LABEL BALANCE (share of rows labelled 1, averaged over the 240 questions):
+  main label (top third across the question): low 0.375, high 0.288, mean diff +0.087; low higher in 140 of 240 (sign p 0.012)
+    pooled share: low 0.321, high 0.339; size-weighted diff -0.018
+  fair label (top third inside each group):  low 0.335, high 0.334, mean diff +0.001; low higher in 104 of 240, high higher in 110, ties 26 (sign p 0.73)
+    pooled share: low 0.333, high 0.334; size-weighted diff -0.000
+  total label-1 rows: fair 14,811 of 44,403; main label on the same rows 14,634
+
+AUC on the fair label (same rows and folds):
+  simple logistic (ridge 1.0)   0.551927   folds 0.5461 0.5704 0.5382 0.5614 0.5456
+  CatBoost, depth 4             0.561547   folds 0.5524 0.5863 0.5409 0.5779 0.5528
+  S1 stack (CatBoost + net)     0.562497   folds 0.5533 0.5858 0.5421 0.5763 0.5580
+  (tuned neural net, 128/600    0.558785)
+  (one earlier answer           0.530113)
+
+Paired question bootstrap (1,000 resamples over the 240 questions):
+  S1 95% range [0.549, 0.577]; S1 - one item +0.032 [+0.022, +0.043]  -> PASSES vs the simple model
+  S1 - CatBoost depth 4 +0.001 [-0.001, +0.003]
+  S1 - simple logistic  +0.011 [+0.005, +0.016]
+  S1 - tuned net        +0.004 [-0.001, +0.009]
+  CatBoost 95% range [0.548, 0.575]; CatBoost - one item +0.031 [+0.021, +0.042]  -> PASSES vs the simple model
+  CatBoost - S1 -0.001 [-0.003, +0.001]
+
+Honest-rule result on the fair label: S1 is not clearly different from CatBoost, depth 4; S1 passes vs the simple model (rule: AUC higher and paired 95% range for the gap to one earlier answer fully above 0).
+S1 raw-log-odds weights per fold (cat, net): 0: +0.757, +0.189; 1: +0.660, +0.211; 2: +0.704, +0.302; 3: +0.664, +0.251; 4: +0.813, +0.161
+
+wrote out/local_anchor_fair_label_per_question.csv and out/local_anchor_fair_label_oof.csv
