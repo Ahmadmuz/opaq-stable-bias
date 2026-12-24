@@ -40,6 +40,14 @@ Copied from the project workspace on 20 December 2026.
   - `model_race_stack.py` — round 7: 2 small stacked blends; the weights are learned on the training folds only (nested splits by question; needs catboost and scikit-learn; 4 worker processes; ~11 min).
   - `model_race_stack_by_subset.py` — round 8: the stacked blend S1 and the C3 blend on the 4 scores and 3 study types (16 groups), compared with CatBoost depth 4 and the tuned net, with the same honest rule (needs catboost and scikit-learn; 4 worker processes; ~70 min on this Mac).
   - `make_gbdt_subset_fig.py` — draws the Test 3 figure (simple model vs CatBoost by score and study type).
+  - Extra checks of 23–24 December 2026 (all outputs have the `local_` prefix; full log in `out/local_report.md`):
+    - `local_kumo_common.py`, `local_kumo_run.py` — the NVIDIA Kumo Tabular test (single table): data and 57 features, leakage checks, tuning on fold 4 only (`--mode inner`), the 5-fold run (`--mode final`) and `--mode combine` that writes the pooled summary with the paired gaps to all reference models (needs `structured-data-models` and PyTorch in `/tmp/kumo_env`; ran on the CPU).
+    - `local_refs_oof.py` — out-of-fold predictions of the reference models (one earlier answer, simple logistic, CatBoost depth 4, tuned net, hist GBDT, 5-seed CatBoost depth 5, S1, C3) on the same rows and folds (needs catboost and scikit-learn; 5 workers; ~12 min).
+    - `local_refs_cheap.py` — the first three of those columns only: one earlier answer, simple logistic, CatBoost depth 4 (~22 s).
+    - `local_compare_round8.py` — compares the Round 8 re-run with the saved backup and writes `out/local_round8_compare.txt`.
+    - `local_anchor_fair_label.py` — fair-label check: top third inside each (question, anchor group) on the 240 questions with both a low and a high anchor (needs catboost and scikit-learn; 4 workers; ~20 min).
+    - `local_raw_class_check.py` — raw class rows in `data/opaq_70a.csv` vs the clean file.
+    - `local_holdout_study.py` — held-out-studies check for S1 and C3: 5 folds by study (7 studies each), same honest rule, paired bootstrap over questions and over studies (needs catboost and scikit-learn; 5 workers; ~12 min).
 - `out/` — what the code makes:
   - `opaq_clean.csv` — the clean data: 69,034 rows, 39 columns. **Use this file.**
   - `opaq_example_sheet.xlsx`, `opaq_example_rows.csv` — the example data sheet.
@@ -110,6 +118,41 @@ Copied from the project workspace on 20 December 2026.
     the learned S1 weights per fold and the rule result for each group.
   - `final_report.md` — the final report (Day 1–3, 3-sentence answer, one figure
     per test).
+  - Extra checks of 23–24 December 2026 — every new file has the `local_` prefix
+    and is described in `local_report.md`:
+    - `local_report.md` — the full log of the extra checks: commands, settings,
+      every number, failures and what was not run.
+    - `local_sim_recovery*`, `local_fig_sim_recovery*`,
+      `local_anchor_within_question.txt`, `local_anchor_within_question.csv`,
+      `local_check_folds.txt` — repeats of the Day 2 and Test 3 checks; the
+      outputs are identical to the committed files.
+    - `local_model_race_stack_by_subset.csv`,
+      `local_model_race_stack_by_subset_summary.txt`,
+      `local_round8_compare.txt` — the Round 8 re-run: the same 16 groups, all
+      numbers identical to the saved results.
+    - `local_kumo_tuning.jsonl`, `local_kumo_full_fold0.json` … `fold4.json`,
+      `local_kumo_full_fold0_pred.csv` … `fold4_pred.csv`,
+      `local_kumo_full_oof.csv`, `local_kumo_full_summary.txt`,
+      `local_kumo_runs_note.txt`, `local_kumo_smoke_smoke_cpu.json` — the Kumo
+      Tabular test (CPU): tuning on fold 4 only, the 5 fold AUCs, pooled AUC
+      .628 [.590, .663], and the paired gaps to all reference models. The runs
+      note has the MPS error, the stopped 8-estimator run and the no-out-of-
+      memory note.
+    - `local_refs_oof.csv`, `local_refs_oof_summary.txt`,
+      `local_refs_cheap_summary.txt` — out-of-fold predictions and checks of
+      the reference models.
+    - `local_anchor_fair_label_summary.txt`,
+      `local_anchor_fair_label_per_question.csv`,
+      `local_anchor_fair_label_oof.csv` — the fair-label check (balance gap
+      removed; AUCs .530 to .562).
+    - `local_raw_class_check.txt` — raw class rows: 659 rows from 3 studies
+      (Dohle 2021 has no true_value); clean file: 600 rows from 2 studies.
+    - `local_holdout_studies_summary.txt`, `local_holdout_studies.csv` — the
+      held-out-studies check for S1 and C3 (5 folds by study; S1 .560, C3 .556,
+      both below CatBoost depth 4 .583; both fail the rule vs one earlier
+      answer).
+    - `local_backup/` — local-only copies of the committed `out/` files made
+      before the checks (listed in `.gitignore`, not on GitHub).
   - `progress_deck_year7.pptx` — 11-slide PowerPoint: the project progress in simple
     words for Years 7+, with speaker notes on 8 of the 11 slides. The same deck is
     also in the chat app.
@@ -152,7 +195,24 @@ PYTHONPATH=/tmp/pylib_boost python3 scripts/model_race_blend2.py           # rou
 PYTHONPATH=/tmp/pylib_boost python3 scripts/model_race_stack.py            # round 7: 2 stacked blends (~11 min)
 PYTHONPATH=/tmp/pylib_boost python3 scripts/model_race_stack_by_subset.py  # round 8: S1 and C3 in 16 groups (~70 min)
 python3 scripts/make_progress_deck_year11.py                 # Year 11 progress deck (19 slides)
+# extra checks of 23-24 December 2026 (results: out/local_*)
+PYTHONPATH=/tmp/pylib_boost python3 scripts/local_compare_round8.py          # round 8 re-run vs saved (~0 s)
+PYTHONPATH=/tmp/pylib_boost python3 scripts/local_raw_class_check.py        # raw class rows (~2 s)
+PYTHONPATH=/tmp/pylib_boost python3 scripts/local_refs_cheap.py             # 3 reference columns (~22 s)
+PYTHONPATH=/tmp/pylib_boost python3 scripts/local_refs_oof.py               # all reference OOF predictions (~12 min)
+PYTHONPATH=/tmp/pylib_boost python3 scripts/local_anchor_fair_label.py      # fair-label check (~20 min)
+PYTHONPATH=/tmp/pylib_boost python3 scripts/local_holdout_study.py          # held-out-studies check (~12 min)
+HF_HOME=/tmp/hf_kumo /tmp/kumo_env/bin/python scripts/local_kumo_run.py --mode final --fold -1 --device cpu --size small --context 8000 --estimators 2 --batch 500 --threads 3 --tag full_small_c8000_e2   # Kumo 5 folds (~18 min)
+HF_HOME=/tmp/hf_kumo /tmp/kumo_env/bin/python scripts/local_kumo_run.py --mode combine --device cpu --size small --context 8000 --estimators 2 --batch 500 --threads 1 --tag combine   # Kumo summary (~1 min)
 ```
+
+For Kumo tuning, run the same script with `--mode inner` (one line per finished
+run in `out/local_kumo_tuning.jsonl`); a quick check uses `--mode smoke`. The
+values tried are in `out/local_report.md`. The `local_kumo_*` scripts need a
+separate Python 3.12 environment with `structured-data-models` and PyTorch
+(`/tmp/kumo_env`, weights cached in `/tmp/hf_kumo`); Kumo ran on the CPU
+because this Mac has no NVIDIA GPU. The other `local_*` scripts need catboost
+and scikit-learn as above.
 
 `clean_opaq.py` and `reliability_check.py` use only the Python standard
 library. `partb_model.py` needs numpy; it draws the figure when matplotlib

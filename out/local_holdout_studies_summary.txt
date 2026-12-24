@@ -1,0 +1,109 @@
+Held-out-studies check for S1 and C3 (local check)
+Same 60,343 rows, `score` column, top-third label, same 57-column
+feature recipe (rebuilt inside each split from the training rows only),
+same models as Round 7/8 (simple logistic ridge 1.0; CatBoost depth 4;
+tuned net 128 units/600 steps; hist GBDT 31 leaves; S1 stack with nested
+weights; C3 = 0.5/0.5 log-odds average of 5-seed CatBoost depth 5 and
+the tuned net).
+Folds: 5 folds by STUDY (7 of the 35 studies each, greedy balance by
+rows; no study is split). Every held-out fold has new studies and new
+people. A held-out person has no training-fold answer, so the 3
+other-answer features are (0, 0, missing=1) for every held-out row
+(checked); the models use only question and study facts for held-out
+rows.
+one earlier answer: one_same = the person's pull rank on the first of
+their other questions (by name) inside the held-out study (0.5 when
+none). one_train = the literal training-fold-only baseline: 0.5 for
+every row under study folds (no held-out person has a training-fold
+answer).
+95% range: paired bootstrap, 1,000 resamples, seed 20261220; primary
+over questions (the fixed rule), extra over the 35 studies (the unit
+that is held out).
+
+STUDY FOLDS (7 studies each)
+  fold studies   rows  questions  people  online   lab  class
+  0          7 12,048         62   1,316   4,246 7,802      0
+  1          7 12,089         64   1,636  12,089     0      0
+  2          7 11,959         71   1,626  10,115 1,248    596
+  3          7 12,135         60   1,786  10,899 1,236      0
+  4          7 12,112         94   2,158   8,177 3,935      0
+
+Studies per fold:
+  fold 0: Bahník, 2021a; Barrera & Navajas, 2018, Study 1; Lee & Morewedge, 2021, Study 1a; Röseler et al., 2020; Schreiter et al., 2021; Shanks et al., 2020, Study 2; Yoon et al., 2021, Form B
+  fold 1: Ambrus, Hartig, & McKay, 2021; Cheek & Norem, 2017; Cheek & Norem, 2022; Klamar et al., 2018, Study 1; Lewis et al., 2019, Study S1; Röseler et al., 2022; Röseler, 2016b
+  fold 2: Cheek & Norem, 2020; Genschow, 2019; Pavlovic, 2022; Röseler & Röseler, 2017; Röseler & Wagner, 2021; Röseler, 2016; Yoon et al., 2021, Form A
+  fold 3: Frech et al., 2021; Klamar et al., 2018, Study 2; Röseler & Wackershauser-Sablotny, 2017; Röseler, 2021, Study 2; Röseler, Schütz, & Starker, 2019; Shanks et al., 2020, Study 3; Yoon et al., 2021, Form C
+  fold 4: Barrera & Navajas, 2018, Study 2; Pavlovic, 2021; Röseler, 2017; Röseler, 2021, Study 2 pretest; Röseler, Schütz, Baumeister, & Starker, 2020; Schindler et al., 2021; Weber et al., 2021
+
+CHECKS (all passed)
+  - every study is in exactly one fold; rows in the 5 folds add to 60,343
+  - held-out rows: other-answer features = (0, 0, missing=1) in all 5 folds
+  - replacing held-out pull ranks with 12345 changed no feature value
+    (max shift 0.0) in all 5 folds
+  - one_train is 0.5 for all 60,343 rows (training-fold-only baseline)
+
+POOLED AUC (5 held-out-study folds; 60,343 rows; 351 questions)
+  model           AUC  95% range (questions)    folds 0-4
+  one_train  0.500000  n/a                      -
+  one_same   0.526362  [0.517, 0.536]           0.5617 0.5040 0.5064 0.5133 0.5468
+  simple     0.523210  [0.503, 0.543]           0.5176 0.5605 0.5462 0.4751 0.5282
+  cat4       0.582589  [0.541, 0.623]           0.5446 0.6837 0.6583 0.4862 0.5352
+  net        0.525499  [0.493, 0.559]           0.5466 0.5965 0.5851 0.4949 0.4346
+  hist       0.574797  [0.534, 0.613]           0.6118 0.5822 0.6580 0.5153 0.4941
+  cat5       0.585362  [0.543, 0.626]           0.6004 0.6972 0.6346 0.4825 0.5264
+  s1         0.560437  [0.520, 0.597]           0.5474 0.6993 0.6666 0.4892 0.5344
+  c3         0.556299  [0.521, 0.594]           0.5804 0.6500 0.6172 0.4969 0.4542
+
+PAIRED GAPS, resampling QUESTIONS (primary; the fixed rule)
+  comparison                         gap      95% range        verdict
+  S1 - one_same       +0.0341  [-0.008, +0.075] not clearly different
+  S1 - one_train      +0.0604  [+0.020, +0.097] s1 clearly higher (beats)
+  S1 - simple         +0.0372  [+0.005, +0.069] s1 clearly higher (beats)
+  S1 - cat4           -0.0222  [-0.037, -0.008] cat4 clearly higher
+  S1 - net            +0.0349  [+0.004, +0.070] s1 clearly higher (beats)
+  S1 - hist           -0.0144  [-0.037, +0.010] not clearly different
+  S1 - cat5           -0.0249  [-0.041, -0.006] cat5 clearly higher
+  S1 - c3             +0.0041  [-0.018, +0.027] not clearly different
+  C3 - one_same       +0.0299  [-0.006, +0.069] not clearly different
+  C3 - one_train      +0.0563  [+0.021, +0.094] c3 clearly higher (beats)
+  C3 - simple         +0.0331  [-0.000, +0.069] not clearly different
+  C3 - cat4           -0.0263  [-0.048, -0.007] cat4 clearly higher
+  C3 - net            +0.0308  [+0.015, +0.049] c3 clearly higher (beats)
+  C3 - hist           -0.0185  [-0.041, +0.004] not clearly different
+  C3 - cat5           -0.0291  [-0.049, -0.008] cat5 clearly higher
+  C3 - s1             -0.0041  [-0.027, +0.018] not clearly different
+  simple - one_same   -0.0032  [-0.027, +0.020]
+  simple - one_train   +0.0232  [+0.003, +0.043]
+
+PAIRED GAPS, resampling STUDIES (extra; 35 study clusters)
+  comparison                         gap      95% range        verdict
+  S1 - one_same       +0.0341  [-0.029, +0.108] not clearly different
+  S1 - simple         +0.0372  [+0.001, +0.087] s1 clearly higher (beats)
+  S1 - cat4           -0.0222  [-0.037, +0.000] not clearly different
+  S1 - net            +0.0349  [-0.001, +0.076] not clearly different
+  S1 - c3             +0.0041  [-0.019, +0.035] not clearly different
+  C3 - one_same       +0.0299  [-0.038, +0.093] not clearly different
+  C3 - simple         +0.0331  [-0.009, +0.069] not clearly different
+  C3 - cat4           -0.0263  [-0.053, +0.001] not clearly different
+  C3 - net            +0.0308  [+0.006, +0.053] c3 clearly higher (beats)
+  C3 - s1             -0.0041  [-0.035, +0.018] not clearly different
+  S1 95% range (studies) [0.508, 0.629]   C3 95% range (studies) [0.498, 0.609]
+
+S1 raw log-odds weights per outer fold (cat, net):
+  fold 0: cat +0.670, net +0.029
+  fold 1: cat +0.117, net -0.038
+  fold 2: cat +0.251, net +0.066
+  fold 3: cat +0.747, net +0.101
+  fold 4: cat +0.699, net +0.011
+
+HONEST RULE (same as earlier rounds; one earlier answer = one_same)
+  S1 vs the simple model: FAILS (AUC 0.560437 vs 0.523210; gap to one_same [-0.008, +0.075])
+  C3 vs the simple model: FAILS (AUC 0.556299 vs 0.523210; gap to one_same [-0.006, +0.069])
+  (with the training-fold-only one_train = .5: S1 passes, C3 passes; simple fails vs one_same)
+  S1 vs CatBoost depth 4: cat4 clearly higher
+  C3 vs CatBoost depth 4: cat4 clearly higher
+  S1 vs tuned net:        s1 clearly higher (beats)
+  C3 vs tuned net:        c3 clearly higher (beats)
+  S1 vs C3:               not clearly different
+
+wrote out/local_holdout_studies.csv (60,343 rows) and out/local_holdout_studies_summary.txt

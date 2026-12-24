@@ -367,3 +367,67 @@ Paired question bootstrap (1,000 resamples over the 240 questions):
   4. The size of the gain over one earlier answer (+.032) is much smaller than
   on the main label (+.131). The main result uses the main label; this is an
   extra check only.
+
+---
+
+## Held-out-studies check for S1 and C3 (24 December 2026)
+
+Script: `scripts/local_holdout_study.py` (5 workers, 709 s, exit 0).
+Saved: `out/local_holdout_studies_summary.txt`, `out/local_holdout_studies.csv`
+(60,343 rows: row_index, fold, study, question, y, one_train, one_same,
+simple, cat4, net, hist, cat5, s1, c3).
+
+Design: same 60,343 rows, `score` column, top-third label, same 57-column
+feature recipe (rebuilt inside every split from the training rows only), same
+models (simple logistic ridge 1.0; CatBoost depth 4; tuned net 128/600; hist
+GBDT 31 leaves; S1 nested weights; C3 = 0.5/0.5 log-odds average of 5-seed
+CatBoost depth 5 and the tuned net). Folds: 5 folds by study, 7 of the 35
+studies each, greedy balance by rows (rows 12,048 / 12,089 / 11,959 / 12,135 /
+12,112; questions 62 / 64 / 71 / 60 / 94); both class studies fell in fold 2.
+No study is split across folds. Because a held-out study has new people, the 3
+other-answer features are (0, 0, missing=1) for every held-out row (asserted in
+all 5 folds): the models use only question and study facts for held-out rows.
+Replacing held-out pull ranks with 12345 changed no feature (max shift 0.0).
+`one_same` = the person's pull rank on the first of their other questions (by
+name) inside the held-out study (0.5 when none); the literal
+training-fold-only one-item baseline is 0.5 for all rows here (`one_train`).
+Bootstrap: paired, 1,000 resamples, seed 20261220, over questions (fixed rule)
+and, extra, over the 35 studies.
+
+| Model | Pooled AUC | 95% range (questions) |
+|---|---|---|
+| one_train (constant .5) | .500 | — |
+| one_same | .526 | [.517, .536] |
+| simple logistic | .523 | [.503, .543] |
+| CatBoost depth 4 | .583 | [.541, .623] |
+| tuned net | .525 | [.493, .559] |
+| hist GBDT 31 leaves | .575 | [.534, .613] |
+| 5-seed CatBoost depth 5 | .585 | [.543, .626] |
+| S1 | .560 | [.520, .597] |
+| C3 | .556 | [.521, .594] |
+
+Paired gaps (questions bootstrap):
+- S1 − one_same +.034 [−.008, +.075] (includes 0); C3 − one_same +.030
+  [−.006, +.069] (includes 0); simple − one_same −.003 [−.027, +.020].
+- S1 − simple +.037 [+.005, +.069]; C3 − simple +.033 [−.000, +.069].
+- S1 − CatBoost depth 4 −.022 [−.037, −.008]; C3 − CatBoost depth 4 −.026
+  [−.048, −.007]; S1 − 5-seed CatBoost depth 5 −.025 [−.041, −.006]; C3 − cat5
+  −.029 [−.049, −.008].
+- S1 − hist −.014 [−.037, +.010]; C3 − hist −.019 [−.041, +.004]; S1 − C3
+  +.004 [−.018, +.027].
+- S1 − tuned net +.035 [+.004, +.070]; C3 − tuned net +.031 [+.015, +.049].
+- With one_train (.5): S1 +.060 [+.020, +.097]; C3 +.056 [+.021, +.094];
+  simple +.023 [+.003, +.043].
+- Studies bootstrap (extra): S1 − simple [+.001, +.087]; S1 − cat4 [−.037,
+  +.000]; C3 − cat4 [−.053, +.001]; S1 − C3 [−.019, +.035].
+
+Honest rule (one earlier answer = one_same): S1 FAILS vs the simple model (AUC
+.560 > .523, but the gap to one earlier answer includes 0); C3 FAILS the same
+way. CatBoost depth 4 is clearly higher than S1 and C3 (questions bootstrap).
+With the constant .5 baseline (`one_train`), both pass (ranges above 0). S1
+raw log-odds weights per fold, cat / net: 0: +.670 / +.029; 1: +.117 / −.038;
+2: +.251 / +.066; 3: +.747 / +.101; 4: +.699 / +.011.
+
+Per-fold AUCs (folds 0–4, as in the summary file): S1 .5474 .6993 .6666 .4892
+.5344; C3 .5804 .6500 .6172 .4969 .4542; cat4 .5446 .6837 .6583 .4862 .5352;
+simple .5176 .5605 .5462 .4751 .5282.
