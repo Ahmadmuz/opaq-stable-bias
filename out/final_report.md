@@ -557,10 +557,203 @@ overall winner: CatBoost, depth 4 (.644) stays the best single model, and
 the blends are at most a small, not clear, gain. The designs show a
 predictable pattern, not a strong stable bias in people.
 
+## Extra checks (24 December 2026)
+
+After the report above was written, I ran three more checks on the same
+computer:
+
+1. I ran the 16-group Round 8 check again from the script.
+2. I tested one more model family, NVIDIA Kumo Tabular.
+3. I tested a fairer label that does not favour one anchor group.
+
+None of them changes the main result or the rule verdicts above.
+
+### Repeat of Round 8
+
+**Question:** are the saved Round 8 numbers the ones this code and data give?
+
+I ran `scripts/model_race_stack_by_subset.py` again, with the same code,
+settings and seed (the script saves each group as it finishes, so a stopped
+run can pick up where it stopped). The first try stopped at 15 of 16 groups;
+the restart finished the last group in 12 s. The new files have the `local_`
+prefix and the committed Round 8 files were not changed.
+
+**Result: the 16 groups match the saved Round 8 results exactly** (compare
+file `out/local_round8_compare.txt`):
+
+- 35 numeric columns (rows, questions, AUCs, 95% ranges, gaps, mean
+  weights): the largest difference is **0.000e+00**;
+- the learned S1 weights for each fold and the fold AUC lists of S1 and C3
+  are identical in all 16 groups;
+- no rule flag changed: S1 passes vs the simple model in 12 of 16, beats
+  CatBoost, depth 4 in 2 (all × score, online × absadjustment); C3 passes
+  vs the simple model in 12 of 16 and beats CatBoost, depth 4 in 1 (all ×
+  adjustment); CatBoost, depth 4 is clearly better than S1 in 1 group and
+  than C3 in 2.
+
+This shows that the saved Round 8 numbers can be reproduced exactly from
+the code and data. It is a check of the code, not new evidence about people.
+
+### NVIDIA Kumo Tabular (single table)
+
+**Question:** does a ready-made model from NVIDIA do better than my models
+on the same task?
+
+**The model:** NVIDIA Kumo Tabular (`structured-data-models` 0.4.0), the
+single-table task (not the Relational version). It reads a list of example
+rows (the "context") and then guesses new rows: here, the rows of the
+held-out fold.
+
+**What stayed the same:** the 60,343 rows, the top-third label, the 5 folds
+by question (seed 20261220) and the 57 features, rebuilt inside each fold
+from the 4 training folds only. The context is 8,000 rows drawn from the 4
+training folds only (seed 20261220). Checks: no held-out question and no
+held-out row is in the context, and replacing the held-out fold pull ranks
+with a fixed number changed no feature value (largest shift 0.0). One fit
+per fold, then it guessed every row of the held-out fold in batches of 500
+(no sample).
+
+**What was different: the hardware.** This Mac (Apple M1, 8 GB RAM) has no
+NVIDIA GPU (`torch.cuda.is_available()` is False), and the Apple GPU path
+fails in the Kumo program with an error about number format (float64). So
+all Kumo runs used the CPU. That is slower and needs the 8 GB memory, so
+only small settings were tried.
+
+**Tuning (fold 4 only).** I fitted on question folds 1, 2, 3 (36,887 rows)
+and validated on fold 4 (11,273 rows, 70 questions); fold 0 was not used. I
+report every setting tried (size small in all; "estimators" = how many Kumo
+models it builds and averages):
+
+| Context rows | Estimators | Inner AUC | Note |
+|---:|---:|---:|---|
+| 2,000 | 2 | .6193 | fit 51.7 s, predict 159.5 s |
+| 8,000 | 2 | **.6360** | fit 253.3 s, predict 82.5 s |
+| 2,000 | 4 | .6186 | fit 18.0 s, predict 284.8 s |
+| 2,000 | 8 | — | stopped during prediction (no result) |
+
+More context helped (+.017 from 2,000 to 8,000 rows); more estimators at
+2,000 rows did not (.6186 with 4 vs .6193 with 2). Not run: context 16,000
+or 32,000 rows and the medium and large sizes (CPU time and memory).
+**Setting fixed before the outer folds were scored:** size small, 2
+estimators, 8,000-row context, batch 500, seed 20261220.
+
+**Final 5 folds** (no run ran out of memory; peak 4.5 GB):
+
+| Fold | Rows | Questions | Kumo AUC |
+|---|---:|---:|---:|
+| 0 | 12,183 | 71 | .6462 |
+| 1 | 10,185 | 70 | .6699 |
+| 2 | 12,773 | 70 | .6018 |
+| 3 | 13,929 | 70 | .6127 |
+| 4 (tuning fold) | 11,273 | 70 | .6383 |
+| **Pooled** | **60,343** | **351** | **.628295** |
+
+Kumo pooled AUC **.628**, 95% range **[.590, .663]**. On folds 0–3 only
+(never used in tuning): .626. Fold AUCs are lower than S1 and C3 on all 5
+folds; Kumo is higher than CatBoost, depth 4 on folds 0 and 4 only.
+
+**Against the other models** (paired 95% range over questions, same rule):
+
+| Model | AUC | Kumo − model [95% range] | Verdict |
+|---|---:|---:|---|
+| one earlier answer | .519 | +.110 [+.071, +.144] | Kumo clearly higher |
+| simple logistic | .537 | +.092 [+.058, +.126] | Kumo clearly higher; **passes vs the simple model** |
+| hist GBDT, 31 leaves | .636 | −.008 [−.031, +.015] | not clearly different |
+| CatBoost, depth 4 | .644 | −.016 [−.035, +.001] | not clearly different |
+| 5-seed CatBoost, depth 5 | .644 | −.016 [−.031, −.001] | the reference is clearly higher |
+| tuned net | .647 | −.018 [−.041, +.000] | not clearly different |
+| S1 | .650 | −.022 [−.040, −.006] | S1 is clearly higher |
+| C3 | .654 | −.025 [−.043, −.010] | C3 is clearly higher |
+
+**Verdict:** Kumo passes the rule against the simple model (AUC .628 > .537
+and the range for the gap to one earlier answer is fully above 0). It does
+not beat any stronger model: it is not clearly different from CatBoost,
+depth 4, the tuned net or the hist GBDT, and it is clearly below the 5-seed
+CatBoost, S1 and C3. So the best models stay as they are in Test 3.
+
+### Fair label: top third inside each anchor group
+
+**Question:** how much of the main-label result comes from the link
+between the anchor a person saw and the label?
+
+**Why ask:** the main label (top third of pull across the question) is not
+balanced across anchor groups. I looked at the 240 questions that had both
+a low anchor and a high anchor (10 or more people each). Low means the
+anchor sits in the lowest quarter of that question's anchor range; high
+means the highest quarter. In these questions, people who saw the low
+anchor are in the top third **.375** of the time, and people who saw the
+high anchor **.288** of the time (mean over the 240 questions). The low
+group is higher in 140 of 240 questions (sign test p = .012). So the anchor
+a person saw predicts the main label.
+
+**What I did:** the fair label marks the top third of pull inside each
+(question, anchor group) separately. I kept only the 240 questions and
+their low and high anchor rows: 44,403 rows (low 22,258, high 22,145), 53
+feature columns on this subset (same feature recipe), 5 new folds by
+question (seed 20261220). The models are the same as above: simple
+logistic, CatBoost, depth 4, the tuned net, and S1 (nested weights fitted
+on training folds only).
+
+**Label balance** (share of rows labelled 1, mean over the 240 questions):
+
+| Label | Low | High | Mean difference | Size-weighted difference |
+|---|---:|---:|---:|---:|
+| main label (top third across the question) | .375 | .288 | +.087 | −.018 |
+| **fair label (top third inside each anchor group)** | **.335** | **.334** | **+.001** | **−.000** |
+
+Under the fair label the low group is higher in 104 of 240 questions and
+the high group in 110 (26 ties; sign test p = .73). The fair label marks
+14,811 of the 44,403 rows as 1 (the main label marks 14,634 of the same
+rows). So the fair label removes the balance gap.
+
+**AUC on the fair label** (same rows and folds):
+
+| Model | Fair-label AUC |
+|---|---:|
+| one earlier answer | .530 |
+| simple logistic | .552 |
+| tuned net | .559 |
+| CatBoost, depth 4 | .562 |
+| S1 | .562 |
+
+- S1 − one earlier answer: +.032 [+.022, +.043] → S1 **passes vs the simple
+  model**.
+- S1 − simple logistic: +.011 [+.005, +.016].
+- S1 − CatBoost, depth 4: +.001 [−.001, +.003] → not clearly different.
+- S1 − tuned net: +.004 [−.001, +.009] → not clearly different.
+
+**Verdict:** with the fair label the balance gap is gone, and every model
+scores much lower than on the main label: S1 gets .562 instead of .650, and
+its gain over one earlier answer falls from +.131 to +.032. S1 still passes
+the rule against the simple model, and it is not clearly different from
+CatBoost, depth 4. This fits the rest of the report: most of the main-label
+AUC comes from the link between the anchor a person saw and the label, not
+from a stable bias in people. This is an extra check only: it uses 240
+questions, drops the middle anchors, and uses new folds, so its numbers
+should not be compared one by one with the main table.
+
+### Raw class data
+
+**Question:** where do the class rows come from, and why are there so few?
+
+- In the raw file (`data/opaq_70a.csv`, 95,735 rows), experiment type 3
+  (class) has **659 rows from 3 studies** (7 questions, 259 people):
+  Genschow, 2019 (528 rows, 3 questions), Pavlovic, 2022 (72 rows, 3
+  questions) and Dohle, 2021 (59 rows, 1 question, 59 people).
+- **Dohle, 2021 has no true_value in all 59 rows** (anchors 1 and 90; the
+  score is NA in all 59 rows).
+- The clean file (`out/opaq_clean.csv`) has **600 class rows from 2 studies**
+  (Genschow 528, Pavlovic 72; 6 questions; 4 outlier rows dropped). The
+  model rows (people with 2 or more scored questions) are 596 class rows
+  from 6 questions, 200 people, 2 studies.
+- So the class group rests on 2 studies, not 3. Saved in
+  `out/local_raw_class_check.txt` (script `scripts/local_raw_class_check.py`).
+
 ## Limits
 
-- Class is small (596 rows, 6 questions, 2 studies). Field and mixed have no
-  rows in the data.
+- Class is small (596 rows, 6 questions, 2 studies; the raw class rows come
+  from 3 studies, but Dohle 2021 has no true value — see Extra checks). Field
+  and mixed have no rows in the data.
 - The simulation is a pretend test with a strong bias and small noise. It
   does not show that real people are consistent.
 - I tried 14 models in round 1, 9 tree models in round 2, 15 neural-net
@@ -587,13 +780,25 @@ predictable pattern, not a strong stable bias in people.
   must not be read as "people have a strong stable bias": the reliability r
   stays low, and the gain comes mostly from which anchor a person saw and
   the task type.
+- The Kumo Tabular test ran on the CPU only (no NVIDIA GPU on this Mac, and
+  the Apple GPU path fails in the Kumo program). Only the small size with
+  2,000 or 8,000 context rows was tried; 16,000 or 32,000 rows and the
+  medium and large sizes were not run. I tested one Kumo model family
+  (single table), and the setting was chosen on fold 4 only, so fold 4 is
+  not untouched.
+- The fair-label check uses only the 240 questions that had both a low and
+  a high anchor, drops the middle anchors, and uses new folds. Its AUCs are
+  lower than on the main label (the label is balanced across anchor groups,
+  but the rows and folds are also different). Its numbers are an extra
+  check, not a replacement for the main table.
 
 ## What I would do next
 
 - Get more class data and more lab questions.
 - Test the anchor-position effect directly: compare the low-anchor and
   high-anchor groups inside the same question, and check whether the
-  top-third label is fair across anchor groups.
+  top-third label is fair across anchor groups (started on 24 December; see
+  Extra checks).
 - Try the missing tree programs (LightGBM, XGBoost) and other net designs
   (more layers, other learning rates) for a fair comparison, under the same
   fixed rule.
@@ -629,6 +834,21 @@ predictable pattern, not a strong stable bias in people.
   `out/model_race_nn_tune_by_subset.csv`,
   `out/model_race_nn_tune_by_subset_summary.txt`,
   `out/fig_gbdt_by_subset.png`, `out/fig_nn_by_subset.png`.
+- Extra checks (24 December 2026): `out/local_model_race_stack_by_subset.csv`,
+  `out/local_model_race_stack_by_subset_summary.txt`,
+  `out/local_round8_compare.txt`; Kumo: `out/local_kumo_full_summary.txt`,
+  `out/local_kumo_tuning.jsonl`, `out/local_kumo_runs_note.txt`,
+  `out/local_kumo_full_oof.csv`, `out/local_kumo_full_fold0.json` to
+  `fold4.json` and `out/local_kumo_full_fold0_pred.csv` to `fold4_pred.csv`;
+  reference models: `out/local_refs_oof.csv`,
+  `out/local_refs_oof_summary.txt`; fair label:
+  `out/local_anchor_fair_label_summary.txt`,
+  `out/local_anchor_fair_label_per_question.csv`,
+  `out/local_anchor_fair_label_oof.csv`; anchor split:
+  `out/local_anchor_within_question.txt`; raw class data:
+  `out/local_raw_class_check.txt`; repeats: `out/local_sim_recovery*`,
+  `out/local_check_folds.txt`; all settings, commands and checks:
+  `out/local_report.md`.
 - Code (run from the project root): `scripts/reliability_check.py`,
   `scripts/sim_recovery.py`, `scripts/partb_model.py`,
   `scripts/model_race.py`, `scripts/model_race_drivers.py`,
@@ -643,6 +863,12 @@ predictable pattern, not a strong stable bias in people.
   `scripts/week3_robustness.py`,
   `scripts/make_model_race_fig.py`,
   `scripts/make_nn_subset_fig.py`, `scripts/make_gbdt_subset_fig.py`.
+- Code for the 24 December extra checks: `scripts/local_kumo_common.py`,
+  `scripts/local_kumo_run.py`, `scripts/local_refs_oof.py`,
+  `scripts/local_refs_cheap.py`, `scripts/local_anchor_fair_label.py`,
+  `scripts/local_compare_round8.py`, `scripts/local_raw_class_check.py`
+  (with `PYTHONPATH=/tmp/pylib_boost`; the Kumo runs use
+  `/tmp/kumo_env/bin/python` with `structured-data-models`).
 
 ## References
 
