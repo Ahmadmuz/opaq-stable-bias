@@ -56,9 +56,10 @@ SAVED_REF_AUC = {"one_item": 0.5188, "simple": 0.5368, "cat4": 0.643764,
 
 
 def rss_mb():
-    """Peak resident memory in MiB (on macOS ru_maxrss is in bytes)."""
+    """Peak resident memory in MiB (ru_maxrss is bytes on macOS, KiB on Linux)."""
     raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return round(raw / 1024.0 / 1024.0, 1), int(raw)
+    divisor = 1024.0 * 1024.0 if sys.platform == "darwin" else 1024.0
+    return round(raw / divisor, 1), int(raw)
 
 
 def build_table(X, y, ctx_idx, qry_idx, device):
