@@ -233,6 +233,62 @@ scikit-learn catboost`). `make_gbdt_subset_fig.py` needs matplotlib.
 `make_progress_deck_year11.py` needs python-pptx and Pillow. LightGBM and XGBoost need the libomp library, which
 is not installed on this Mac, so they are not used.
 
+## Run on Google Colab (cloud machine, no heat on your Mac)
+
+You can run every script on a Google Colab machine instead of the M1.
+Open the notebook:
+
+https://colab.research.google.com/github/Ahmadmuz/opaq-stable-bias/blob/main/colab/opaq_run_all.ipynb
+
+1. Pick the machine: **Runtime > Change runtime type > CPU** (free) or **GPU**.
+2. Run the two setup cells (clone and packages, about 2 minutes).
+3. Run the stage cells you need, one at a time.
+4. Run the last cell to see what changed and to download `out/` as a zip.
+
+What is in `colab/`:
+
+- `opaq_run_all.ipynb` — the notebook: setup, 8 stage cells (stage 0 to
+  stage 8), and the download cell. Every stage runs the same scripts as the
+  "How to run the code" list above.
+- `requirements.txt` — the extra Python packages: numpy, pandas, matplotlib,
+  openpyxl, python-pptx, Pillow, scikit-learn, catboost. The M1 versions are
+  listed in the file as a comment; the notebook installs current versions.
+
+CPU or GPU:
+
+- **CPU runtime (closest to the saved numbers).** The scripts run on the CPU,
+  as on the M1. A Linux test (Python 3.12, numpy 2.5.5, scikit-learn 1.10.0,
+  catboost 1.2.10) matched the simple logistic (.536756) and one-item
+  (.518770) numbers exactly, but a CatBoost AUC moved a little (.643526 vs
+  the saved .643764). Expect small differences in the `out/` files on
+  another machine.
+- **GPU runtime.** Kumo Tabular (stage 7) runs on the GPU. There you can set
+  `KUMO_CONTEXT` to 16000 or 32000 and `KUMO_SIZE` to `"medium"` or
+  `"large"`; these did not fit on the 8 GB M1.
+- **CatBoost on the GPU (optional).** Set `USE_CATBOOST_GPU = True` in the
+  setup cell of the notebook. CatBoost on the GPU is not deterministic, so
+  numbers can differ a little from the saved CPU results. Some settings in
+  round 4 (`subsample`, `rsm`, `Lossguide`) may not run on the GPU; use the
+  CPU for `model_race_cat_tune.py`.
+- The CatBoost GPU switch does not change the scripts:
+  `scripts/colab_site/sitecustomize.py` reads `OPAQ_CATBOOST_GPU=1` and
+  makes every `CatBoostClassifier` use `task_type="GPU"` (and
+  `boosting_type="Plain"`, the CPU default). The notebook sets that variable
+  and adds `scripts/colab_site` to `PYTHONPATH`. Because `PYTHONPATH` is
+  inherited, the worker processes get the same setting.
+
+Notes:
+
+- On a free CPU runtime, run the long stages (5, 6 and 7) in a fresh
+  runtime, one stage at a time. Do not use "Run all".
+- Stage 7 installs `structured-data-models` (needs Python 3.11+ and PyTorch
+  2.7+; Colab has both) and downloads the Kumo-Tabular weights from Hugging
+  Face into `/content/hf_kumo` (or your `HF_HOME`).
+- `local_kumo_run.py` now reads peak memory the right way on Linux too
+  (`ru_maxrss` is KiB on Linux and bytes on macOS).
+- The notebook was written on 25 December 2026. The M1 numbers above are from
+  the saved `out/` files; a Colab run was not checked on this machine.
+
 ## Data credit
 
 OpAQ: The Open Anchoring Quest (Röseler et al., 2022), CC BY 4.0 licence.
