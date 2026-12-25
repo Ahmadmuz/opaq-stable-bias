@@ -1,0 +1,129 @@
+Stage 1 re-analysis — OpAQ data (read-only; new code in study/)
+Input: out/opaq_clean.csv (69,034 rows); seed 20261225; B = 1000 study-cluster resamples
+Unit: person-question cell (repeats averaged). Studies kept: >=2 questions and >=1 pair with >=10 shared people.
+Primary score: score. Secondary: restr_score, adjustment, absadjustment.
+
+==============================================================================
+SCORE: score   (35 studies, 60,540 person-question cells)
+==============================================================================
+
+Mean inter-item r (each study counts once; pairs with >=10 shared people)
+  r = 0.064  95% interval [0.014, 0.124]
+  Study r range: -0.131 to 0.774; questions per study: 2 to 32
+
+Variance decomposition of item-standardized scores (shares of total SS; 95% study-cluster interval)
+  (each question standardized to mean 0, SD 1 within its study; study and question means are 0 by construction)
+  Person (between-person, after question standardization)     16.1%  [12.6, 20.4]%
+  Residual (person x question + error)                        83.9%  [79.6, 87.4]%
+
+Item-count curve: rho_k = k*r / (1 + (k-1)*r), using the mean r above
+  k     rho_k   95% study-cluster interval
+  1    0.064   [0.014, 0.124]
+  2    0.121   [0.029, 0.220]
+  4    0.216   [0.056, 0.361]
+  6    0.292   [0.081, 0.458]
+  8    0.355   [0.105, 0.530]
+  12   0.453   [0.150, 0.629]
+  16   0.524   [0.190, 0.693]
+  24   0.623   [0.261, 0.772]
+  36   0.713   [0.346, 0.836]
+  48   0.768   [0.414, 0.871]
+  Minimum k for rho_k >= .70: 34 (95% interval 17 to 144)
+  For comparison, with the meta-analytic r = 0.126: rho_24 = 0.776, minimum k = 17
+
+Empirical item-count check: Spearman rho between questions per study and study mean r
+  Spearman rho = +0.015  95% interval [-0.328, 0.391]  (35 studies)
+
+==============================================================================
+SCORE: restr_score   (35 studies, 60,540 person-question cells)
+==============================================================================
+
+Mean inter-item r (each study counts once; pairs with >=10 shared people)
+  r = 0.098  95% interval [0.055, 0.157]
+  Study r range: -0.100 to 0.719; questions per study: 2 to 32
+
+Variance decomposition of item-standardized scores (shares of total SS; 95% study-cluster interval)
+  (each question standardized to mean 0, SD 1 within its study; study and question means are 0 by construction)
+  Person (between-person, after question standardization)     18.5%  [14.8, 23.8]%
+  Residual (person x question + error)                        81.5%  [76.2, 85.2]%
+
+Item-count curve: rho_k = k*r / (1 + (k-1)*r), using the mean r above
+  k     rho_k   95% study-cluster interval
+  1    0.098   [0.055, 0.157]
+  2    0.179   [0.105, 0.272]
+  4    0.303   [0.190, 0.427]
+  6    0.395   [0.260, 0.528]
+  8    0.466   [0.319, 0.599]
+  12   0.567   [0.413, 0.691]
+  16   0.635   [0.484, 0.749]
+  24   0.723   [0.584, 0.817]
+  36   0.797   [0.678, 0.870]
+  48   0.839   [0.738, 0.900]
+  Minimum k for rho_k >= .70: 22 (95% interval 13 to 40)
+  For comparison, with the meta-analytic r = 0.126: rho_24 = 0.776, minimum k = 17
+
+Empirical item-count check: Spearman rho between questions per study and study mean r
+  Spearman rho = -0.190  95% interval [-0.514, 0.146]  (35 studies)
+
+==============================================================================
+SCORE: adjustment   (35 studies, 60,540 person-question cells)
+==============================================================================
+
+Mean inter-item r (each study counts once; pairs with >=10 shared people)
+  r = 0.133  95% interval [0.040, 0.232]
+  Study r range: -0.427 to 0.933; questions per study: 2 to 32
+
+Variance decomposition of item-standardized scores (shares of total SS; 95% study-cluster interval)
+  (each question standardized to mean 0, SD 1 within its study; study and question means are 0 by construction)
+  Person (between-person, after question standardization)     19.8%  [14.9, 26.0]%
+  Residual (person x question + error)                        80.2%  [74.0, 85.1]%
+
+Item-count curve: rho_k = k*r / (1 + (k-1)*r), using the mean r above
+  k     rho_k   95% study-cluster interval
+  1    0.133   [0.040, 0.232]
+  2    0.235   [0.078, 0.377]
+  4    0.380   [0.144, 0.548]
+  6    0.479   [0.202, 0.645]
+  8    0.551   [0.252, 0.708]
+  12   0.648   [0.336, 0.784]
+  16   0.710   [0.403, 0.829]
+  24   0.786   [0.503, 0.879]
+  36   0.847   [0.603, 0.916]
+  48   0.880   [0.719, 0.932]
+  Minimum k for rho_k >= .70: 16 (95% interval 8 to 53)
+  For comparison, with the meta-analytic r = 0.126: rho_24 = 0.776, minimum k = 17
+
+Empirical item-count check: Spearman rho between questions per study and study mean r
+  Spearman rho = -0.053  95% interval [-0.378, 0.305]  (35 studies)
+
+==============================================================================
+SCORE: absadjustment   (35 studies, 60,540 person-question cells)
+==============================================================================
+
+Mean inter-item r (each study counts once; pairs with >=10 shared people)
+  r = 0.078  95% interval [0.032, 0.138]
+  Study r range: -0.128 to 0.830; questions per study: 2 to 32
+
+Variance decomposition of item-standardized scores (shares of total SS; 95% study-cluster interval)
+  (each question standardized to mean 0, SD 1 within its study; study and question means are 0 by construction)
+  Person (between-person, after question standardization)     19.5%  [16.1, 23.9]%
+  Residual (person x question + error)                        80.5%  [76.1, 83.9]%
+
+Item-count curve: rho_k = k*r / (1 + (k-1)*r), using the mean r above
+  k     rho_k   95% study-cluster interval
+  1    0.078   [0.032, 0.138]
+  2    0.144   [0.062, 0.243]
+  4    0.252   [0.116, 0.391]
+  6    0.336   [0.165, 0.490]
+  8    0.403   [0.208, 0.562]
+  12   0.503   [0.283, 0.658]
+  16   0.574   [0.345, 0.719]
+  24   0.669   [0.441, 0.794]
+  36   0.752   [0.542, 0.852]
+  48   0.802   [0.612, 0.885]
+  Minimum k for rho_k >= .70: 28 (95% interval 15 to 71)
+  For comparison, with the meta-analytic r = 0.126: rho_24 = 0.776, minimum k = 17
+
+Empirical item-count check: Spearman rho between questions per study and study mean r
+  Spearman rho = +0.070  95% interval [-0.330, 0.410]  (35 studies)
+
