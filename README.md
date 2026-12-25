@@ -290,6 +290,24 @@ Notes:
 - The notebook was written on 25 December 2026. The M1 numbers above are from
   the saved `out/` files; a Colab run was not checked on this machine.
 
+## Paper
+
+This folder contains the submission package for the Stage 1 re-analysis:
+
+- `paper/MANUSCRIPT.md` — the manuscript, written for *Meta-Psychology* as an Original Article.
+- `paper/VENUE.md` — the venue choice, checked facts and quotes, and the next-best fallback.
+- `paper/COVER_LETTER.md` — the cover letter and public submission-form draft.
+- `paper/CHECKLIST.md` — venue requirements, done/to-do marks, and the human steps (accounts, preprint, submission, email to the editor).
+- `paper/trace_numbers.py` — checks every number in the manuscript against `out/` or `study/`; writes `paper/trace_numbers_report.txt`.
+
+Run the number check from the repo root:
+
+```
+python3 paper/trace_numbers.py
+```
+
+The Stage 1 analysis itself is in `study/` (start with `study/REANALYSIS_REPORT.md` and `study/PREREGISTRATION_STAGE1.md`). The two-wave Stage 2 study has no manuscript; it needs a mentor and new data, and it has not started.
+
 ## Data credit
 
 OpAQ: The Open Anchoring Quest (Röseler et al., 2022), CC BY 4.0 licence.

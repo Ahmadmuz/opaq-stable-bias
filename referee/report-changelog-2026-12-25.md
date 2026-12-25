@@ -66,3 +66,15 @@ changed. Only the report text and `referee/` files changed.
   are cited). See `referee/review-inputs.md`.
 - The review itself (`referee/review-2026-12-25.md`) was left unchanged as
   the record of that run.
+
+## Entry — 25 December 2026 (publication package)
+
+- Built the publication package in a new `paper/` folder:
+  `MANUSCRIPT.md`, `VENUE.md`, `COVER_LETTER.md`, `CHECKLIST.md`,
+  `trace_numbers.py`, and the generated `trace_numbers_report.txt`.
+- Added one short "Paper" section to `README.md` that points to `paper/`.
+- No file in `data/`, `scripts/`, `out/` or the existing `study/` results
+  was changed. No new data were collected. No account was created, and
+  nothing was posted or submitted.
+- `python3 paper/trace_numbers.py` was run after the edits; the result is
+  in `paper/trace_numbers_report.txt` and is reported with the package.
