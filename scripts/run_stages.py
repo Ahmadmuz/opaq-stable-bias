@@ -6,12 +6,12 @@ Usage (from any folder):
     python3 scripts/run_stages.py all            # every stage (long)
     python3 scripts/run_stages.py 7 --kumo-device cuda --kumo-size small \
         --kumo-context 8000 --kumo-estimators 2 --kumo-batch 500
-    python3 scripts/run_stages.py --install-kumo # pip install structured-data-models
+    python3 scripts/run_stages.py --install-kumo # pip install structured-data-models==0.4.0
     python3 scripts/run_stages.py --list         # show the stage list
 
 Options:
     --catboost-gpu   make CatBoost train on the CUDA GPU (needs an NVIDIA GPU)
-    --install-kumo   pip install structured-data-models (for Kumo Tabular)
+    --install-kumo   pip install structured-data-models==0.4.0 (for Kumo Tabular)
     --no-stop        keep going after a failed command (default: stop)
 
 Used by .github/workflows/cloud-run.yml. The stage list matches the stage
@@ -30,6 +30,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COLUB_SITE = os.path.join(ROOT, "scripts", "colab_site")
+KUMO_PIN = "structured-data-models==0.4.0"   # same version as the M1 run
 
 STAGES = [
     ("0", "data and first checks", [
@@ -108,9 +109,9 @@ def run_command(cmd, env, label):
 
 
 def install_kumo(env):
-    print("\n>>> [kumo install] pip install structured-data-models", flush=True)
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q",
-                    "structured-data-models"], cwd=ROOT, env=env, check=True)
+    print(f"\n>>> [kumo install] pip install {KUMO_PIN}", flush=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", KUMO_PIN],
+                   cwd=ROOT, env=env, check=True)
     probe = ("import torch, sdm; print('structured-data-models', "
              "getattr(sdm, '__version__', '?'), '| torch', torch.__version__, "
              "'| CUDA:', torch.cuda.is_available())")
@@ -145,7 +146,7 @@ def main():
     ap.add_argument("--catboost-gpu", action="store_true",
                     help="CatBoost trains on the CUDA GPU (needs an NVIDIA GPU)")
     ap.add_argument("--install-kumo", action="store_true",
-                    help="pip install structured-data-models (Kumo Tabular)")
+                    help=f"pip install {KUMO_PIN} (Kumo Tabular)")
     ap.add_argument("--no-stop", action="store_true",
                     help="keep going after a failed command")
     ap.add_argument("--kumo-device", default="auto",

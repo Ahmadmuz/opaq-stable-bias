@@ -209,7 +209,7 @@ HF_HOME=/tmp/hf_kumo /tmp/kumo_env/bin/python scripts/local_kumo_run.py --mode c
 For Kumo tuning, run the same script with `--mode inner` (one line per finished
 run in `out/local_kumo_tuning.jsonl`); a quick check uses `--mode smoke`. The
 values tried are in `out/local_report.md`. The `local_kumo_*` scripts need a
-separate Python 3.12 environment with `structured-data-models` and PyTorch
+separate Python 3.12 environment with `structured-data-models` 0.4.0 and PyTorch
 (`/tmp/kumo_env`, weights cached in `/tmp/hf_kumo`); Kumo ran on the CPU
 because this Mac has no NVIDIA GPU. The other `local_*` scripts need catboost
 and scikit-learn as above.
@@ -281,9 +281,10 @@ Notes:
 
 - On a free CPU runtime, run the long stages (5, 6 and 7) in a fresh
   runtime, one stage at a time. Do not use "Run all".
-- Stage 7 installs `structured-data-models` (needs Python 3.11+ and PyTorch
-  2.7+; Colab has both) and downloads the Kumo-Tabular weights from Hugging
-  Face into `/content/hf_kumo` (or your `HF_HOME`).
+- Stage 7 installs `structured-data-models==0.4.0` (the M1 version; needs
+  Python 3.11+ and PyTorch 2.7+; Colab has both) and downloads the
+  Kumo-Tabular weights from Hugging Face into `/content/hf_kumo` (or your
+  `HF_HOME`).
 - `local_kumo_run.py` now reads peak memory the right way on Linux too
   (`ru_maxrss` is KiB on Linux and bytes on macOS).
 - The notebook was written on 25 December 2026. The M1 numbers above are from

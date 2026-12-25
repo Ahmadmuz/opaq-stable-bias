@@ -13,6 +13,6 @@ Pillow
 scikit-learn
 catboost
 
-# For the Kumo Tabular check only (Colab stage 7 installs it separately;
-# the M1 used structured-data-models 0.4.0):
-# structured-data-models
+# For the Kumo Tabular check only (Colab stage 7 installs it separately and
+# pins it to the M1 version):
+# structured-data-models==0.4.0

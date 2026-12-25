@@ -62,6 +62,31 @@ def rss_mb():
     return round(raw / divisor, 1), int(raw)
 
 
+def gpu_name(device):
+    """Name of the CUDA GPU (None on the CPU or MPS)."""
+    if device != "cuda":
+        return None
+    import torch
+    return torch.cuda.get_device_name(0)
+
+
+def reset_gpu_peak(device):
+    """Start a new peak GPU memory measurement (CUDA only)."""
+    if device == "cuda":
+        import torch
+        torch.cuda.reset_peak_memory_stats()
+
+
+def gpu_peak_mb(device):
+    """Peak GPU memory in MiB: allocated by torch, and reserved by the cache."""
+    if device != "cuda":
+        return None, None
+    import torch
+    divisor = 1024.0 * 1024.0
+    return (round(torch.cuda.max_memory_allocated() / divisor, 1),
+            round(torch.cuda.max_memory_reserved() / divisor, 1))
+
+
 def build_table(X, y, ctx_idx, qry_idx, device):
     """One Kumo TableTensor: context rows first, then query rows."""
     import pandas as pd
@@ -123,6 +148,7 @@ def common_record(args, device, t0):
     return {
         "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "tag": args.tag, "mode": args.mode, "device": device,
+        "gpu_name": gpu_name(device),
         "torch": torch.__version__, "size": args.size,
         "context": None, "estimators": args.estimators, "batch": args.batch,
         "features": 57, "seed": args.seed, "threads": args.threads,
@@ -138,6 +164,7 @@ def write_json(path, obj):
 def run_inner(args, d):
     t0 = time.time()
     device = args.device
+    reset_gpu_peak(device)
     fold_of = d["fold_of"]
     train_mask = np.isin(fold_of, INNER_TRAIN_FOLDS)
     val_mask = fold_of == INNER_VAL_FOLD
@@ -167,6 +194,7 @@ def run_inner(args, d):
     assert len(pred) == len(val_idx) and np.all(np.isfinite(pred))
     auc = pb.auc(d["y"][val_idx], pred)
     mb, raw = rss_mb()
+    gpu_alloc, gpu_res = gpu_peak_mb(device)
     rec = common_record(args, device, t0)
     rec.update({
         "phase": "inner_validation", "train_folds": INNER_TRAIN_FOLDS,
@@ -183,6 +211,8 @@ def run_inner(args, d):
         "fit_seconds": round(fit_s, 1), "predict_seconds": round(pred_s, 1),
         "elapsed_seconds": round(time.time() - t0, 1),
         "max_rss_mb": mb, "max_rss_raw": raw,
+        "gpu_peak_allocated_mb": gpu_alloc,
+        "gpu_peak_reserved_mb": gpu_res,
     })
     with open(TUNING_JSONL, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
@@ -193,6 +223,7 @@ def run_inner(args, d):
 def run_fold(args, d, fold):
     t0 = time.time()
     device = args.device
+    reset_gpu_peak(device)
     fold_of = d["fold_of"]
     train_mask = fold_of != fold
     test_mask = fold_of == fold
@@ -220,6 +251,7 @@ def run_fold(args, d, fold):
     assert len(pred) == len(test_idx) and np.all(np.isfinite(pred))
     auc = pb.auc(d["y"][test_idx], pred)
     mb, raw = rss_mb()
+    gpu_alloc, gpu_res = gpu_peak_mb(device)
     rec = common_record(args, device, t0)
     rec.update({
         "fold": fold, "context": int(n_ctx), "query": int(len(test_idx)),
@@ -233,6 +265,8 @@ def run_fold(args, d, fold):
         "fit_seconds": round(fit_s, 1), "predict_seconds": round(pred_s, 1),
         "elapsed_seconds": round(time.time() - t0, 1),
         "max_rss_mb": mb, "max_rss_raw": raw,
+        "gpu_peak_allocated_mb": gpu_alloc,
+        "gpu_peak_reserved_mb": gpu_res,
     })
     write_json(os.path.join(OUT_DIR, f"local_kumo_full_fold{fold}.json"), rec)
     with open(os.path.join(OUT_DIR, f"local_kumo_full_fold{fold}_pred.csv"), "w",
@@ -250,6 +284,7 @@ def run_fold(args, d, fold):
 def run_smoke(args, d):
     t0 = time.time()
     device = args.device
+    reset_gpu_peak(device)
     fold_of = d["fold_of"]
     fold = args.fold
     train_mask = fold_of != fold
@@ -268,6 +303,7 @@ def run_smoke(args, d):
                                            args.seed, args.batch, t0)
     auc = pb.auc(d["y"][qry_idx], pred)
     mb, raw = rss_mb()
+    gpu_alloc, gpu_res = gpu_peak_mb(device)
     rec = common_record(args, device, t0)
     rec.update({
         "fold": fold, "context": int(len(ctx_idx)), "query": int(len(qry_idx)),
@@ -278,6 +314,8 @@ def run_smoke(args, d):
         "fit_seconds": round(fit_s, 1), "predict_seconds": round(pred_s, 1),
         "elapsed_seconds": round(time.time() - t0, 1),
         "max_rss_mb": mb, "max_rss_raw": raw,
+        "gpu_peak_allocated_mb": gpu_alloc,
+        "gpu_peak_reserved_mb": gpu_res,
     })
     write_json(os.path.join(OUT_DIR, f"local_kumo_smoke_{args.tag}.json"), rec)
     print(json.dumps(rec, indent=2), flush=True)
