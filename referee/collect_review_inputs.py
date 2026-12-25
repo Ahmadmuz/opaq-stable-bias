@@ -322,13 +322,19 @@ def run_checks(corpus):
         if not ok else "")
 
     # --- provenance of .126 and .30 ---
-    prov = re.search(r"quoted from the project materials, not from a paper", report_text)
-    add("P1", "report says .126 and .30 come from project materials, not a peer-reviewed paper",
-        "out/final_report.md", prov.group(0) if prov else "statement not found", False,
-        "MISMATCH WITH LITERATURE: r=.126 is the mean inter-item correlation in Röseler et al. "
-        "(2024), Meta-Psychology, doi:10.15626/MP.2022.3236 (also the source that treats .30 as "
-        "a rough benchmark for an average inter-item correlation, attributed to Hair et al. 2014). "
-        "The report should cite it, not say it has no paper behind it.")
+    old_claim = "quoted from the project materials, not from a paper" in report_text
+    cites_meta = "10.15626/MP.2022.3236" in report_text
+    cites_weber = "10.5964/ejop.9891" in report_text
+    cites_hair = ("Hair, J. F." in report_text) and ("Hair" in report_text) and ("2014" in report_text)
+    prov_ok = (not old_claim) and cites_meta and cites_weber and cites_hair
+    add("P1", "report cites the 2024 meta-analysis for .126 and treats .30 as a rough benchmark",
+        "out/final_report.md",
+        f"old uncited statement present={old_claim}; meta-analysis cited={cites_meta}; "
+        f"Weber & Röseler cited={cites_weber}; Hair cited={cites_hair}",
+        prov_ok,
+        "Expected: the old sentence is gone, and 10.15626/MP.2022.3236, "
+        "10.5964/ejop.9891 and Hair et al. (2014) appear in the report."
+        if not prov_ok else "")
 
     # --- referenced out/ files ---
     referenced = set()
@@ -392,9 +398,9 @@ def main():
         "report_sha256": __import__("hashlib").sha256(report_text.encode("utf-8")).hexdigest(),
         "file_count": len(inv),
         "out_file_count": sum(1 for f in inv if f["in_out"]),
-        "files": inv,
+        "files": [f["path"] for f in inv],
         "claim_count": len(claims),
-        "claims_with_numbers": claims,
+        "numeric_claim_lines": sorted({c["line"] for c in claims}),
         **result,
     }
     (REFEREE / "review-inputs.json").write_text(
@@ -434,11 +440,9 @@ def main():
         md.append(f"| {u['line']} | `{u['number']}` | {ctx} |")
     md.append("")
     md.append("## 5. Files\n")
-    md.append("| Path | Bytes |")
-    md.append("|---|---:|")
-    for f in inv:
-        md.append(f"| `{f['path']}` | {f['bytes']} |")
-    md.append("")
+    md.append(f"The JSON stores the path of all {len(inv)} files "
+              "(`files`), plus `numeric_claim_lines`; the report's numeric claim "
+              "sentences are re-extracted from `out/final_report.md` on every run.\n")
     (REFEREE / "review-inputs.md").write_text("\n".join(md), encoding="utf-8")
 
     passed = sum(1 for c in result["checks"] if c["status"] == "PASS")
