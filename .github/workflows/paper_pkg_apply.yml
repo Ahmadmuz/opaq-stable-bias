@@ -1,0 +1,29 @@
+name: Assemble publication package
+
+on:
+  push:
+    paths:
+      - '.paper_tmp/part2.b64'
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply package
+        run: |
+          set -e
+          cat .paper_tmp/part1.b64 .paper_tmp/part2.b64 | base64 -d > /tmp/paper_pkg.tar.gz
+          tar -xzf /tmp/paper_pkg.tar.gz -C .
+          python3 .paper_tmp/apply.py
+          python3 paper/trace_numbers.py
+          rm -rf .paper_tmp
+          rm -f .github/workflows/paper_pkg_apply.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add publication package (manuscript, venue, cover letter, checklist, number trace)"
+          git push
