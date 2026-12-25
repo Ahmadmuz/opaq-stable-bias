@@ -1,0 +1,18 @@
+# Packages for the Google Colab run of this project (colab/opaq_run_all.ipynb).
+# The versions that made the saved out/ files on the M1 were:
+#   numpy 2.0.2, pandas 2.3.3, scikit-learn 1.6.1, catboost 1.2.10,
+#   matplotlib 3.9.4, Pillow, python-pptx (out/local_report.md).
+# They are not pinned here, so Colab can install wheels for its Python version.
+# Colab already has torch; these are the extra packages the scripts import.
+numpy
+pandas
+matplotlib
+openpyxl
+python-pptx
+Pillow
+scikit-learn
+catboost
+
+# For the Kumo Tabular check only (Colab stage 7 installs it separately;
+# the M1 used structured-data-models 0.4.0):
+# structured-data-models
