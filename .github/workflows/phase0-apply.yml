@@ -1,0 +1,29 @@
+name: phase0-apply
+on:
+  push:
+    branches: [main]
+    paths:
+      - referee/phase0-report.patch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply report patch
+        run: |
+          set -euo pipefail
+          if [ ! -f referee/phase0-report.patch ]; then
+            echo "No patch file; nothing to do."
+            exit 0
+          fi
+          git apply --check referee/phase0-report.patch
+          git apply referee/phase0-report.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/final_report.md
+          git commit -m "Apply Phase 0 report fixes"
+          git push origin main
