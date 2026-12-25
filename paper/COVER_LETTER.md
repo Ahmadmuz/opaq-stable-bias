@@ -18,7 +18,6 @@ Thank you for considering the manuscript.
 
 Sincerely,
 
-muzamel Tokhi
-Independent researcher (Year 11 student)
-Perth, Western Australia
-Email: [to be added]
+Ahmad Muzamel Tokhi
+Independent researcher (secondary school student), Perth, Western Australia
+Email: muzamela549@gmail.com

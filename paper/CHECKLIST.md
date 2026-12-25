@@ -32,12 +32,12 @@ or an account; **N/A** = does not apply.
 
 ## Things that need a human
 
-These cannot be completed by the agent in this chat because they need accounts,
-an email address, or a person's decision.
+These cannot be completed by the agent in this chat because they need accounts
+or a person's decision.
 
-1. **Email address and optional ORCID.** Add the corresponding email to the title
-   page (`paper/MANUSCRIPT.md` says "email to be added") and to
-   `paper/COVER_LETTER.md`. Add an ORCID if you have one.
+1. **Email address — DONE; ORCID — left out.** `muzamela549@gmail.com` is on the
+   title page of `paper/MANUSCRIPT.md` and in `paper/COVER_LETTER.md`. No ORCID
+   is listed.
 2. **Email the editor about preregistration.** The About page says preregistration
    is encouraged but not mandatory; the Submissions page says studies with
    confirmatory questions must preregister. Ask whether a secondary analysis with

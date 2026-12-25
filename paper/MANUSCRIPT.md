@@ -2,10 +2,10 @@
 
 **Author**
 
-muzamel Tokhi
+Ahmad Muzamel Tokhi
 Independent researcher (secondary school student), Perth, Western Australia
 
-**Correspondence:** muzamel Tokhi, Perth, Western Australia (email to be added).
+**Correspondence:** Ahmad Muzamel Tokhi, Perth, Western Australia. Email: muzamela549@gmail.com
 
 **Abstract**
 
@@ -49,7 +49,7 @@ Answering these questions cannot establish that a reliable measure exists or tha
 
 ### Transparency and status of the analysis
 
-This is a secondary analysis of public data (OpAQ, CC BY 4.0). The data were already public and the first author had seen a simple baseline estimate (mean r = .064 for the primary score) before writing the pre-analysis plan (`study/PREREGISTRATION_STAGE1.md`, dated 25 December 2026). The plan fixes the data rules, analysis, and decision rules before the final run. It is not a preregistration made before the data existed. We therefore label the work as a secondary analysis with fixed decision rules, not a confirmatory test. One change from an exploratory run is disclosed: an earlier version decomposed raw scores, but raw adjustment units are not comparable across studies and one study dominated those sums of squares; the final analysis standardises each question within its study. No rules were changed after the final run.
+This is a secondary analysis of public data (OpAQ, CC BY 4.0). The data were already public and the author had seen a simple baseline estimate (mean r = .064 for the primary score) before writing the pre-analysis plan (`study/PREREGISTRATION_STAGE1.md`, dated 25 December 2026). The plan fixes the data rules, analysis, and decision rules before the final run. It is not a preregistration made before the data existed. We therefore label the work as a secondary analysis with fixed decision rules, not a confirmatory test. One change from an exploratory run is disclosed: an earlier version decomposed raw scores, but raw adjustment units are not comparable across studies and one study dominated those sums of squares; the final analysis standardises each question within its study. No rules were changed after the final run.
 
 ### Data and sample
 
@@ -190,7 +190,7 @@ The author declares no conflict of interest. No funding was received for this wo
 
 ## Author Contributions
 
-muzamel Tokhi: Conceptualization, Methodology, Formal analysis, Software, Writing – original draft.
+Ahmad Muzamel Tokhi: Conceptualization, Methodology, Formal analysis, Software, Writing – original draft.
 
 ## References
 
