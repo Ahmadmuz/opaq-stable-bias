@@ -10,11 +10,15 @@ clear stable bias in people: reliability r is .064 to .133 (all below .30),
 the simple model (AUC .537) is not clearly better than one earlier answer,
 and the best models (CatBoost .644, tuned neural net .647, and blends at
 .648 to .654) gain mostly from facts about the question — which anchor a
-person saw, and the task type. So the designs can predict who is in the top
+person saw, and the task type. So, for people who already have other
+answers in the training folds, the designs can predict who is in the top
 third on a new question — blends reach .648 to .654, but in the 16
 score-by-study-type groups they are not clearly better than CatBoost,
-depth 4 in most groups (S1 beats it by my rule in 2 of 16, C3 in 1 of 16)
-— and they do not show a strong stable bias in people.
+depth 4 in most groups (S1 beats it by my rule in 2 of 16, C3 in 1 of 16).
+That edge is much smaller on new studies and new people (S1 .560, C3 .556;
+both fail my rule against one earlier answer) and on the fair label that
+balances anchor groups (S1 .562). So the designs do not show a strong
+stable bias in people.
 
 ## Abstract
 
@@ -25,8 +29,8 @@ in 35 studies. I tested no new people.
 another question (reliability r). I ran a simulation with a known bias.
 I built models to guess who is in the top third of pull on a new question.
 Each new model had to pass a rule fixed before the run.
-**Results.** The average reliability is .064, and no score and no study
-type reaches .30. The simulation shows that the scores can find a strong
+**Results.** The average reliability is .064, and the average for no
+score and no study type reaches .30. The simulation shows that the scores can find a strong
 bias (r = .77 to .88). In the real data the simple model (AUC .537) is not
 clearly better than one earlier answer (.519). Tree and net models reach
 .644 to .647, and blends .648 to .654, but the gain comes mostly from
@@ -36,8 +40,12 @@ pass against the best single model, by a very small margin, in the
 all-data score column. On the 4 scores and 3 study types (16 groups), S1
 beats CatBoost, depth 4 by the rule in 2 groups and the fixed 50/50 blend
 C3 beats it in 1; C3 has the higher point AUC in 14 of 16 groups.
-**Conclusion.** The OpAQ designs predict who is in the top third of pull
-on a new question, but they do not show a strong stable bias in people.
+**Conclusion.** For known people on a new question, the OpAQ designs
+predict who is in the top third of pull (blends .648 to .654), but mostly
+from facts about the question. The edge is much smaller on new studies and
+new people (S1 .560; it fails the rule against one earlier answer) and on
+the fair label (S1 .562). The designs do not show a strong stable bias in
+people.
 
 ## What I used
 
@@ -72,8 +80,9 @@ on a new question, but they do not show a strong stable bias in people.
   The same resamples for two models give a paired range for the gap. If the
   range includes 0, the two are not clearly different.
 - **r:** a correlation from −1 to 1. It says how well a person's answer on
-  one question predicts their answer on another. .30 is the line for
-  "reliable" (a rule of thumb). The published average is .126.
+  one question predicts their answer on another. .30 is the rough line for
+  "reliable" used in this project (a rule of thumb; see the note on the
+  references). The published average is .126 (Röseler et al., 2024).
 
 ## Day 1 — the reliability check
 
@@ -85,7 +94,9 @@ If I know how a person answered one question, can I guess their answer on
 another? I kept the 35 studies that have two or more questions and at least
 one question pair with 10 or more shared people (2,457 question pairs; the
 smallest pair has 15 people). The average r is **.064**. The published
-average is .126. Only 2 of 35 studies reach .30. Five studies could not be
+average is .126 (Röseler et al., 2024). Only 2 of 35 studies reach .30 on
+`score` (the other scores: 4 of 35 for `restr_score`, 6 of 35 for
+`adjustment`, 1 of 35 for `absadjustment`). Five studies could not be
 checked because no person answered both questions.
 
 ## Test 1 — the simulation (Day 2)
@@ -559,12 +570,13 @@ predictable pattern, not a strong stable bias in people.
 
 ## Extra checks (24 December 2026)
 
-After the report above was written, I ran three more checks on the same
+After the report above was written, I ran four more checks on the same
 computer:
 
 1. I ran the 16-group Round 8 check again from the script.
 2. I tested one more model family, NVIDIA Kumo Tabular.
 3. I tested a fairer label that does not favour one anchor group.
+4. I tested S1 and C3 on held-out studies (new studies and new people).
 
 None of them changes the main result or the rule verdicts above.
 
@@ -749,6 +761,60 @@ should not be compared one by one with the main table.
 - So the class group rests on 2 studies, not 3. Saved in
   `out/local_raw_class_check.txt` (script `scripts/local_raw_class_check.py`).
 
+### Held-out studies
+
+**Question:** do S1 and C3 hold on new studies and new people, not only on
+new questions?
+
+**Why ask:** the main analysis splits by question. The same people appear
+in the training folds and the test fold, and the person's other-answer
+features come from their answers in the training folds. In real use, a new
+person has no training-fold answer.
+
+**What I did:** I made 5 folds by study (7 of the 35 studies each, no study
+split; 60,343 rows, 351 questions). Every held-out fold has new studies and
+new people, so the 3 other-answer features are (0, 0, missing=1) for every
+held-out row (checked). The models use only question and study facts for
+held-out rows. Models: simple logistic, CatBoost depth 4, tuned net, hist
+GBDT 31 leaves, S1, and C3. `one_same` = the person's pull rank on the first
+of their other questions (by name) inside the held-out study (0.5 when
+none). `one_train` = the literal training-fold-only baseline (0.5 for every
+row). Same rule as before; paired bootstrap over questions (primary) and
+extra over the 35 studies.
+
+| Model | Pooled AUC | 95% range (questions) |
+|---|---:|---:|
+| one_train (constant .5) | .500 | — |
+| one_same | .526 | [.517, .536] |
+| simple logistic | .523 | [.503, .543] |
+| CatBoost, depth 4 | .583 | [.541, .623] |
+| tuned net | .525 | [.493, .559] |
+| hist GBDT, 31 leaves | .575 | [.534, .613] |
+| S1 | .560 | [.520, .597] |
+| C3 | .556 | [.521, .594] |
+
+- S1 − one_same: +.034 [−.008, +.075] → **fails** the rule (the range
+  includes 0). C3 − one_same: +.030 [−.006, +.069] → **fails** the rule.
+- S1 − CatBoost, depth 4: −.022 [−.037, −.008]; C3 − CatBoost, depth 4:
+  −.026 [−.048, −.007] → CatBoost, depth 4 is clearly higher than both.
+- S1 − simple logistic: +.037 [+.005, +.069]; C3 − simple logistic: +.033
+  [−.000, +.069] → S1 is clearly higher than the simple model, C3 is not.
+- With the training-fold-only `one_train` (.5): S1 +.060 [+.020, +.097], C3
+  +.056 [+.021, +.094], simple +.023 [+.003, +.043].
+- Resampling by study (extra): S1 − one_same +.034 [−.029, +.108] (not
+  clearly different); S1 − CatBoost, depth 4 −.022 [−.037, +.000] (not
+  clearly different); C3 − CatBoost, depth 4 −.026 [−.053, +.001] (not
+  clearly different).
+
+**Verdict:** on new studies and new people the models are much lower
+(S1 .560, C3 .556) than on new questions for known people (.650, .654).
+By the fixed rule, S1 and C3 fail against one earlier answer, and CatBoost,
+depth 4 (.583) is clearly higher than both. The main model result is for
+known people on new questions. This does not show that no stable bias
+exists; the question is not settled. Saved in
+`out/local_holdout_studies_summary.txt` and `out/local_holdout_studies.csv`
+(script `scripts/local_holdout_study.py`).
+
 ## Limits
 
 - Class is small (596 rows, 6 questions, 2 studies; the raw class rows come
@@ -791,6 +857,11 @@ should not be compared one by one with the main table.
   lower than on the main label (the label is balanced across anchor groups,
   but the rows and folds are also different). Its numbers are an extra
   check, not a replacement for the main table.
+- The main models were checked on held-out questions, not held-out studies
+  in the main table. On held-out studies (new studies and new people), S1
+  (.560) and C3 (.556) fail the rule against one earlier answer, and
+  CatBoost, depth 4 (.583) is clearly higher than both. The .65 result holds
+  for known people on new questions, not for new people or new studies.
 
 ## What I would do next
 
@@ -802,8 +873,6 @@ should not be compared one by one with the main table.
 - Try the missing tree programs (LightGBM, XGBoost) and other net designs
   (more layers, other learning rates) for a fair comparison, under the same
   fixed rule.
-- Check the C3 blend (.654) and S1 (.650) on held-out studies, not only on
-  held-out questions: their base models were chosen on these same rows.
 - Keep the rule: AUC .60 or more, or r .30 or more, in a group that is not
   tiny, would change my mind.
 
@@ -846,7 +915,9 @@ should not be compared one by one with the main table.
   `out/local_anchor_fair_label_per_question.csv`,
   `out/local_anchor_fair_label_oof.csv`; anchor split:
   `out/local_anchor_within_question.txt`; raw class data:
-  `out/local_raw_class_check.txt`; repeats: `out/local_sim_recovery*`,
+  `out/local_raw_class_check.txt`; held-out studies:
+  `out/local_holdout_studies_summary.txt`,
+  `out/local_holdout_studies.csv`; repeats: `out/local_sim_recovery*`,
   `out/local_check_folds.txt`; all settings, commands and checks:
   `out/local_report.md`.
 - Code (run from the project root): `scripts/reliability_check.py`,
@@ -866,7 +937,8 @@ should not be compared one by one with the main table.
 - Code for the 24 December extra checks: `scripts/local_kumo_common.py`,
   `scripts/local_kumo_run.py`, `scripts/local_refs_oof.py`,
   `scripts/local_refs_cheap.py`, `scripts/local_anchor_fair_label.py`,
-  `scripts/local_compare_round8.py`, `scripts/local_raw_class_check.py`
+  `scripts/local_compare_round8.py`, `scripts/local_raw_class_check.py`,
+  `scripts/local_holdout_study.py`
   (with `PYTHONPATH=/tmp/pylib_boost`; the Kumo runs use
   `/tmp/kumo_env/bin/python` with `structured-data-models`).
 
@@ -874,6 +946,8 @@ should not be compared one by one with the main table.
 
 - Efron, B. (1979). Bootstrap methods: Another look at the jackknife.
   *The Annals of Statistics, 7*(1), 1–26. https://doi.org/10.1214/aos/1176344552
+- Hair, J. F., Black, W. C., Babin, B. J., & Anderson, R. E. (2014).
+  *Multivariate data analysis* (7th ed.). Pearson Education Limited.
 - Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area
   under a receiver operating characteristic (ROC) curve. *Radiology,
   143*(1), 29–36. https://doi.org/10.1148/radiology.143.1.7063747
@@ -910,9 +984,17 @@ should not be compared one by one with the main table.
   Dataset: Anchored estimates from 96 studies on anchoring effects.
   *Journal of Open Psychology Data, 12*(1), 8.
   https://doi.org/10.5334/jopd.92
+- Röseler, L., Weber, L., Helgerth, K. A. C., Stich, E., Günther, M.,
+  Tegethoff, P., Wagner, F. S., & Schütz, A. (2024). Measurements of
+  susceptibility to anchoring are unreliable: Meta-analytic evidence from
+  more than 50,000 anchored estimates. *Meta-Psychology, 8*, MP.2022.3236.
+  https://doi.org/10.15626/MP.2022.3236
 - Röseler, L., Weber, L., & Schütz, A. (2021). *OpAQ: Open Anchoring
   Quest* [Data set: files `opaq_70a.csv` and `opaq_results.xlsx`,
   downloaded 22 December 2026]. OSF. https://doi.org/10.17605/OSF.IO/YGNVB
+- Weber, L., & Röseler, L. (2025). Testing the reliability of anchoring
+  susceptibility scores. *Europe's Journal of Psychology, 21*(1), 1–10.
+  https://doi.org/10.5964/ejop.9891
 
 **How the references are used.** Röseler et al. (2022) and the OSF data set
 (Röseler, Weber, & Schütz, 2021) are the source of all data and of the
@@ -923,5 +1005,12 @@ Efron (1979) introduced the bootstrap. Prokhorenkova et al. (2018) is the
 paper for CatBoost. Pedregosa et al. (2011) is the paper for scikit-learn
 (the hist GBDT model). NumPy (Harris et al., 2020), Matplotlib (Hunter,
 2007) and Python (Python Software Foundation, 2021) are the software used.
-The line r = .30 for "reliable" and the published average r = .126 are
-quoted from the project materials, not from a paper in this list.
+The average inter-item correlation of .126 is reported in Röseler et al.
+(2024), a meta-analysis of 146 study-by-score correlations (the score
+means run from .107 to .164). Weber and Röseler (2025) report very low or
+zero reliability for all four scores in a new sample (N = 78). The value
+.30 is a rough benchmark for an average inter-item correlation (Hair et
+al., 2014, cited in Röseler et al., 2024). With only two items, r = .30
+implies a low reliability, so .30 is not a general line for a "reliable"
+measure. This report keeps the .30 line only because it was fixed in the
+project plan.
